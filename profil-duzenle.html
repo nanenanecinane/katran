@@ -273,7 +273,7 @@
             // Yeni avatar varsa yükle
             if (compressedAvatarData) {
                 try {
-                    const fileName = `${currentUser.id}_${Date.now()}.webp`;
+                    const fileName = `${currentUser.id}/avatar.webp`;
                     const base64Response = await fetch(compressedAvatarData);
                     const blob = await base64Response.blob();
 
@@ -325,4 +325,4 @@
         document.addEventListener('DOMContentLoaded', init);
     </script>
 </body>
-                  </html>
+            </html>
