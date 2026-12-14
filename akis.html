@@ -45,7 +45,6 @@
             transition: background 0.4s ease, color 0.4s ease;
         }
 
-        /* HEADER */
         .app-header {
             position: sticky;
             top: 0;
@@ -90,14 +89,12 @@
         }
         .nav-back:hover { color: var(--karanfil); }
 
-        /* ANA İÇERİK */
         .main-container {
             max-width: 680px;
             margin: 0 auto;
             padding: 1.5rem;
         }
 
-        /* GÖNDERİ OLUŞTURMA */
         .create-post-box {
             background: var(--kagit);
             border: 1px solid rgba(176, 68, 85, 0.15);
@@ -198,7 +195,6 @@
             box-shadow: none;
         }
 
-        /* GÖNDERİ KARTI */
         .post-card {
             background: var(--kagit);
             border: 1px solid rgba(176, 68, 85, 0.15);
@@ -317,7 +313,6 @@
         .action-btn.liked { color: var(--karanfil); }
         .action-btn.liked svg { fill: var(--karanfil); stroke: var(--karanfil); }
 
-        /* SKELETON */
         .skeleton {
             background: linear-gradient(90deg, var(--kagit-dark) 25%, var(--kagit) 50%, var(--kagit-dark) 75%);
             background-size: 200% 100%;
@@ -335,7 +330,6 @@
         .skeleton-text { width: 100%; height: 14px; margin-bottom: 8px; }
         .skeleton-text.short { width: 60%; }
 
-        /* BOŞ DURUM */
         .empty-state {
             text-align: center;
             padding: 4rem 2rem;
@@ -357,7 +351,6 @@
             margin-bottom: 0.5rem;
         }
 
-        /* TEMA BUTONU */
         .theme-toggle {
             position: fixed;
             bottom: 24px;
@@ -379,7 +372,6 @@
         .theme-toggle:hover { transform: scale(1.1) rotate(15deg); }
         .theme-toggle svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; }
 
-        /* Mobil */
         @media (max-width: 640px) {
             .main-container { padding: 1rem; }
             .post-card { padding: 1.2rem; }
@@ -388,7 +380,6 @@
 </head>
 <body>
 
-    <!-- ÜST MENÜ -->
     <header class="app-header">
         <div class="header-inner">
             <a href="index.html" class="nav-back">
@@ -400,10 +391,8 @@
         </div>
     </header>
 
-    <!-- ANA İÇERİK -->
     <main class="main-container">
         
-        <!-- GÖNDERİ OLUŞTURMA -->
         <div class="create-post-box">
             <div class="create-post-header">
                 <div class="avatar" id="userAvatar">K</div>
@@ -422,9 +411,7 @@
             </div>
         </div>
 
-        <!-- AKIŞ -->
         <div id="feedContainer">
-            <!-- Skeleton Loader -->
             <div id="skeletonLoader">
                 <div class="post-card">
                     <div class="post-header">
@@ -449,10 +436,8 @@
                 </div>
             </div>
 
-            <!-- Gerçek Gönderiler -->
             <div id="postsList" style="display: none;"></div>
 
-            <!-- Boş Durum -->
             <div id="emptyState" style="display: none;">
                 <div class="empty-state">
                     <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
@@ -464,15 +449,11 @@
 
     </main>
 
-    <!-- TEMA BUTONU -->
     <button class="theme-toggle" id="themeToggle" aria-label="Tema değiştir">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
     </button>
 
     <script>
-        // ============================================================
-        // TEMA YÖNETİMİ
-        // ============================================================
         const themeToggle = document.getElementById('themeToggle');
         const html = document.documentElement;
         const MOON_SVG = '<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
@@ -494,16 +475,10 @@
 
         initTheme();
 
-        // ============================================================
-        // SUPABASE BAĞLANTISI
-        // ============================================================
         const SUPABASE_URL = 'https://bdxvgtxregsonbvhvdav.supabase.co';
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJkeHZndHhyZWdzb25idmh2ZGF2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk0MzM4ODcsImV4cCI6MjEwNTAwOTg4N30.7gQGqcvDzTKpQyjnRkmcCrwPny3m5pfUOy4BWk7O0CQ';
-        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        // ============================================================
-        // DEĞİŞKENLER
-        // ============================================================
         let currentUser = null;
         let currentUserProfile = null;
         let currentPage = 0;
@@ -511,11 +486,8 @@
         let isLoading = false;
         let hasMorePosts = true;
 
-        // ============================================================
-        // OTURUM KONTROLÜ
-        // ============================================================
         async function checkAuth() {
-            const { data: { session } } = await supabase.auth.getSession();
+            const { data: { session } } = await supabaseClient.auth.getSession();
             
             if (!session) {
                 window.location.href = 'giris.html';
@@ -524,8 +496,7 @@
 
             currentUser = session.user;
 
-            // Kullanıcı profilini al
-            const { data: profile } = await supabase
+            const { data: profile } = await supabaseClient
                 .from('profiles')
                 .select('*')
                 .eq('id', currentUser.id)
@@ -533,7 +504,6 @@
 
             currentUserProfile = profile;
 
-            // Avatarı güncelle
             const avatarEl = document.getElementById('userAvatar');
             if (profile?.avatar_url) {
                 avatarEl.innerHTML = `<img src="${profile.avatar_url}" alt="">`;
@@ -545,9 +515,6 @@
             return true;
         }
 
-        // ============================================================
-        // ZAMAN HESAPLAMA
-        // ============================================================
         function getTimeAgo(dateString) {
             if (!dateString) return '';
             const date = new Date(dateString);
@@ -566,9 +533,6 @@
             return `${Math.floor(months / 12)} yıl önce`;
         }
 
-        // ============================================================
-        // GÖNDERİ OLUŞTURMA
-        // ============================================================
         const postInput = document.getElementById('postInput');
         const submitBtn = document.getElementById('submitPostBtn');
 
@@ -583,7 +547,7 @@
             submitBtn.disabled = true;
             submitBtn.textContent = 'Paylaşılıyor...';
 
-            const { error } = await supabase
+            const { error } = await supabaseClient
                 .from('gonderiler')
                 .insert([{ 
                     icerik: content, 
@@ -598,7 +562,6 @@
             } else {
                 postInput.value = '';
                 submitBtn.textContent = 'Paylaş';
-                // Sayfayı yenile
                 currentPage = 0;
                 hasMorePosts = true;
                 document.getElementById('postsList').innerHTML = '';
@@ -606,9 +569,6 @@
             }
         });
 
-        // ============================================================
-        // GÖNDERİLERİ YÜKLE
-        // ============================================================
         async function loadPosts() {
             if (isLoading || !hasMorePosts) return;
             
@@ -625,8 +585,7 @@
             const from = currentPage * postsPerPage;
             const to = from + postsPerPage - 1;
 
-            // Gönderileri al
-            const { data: posts, error } = await supabase
+            const { data: posts, error } = await supabaseClient
                 .from('gonderiler')
                 .select('*')
                 .order('olusturulma_tarihi', { ascending: false })
@@ -652,25 +611,22 @@
                 hasMorePosts = false;
             }
 
-            // Her gönderi için yazar bilgisini al
             const postsWithAuthors = await Promise.all(
                 posts.map(async (post) => {
-                    const { data: author } = await supabase
+                    const { data: author } = await supabaseClient
                         .from('profiles')
                         .select('*')
                         .eq('id', post.kullanici_id)
                         .single();
                     
-                    // Beğeni sayısını al
-                    const { count: likeCount } = await supabase
+                    const { count: likeCount } = await supabaseClient
                         .from('begeniler')
                         .select('*', { count: 'exact', head: true })
                         .eq('gonderi_id', post.id);
 
-                    // Kullanıcı beğenmiş mi?
                     let isLiked = false;
                     if (currentUser) {
-                        const { data: likeData } = await supabase
+                        const { data: likeData } = await supabaseClient
                             .from('begeniler')
                             .select('id')
                             .eq('gonderi_id', post.id)
@@ -697,9 +653,6 @@
             isLoading = false;
         }
 
-        // ============================================================
-        // GÖNDERİLERİ GÖSTER
-        // ============================================================
         function renderPosts(posts) {
             const container = document.getElementById('postsList');
             
@@ -743,9 +696,6 @@
             });
         }
 
-        // ============================================================
-        // BEĞENİ SİSTEMİ
-        // ============================================================
         window.toggleLike = async function(btn) {
             const postId = btn.dataset.postId;
             const isLiked = btn.classList.contains('liked');
@@ -753,8 +703,7 @@
             let count = parseInt(countSpan.textContent);
 
             if (isLiked) {
-                // Beğeniyi kaldır
-                const { error } = await supabase
+                const { error } = await supabaseClient
                     .from('begeniler')
                     .delete()
                     .eq('gonderi_id', postId)
@@ -765,8 +714,7 @@
                     countSpan.textContent = count - 1;
                 }
             } else {
-                // Beğeni ekle
-                const { error } = await supabase
+                const { error } = await supabaseClient
                     .from('begeniler')
                     .insert([{
                         gonderi_id: postId,
@@ -780,18 +728,12 @@
             }
         };
 
-        // ============================================================
-        // SONSUZ KAYDIRMA
-        // ============================================================
         window.addEventListener('scroll', () => {
             if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 500) {
                 loadPosts();
             }
         });
 
-        // ============================================================
-        // BAŞLAT
-        // ============================================================
         document.addEventListener('DOMContentLoaded', async () => {
             const isAuth = await checkAuth();
             if (isAuth) {
