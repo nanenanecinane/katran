@@ -47,7 +47,6 @@
         .form-textarea { resize: vertical; min-height: 100px; }
         .form-hint { font-size: 0.75rem; color: var(--toz); margin-top: 0.3rem; }
 
-        /* Avatar Upload */
         .avatar-upload { display: flex; flex-direction: column; align-items: center; margin-bottom: 2rem; }
         .avatar-preview {
             width: 120px; height: 120px; border-radius: 50%; background: var(--karanfil-subtle);
@@ -116,12 +115,12 @@
 
             <div class="form-group">
                 <label class="form-label" for="fullName">Ad Soyad</label>
-                <input type="text" id="fullName" class="form-input" placeholder="Örn: Nane N. Cinane">
+                <input type="text" id="fullName" class="form-input" placeholder="Örn:Katran Kullanıcısı">
             </div>
 
             <div class="form-group">
                 <label class="form-label" for="username">Kullanıcı Adı</label>
-                <input type="text" id="username" class="form-input" placeholder="Örn: nanenanecinane" pattern="^[a-zA-Z0-9_]+$" title="Sadece harf, rakam ve alt çizgi (_)">
+                <input type="text" id="username" class="form-input" placeholder="Örn: katrankullanicisi" pattern="^[a-zA-Z0-9_]+$" title="Sadece harf, rakam ve alt çizgi (_)">
                 <div class="form-hint">Profil linkiniz: katran.com/profil?user=kullaniciadi</div>
             </div>
 
@@ -167,7 +166,14 @@
             if (!session) { window.location.href = 'giris.html'; return; }
             currentUser = session.user;
 
-            const { data: profile } = await sb.from('profiles').select('*').eq('id', currentUser.id).maybeSingle();
+            const { data: profile, error } = await sb.from('profiles').select('*').eq('id', currentUser.id).maybeSingle();
+            
+            if (error) {
+                console.error('Profil yükleme hatası:', error);
+                showToast('Profil yüklenirken hata: ' + error.message, 'error');
+                return;
+            }
+            
             if (profile) {
                 document.getElementById('fullName').value = profile.full_name || '';
                 document.getElementById('username').value = profile.username || '';
@@ -229,8 +235,10 @@
 
                         resolve({ dataUrl, sizeKB: Math.round(sizeKB) });
                     };
+                    img.onerror = reject;
                     img.src = e.target.result;
                 };
+                reader.onerror = reject;
                 reader.readAsDataURL(file);
             });
         }
@@ -255,6 +263,7 @@
                 document.getElementById('avatarInitial').style.display = 'none';
                 showToast(`✓ ${result.sizeKB}KB'a sıkıştırıldı`, 'success');
             } catch (err) {
+                console.error(err);
                 showToast('Resim işlenemedi.', 'error');
             } finally {
                 document.getElementById('compressingText').style.display = 'none';
@@ -273,21 +282,36 @@
             // Yeni avatar varsa yükle
             if (compressedAvatarData) {
                 try {
+                    // Dosya yolu: kullanıcı-id/avatar.webp
                     const fileName = `${currentUser.id}/avatar.webp`;
                     const base64Response = await fetch(compressedAvatarData);
                     const blob = await base64Response.blob();
 
-                    const { error: uploadError } = await sb.storage
-                        .from('profil-fotograflari')
-                        .upload(fileName, blob, { contentType: 'image/webp', upsert: true });
+                    console.log('Yükleniyor:', fileName, 'Boyut:', blob.size);
 
-                    if (uploadError) throw uploadError;
+                    const { data, error: uploadError } = await sb.storage
+                        .from('profil-fotograflari')
+                        .upload(fileName, blob, { 
+                            contentType: 'image/webp', 
+                            upsert: true 
+                        });
+
+                    if (uploadError) {
+                        console.error('Upload hatası:', uploadError);
+                        showToast('Fotoğraf yüklenemedi: ' + uploadError.message, 'error');
+                        btn.disabled = false;
+                        btn.textContent = 'Değişiklikleri Kaydet';
+                        return;
+                    }
+
+                    console.log('Yüklendi:', data);
 
                     const { data: urlData } = sb.storage.from('profil-fotograflari').getPublicUrl(fileName);
                     avatarUrl = urlData.publicUrl;
+                    console.log('Public URL:', avatarUrl);
                 } catch (err) {
-                    console.error(err);
-                    showToast('Fotoğraf yüklenemedi.', 'error');
+                    console.error('Avatar yükleme hatası:', err);
+                    showToast('Fotoğraf yüklenirken hata: ' + err.message, 'error');
                     btn.disabled = false;
                     btn.textContent = 'Değişiklikleri Kaydet';
                     return;
@@ -308,9 +332,12 @@
                 updateData.avatar_url = avatarUrl;
             }
 
+            console.log('Güncellenecek veri:', updateData);
+
             const { error } = await sb.from('profiles').update(updateData).eq('id', currentUser.id);
 
             if (error) {
+                console.error('Güncelleme hatası:', error);
                 showToast('Hata: ' + (error.message || 'Kayıt başarısız'), 'error');
                 btn.disabled = false;
                 btn.textContent = 'Değişiklikleri Kaydet';
@@ -325,4 +352,4 @@
         document.addEventListener('DOMContentLoaded', init);
     </script>
 </body>
-            </html>
+</html>
