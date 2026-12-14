@@ -6,28 +6,14 @@
     <title>Profili Düzenle - Katran Dergi</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
-        :root{
-            --katran:#0a0808;--kagit:#f4efe8;--kagit-dark:#e6ded5;
-            --muted:#7a7068;--toz:#a89e94;
-            --karanfil:#b04455;--karanfil-dark:#8b2e3e;
-            --karanfil-subtle:rgba(176,68,85,.06);
-            --serif:'Playfair Display',serif;
-            --sans:'Inter',sans-serif;
-            --mono:'JetBrains Mono',monospace;
-            --r:10px;--sh:0 2px 12px -4px rgba(0,0,0,.06);
-        }
-        [data-theme="katran"]{
-            --katran:#f8ece8;--kagit:#0d0405;--kagit-dark:#17090c;
-            --muted:#c8a0a8;--toz:#8a6068;
-            --sh:0 2px 12px -4px rgba(0,0,0,.4);
-        }
+        :root{--katran:#0a0808;--kagit:#f4efe8;--kagit-dark:#e6ded5;--muted:#7a7068;--toz:#a89e94;--karanfil:#b04455;--karanfil-dark:#8b2e3e;--karanfil-subtle:rgba(176,68,85,.08);--serif:'Playfair Display',serif;--sans:'Inter',sans-serif;--r:10px;--sh:0 2px 12px -4px rgba(0,0,0,.06)}
+        [data-theme="katran"]{--katran:#f8ece8;--kagit:#0d0405;--kagit-dark:#17090c;--muted:#c8a0a8;--toz:#8a6068;--sh:0 2px 12px -4px rgba(0,0,0,.4)}
         *{margin:0;padding:0;box-sizing:border-box}
         body{font-family:var(--sans);background:var(--kagit);color:var(--katran);line-height:1.5;transition:background .4s,color .4s;min-height:100vh;display:flex;flex-direction:column}
 
-        /* HEADER */
         .app-header{position:sticky;top:0;background:rgba(244,239,232,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(176,68,85,.1);z-index:100}
         [data-theme="katran"] .app-header{background:rgba(13,4,5,.95)}
         .header-inner{max-width:600px;margin:0 auto;padding:.4rem 1rem;display:flex;align-items:center;gap:.8rem}
@@ -36,10 +22,8 @@
         .nav-back svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
         .page-title{font-family:var(--serif);font-weight:700;font-size:1rem;color:var(--katran);flex:1}
 
-        /* MAIN */
         .main-container{max-width:600px;margin:0 auto;padding:1.2rem 1rem;flex:1;width:100%}
 
-        /* AVATAR UPLOAD */
         .avatar-section{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;padding-bottom:1.2rem;border-bottom:1px solid rgba(176,68,85,.08)}
         .avatar-wrapper{position:relative;flex-shrink:0}
         .avatar-preview{width:80px;height:80px;border-radius:50%;background:var(--karanfil-subtle);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;color:var(--karanfil);font-size:2rem;overflow:hidden;cursor:pointer;border:2px solid rgba(176,68,85,.15);transition:all .2s}
@@ -53,7 +37,6 @@
         .avatar-info p{font-size:.75rem;color:var(--muted);line-height:1.4}
         .compressing-text{font-size:.72rem;color:var(--karanfil);margin-top:.3rem;font-style:italic;display:none}
 
-        /* FORM */
         .form-group{margin-bottom:1rem}
         .form-label{display:block;font-size:.72rem;font-weight:600;color:var(--muted);margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.04em}
         .form-input,.form-textarea{width:100%;padding:.6rem .8rem;border:1px solid rgba(176,68,85,.15);background:transparent;border-radius:var(--r);font-family:var(--sans);font-size:.88rem;color:var(--katran);outline:none;transition:border-color .15s}
@@ -64,12 +47,10 @@
         .form-hint a:hover{text-decoration:underline}
         .char-count{font-size:.68rem;color:var(--muted);text-align:right;margin-top:.2rem}
 
-        /* BUTTONS */
         .btn-primary{width:100%;background:var(--karanfil);color:#fff;border:none;padding:.7rem;border-radius:50px;font-weight:600;font-size:.85rem;cursor:pointer;transition:all .15s;font-family:var(--sans);margin-top:1.2rem}
         .btn-primary:hover{background:var(--karanfil-dark);transform:translateY(-1px)}
         .btn-primary:disabled{background:var(--muted);cursor:not-allowed;transform:none}
 
-        /* TOAST */
         .toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--katran);color:var(--kagit);padding:.5rem 1.1rem;border-radius:50px;font-size:.78rem;font-weight:500;box-shadow:0 4px 16px rgba(0,0,0,.2);z-index:9999;opacity:0;transition:all .25s ease;pointer-events:none}
         .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
         .toast.success{background:#2d8a4e;color:#fff}
@@ -151,7 +132,6 @@
 
         let currentUser=null;
         let compressedAvatarData=null;
-        let currentAvatarUrl=null; // Eski avatar URL'si (silmek için)
 
         function showToast(msg,type=''){
             const t=document.getElementById('toast');
@@ -160,23 +140,6 @@
             setTimeout(()=>t.classList.remove('show'),3000);
         }
 
-        // URL'den dosya yolunu çıkar
-        function extractPathFromUrl(url){
-            if(!url)return null;
-            const match=url.match(/\/object\/public\/[^/]+\/(.+)$/);
-            return match?match[1]:null;
-        }
-
-        // Storage'dan dosya sil
-        async function deleteFromStorage(filePath){
-            if(!filePath)return;
-            try{
-                await sb.storage.from(BUCKET).remove([filePath]);
-                console.log('Eski fotoğraf silindi:',filePath);
-            }catch(e){console.error('Storage silme hatası:',e);}
-        }
-
-        // 1. Oturum ve Mevcut Verileri Yükle
         async function init(){
             const {data:{session}}=await sb.auth.getSession();
             if(!session){window.location.href='giris.html';return;}
@@ -199,8 +162,6 @@
                 document.getElementById('bioCount').textContent=(profile.bio||'').length;
                 document.getElementById('usernamePreview').textContent=profile.username||'kullaniciadi';
 
-                currentAvatarUrl=profile.avatar_url; // Eski avatar'ı kaydet
-
                 if(profile.avatar_url){
                     document.getElementById('avatarImg').src=profile.avatar_url;
                     document.getElementById('avatarImg').style.display='block';
@@ -212,7 +173,6 @@
             }
         }
 
-        // 2. Karakter Sayacı
         document.getElementById('bio').addEventListener('input',e=>{
             document.getElementById('bioCount').textContent=e.target.value.length;
         });
@@ -221,7 +181,6 @@
             document.getElementById('usernamePreview').textContent=e.target.value||'kullaniciadi';
         });
 
-        // 3. Fotoğraf Sıkıştırma (Max 200x200, Max 100KB)
         function compressImage(file){
             return new Promise((resolve,reject)=>{
                 const reader=new FileReader();
@@ -266,7 +225,6 @@
             });
         }
 
-        // 4. Avatar Seçimi ve Önizleme
         document.getElementById('avatarInput').addEventListener('change',async e=>{
             const file=e.target.files[0];
             if(!file)return;
@@ -293,7 +251,6 @@
             }
         });
 
-        // 5. Formu Kaydet
         document.getElementById('profileForm').addEventListener('submit',async e=>{
             e.preventDefault();
             const btn=document.getElementById('saveBtn');
@@ -301,16 +258,12 @@
             btn.textContent='Kaydediliyor...';
 
             let newAvatarUrl=null;
-            let oldAvatarPath=null;
 
-            // Yeni avatar varsa yükle
             if(compressedAvatarData){
                 try{
                     const fileName=`${currentUser.id}/avatar.webp`;
                     const base64Response=await fetch(compressedAvatarData);
                     const blob=await base64Response.blob();
-
-                    console.log('Yükleniyor:',fileName,'Boyut:',blob.size);
 
                     const {data,error:uploadError}=await sb.storage
                         .from(BUCKET)
@@ -324,16 +277,7 @@
                         return;
                     }
 
-                    console.log('Yüklendi:',data);
-
-                    // Doğrudan public URL oluştur
                     newAvatarUrl=`${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${fileName}`;
-                    console.log('Public URL:',newAvatarUrl);
-
-                    // Eski avatar'ın yolunu çıkar (silmek için)
-                    if(currentAvatarUrl){
-                        oldAvatarPath=extractPathFromUrl(currentAvatarUrl);
-                    }
                 }catch(err){
                     console.error('Avatar yükleme hatası:',err);
                     showToast('Fotoğraf yüklenirken hata: '+err.message,'error');
@@ -343,7 +287,6 @@
                 }
             }
 
-            // Veritabanını güncelle
             const updateData={
                 full_name:document.getElementById('fullName').value.trim(),
                 username:document.getElementById('username').value.trim(),
@@ -357,8 +300,6 @@
                 updateData.avatar_url=newAvatarUrl;
             }
 
-            console.log('Güncellenecek veri:',updateData);
-
             const {error}=await sb.from('profiles').update(updateData).eq('id',currentUser.id);
 
             if(error){
@@ -367,11 +308,6 @@
                 btn.disabled=false;
                 btn.textContent='Değişiklikleri Kaydet';
             }else{
-                // Eski fotoğrafı sil (eğer yeni fotoğraf yüklendiyse)
-                if(oldAvatarPath&&oldAvatarPath!==`${currentUser.id}/avatar.webp`){
-                    await deleteFromStorage(oldAvatarPath);
-                }
-                
                 showToast('Profil başarıyla güncellendi!','success');
                 setTimeout(()=>{
                     window.location.href='profil.html';
@@ -382,4 +318,4 @@
         document.addEventListener('DOMContentLoaded',init);
     </script>
 </body>
-</html>
+                        </html>
