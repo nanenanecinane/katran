@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Meclis Kur - Katran Dergi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        :root{--katran:#0a0808;--kagit:#f4efe8;--kagit-dark:#e6ded5;--muted:#7a7068;--toz:#a89e94;--karanfil:#b04455;--karanfil-dark:#8b2e3e;--karanfil-subtle:rgba(176,68,85,.06);--serif:'Playfair Display',serif;--sans:'Inter',sans-serif}
+        [data-theme="katran"]{--katran:#f8ece8;--kagit:#0d0405;--kagit-dark:#17090c;--muted:#c8a0a8;--toz:#8a6068}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:var(--sans);background:var(--kagit);color:var(--katran);line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+        .app-header{position:sticky;top:0;background:rgba(244,239,232,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(176,68,85,.1);z-index:100}
+        [data-theme="katran"] .app-header{background:rgba(13,4,5,.95)}
+        .header-inner{max-width:600px;margin:0 auto;padding:.4rem 1rem;display:flex;align-items:center;gap:.8rem}
+        .nav-back{background:none;border:none;color:var(--katran);cursor:pointer;padding:.3rem;border-radius:50%;transition:all .15s;display:flex;align-items:center;justify-content:center;text-decoration:none}
+        .nav-back:hover{background:var(--karanfil-subtle);color:var(--karanfil)}
+        .nav-back svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+        .page-title{font-family:var(--serif);font-weight:700;font-size:1rem;color:var(--katran);flex:1}
+        .main-container{max-width:600px;margin:0 auto;padding:1.2rem 1rem;flex:1;width:100%}
+        .form-group{margin-bottom:1rem}
+        .form-label{display:block;font-size:.72rem;font-weight:600;color:var(--muted);margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.04em}
+        .form-input,.form-textarea{width:100%;padding:.6rem .8rem;border:1px solid rgba(176,68,85,.15);background:transparent;border-radius:10px;font-family:var(--sans);font-size:.88rem;color:var(--katran);outline:none;transition:border-color .15s}
+        .form-input:focus,.form-textarea:focus{border-color:var(--karanfil)}
+        .form-textarea{resize:vertical;min-height:80px;line-height:1.5}
+        .form-hint{font-size:.68rem;color:var(--toz);margin-top:.2rem}
+        .btn-primary{width:100%;background:var(--karanfil);color:#fff;border:none;padding:.7rem;border-radius:50px;font-weight:600;font-size:.85rem;cursor:pointer;transition:all .15s;font-family:var(--sans);margin-top:1.2rem}
+        .btn-primary:hover{background:var(--karanfil-dark)}
+        .btn-primary:disabled{background:var(--muted);cursor:not-allowed}
+        .toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--katran);color:var(--kagit);padding:.5rem 1.1rem;border-radius:50px;font-size:.78rem;font-weight:500;box-shadow:0 4px 16px rgba(0,0,0,.2);z-index:9999;opacity:0;transition:all .25s ease;pointer-events:none}
+        .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+        .toast.success{background:#2d8a4e;color:#fff}
+        .toast.error{background:#d64545;color:#fff}
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-inner">
+            <a href="mesajlar.html?tab=meclisler" class="nav-back"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></a>
+            <div class="page-title">Meclis Kur</div>
+        </div>
+    </header>
+    <main class="main-container">
+        <form id="meclisForm">
+            <div class="form-group">
+                <label class="form-label" for="meclisAd">Meclis Adı *</label>
+                <input type="text" id="meclisAd" class="form-input" placeholder="Örn: Şiir Meclisi, Sol Okuma Grubu" required maxlength="50">
+                <div class="form-hint">Kısa ve akılda kalıcı bir isim seç.</div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="meclisAciklama">Hakkında (Açıklama)</label>
+                <textarea id="meclisAciklama" class="form-textarea" placeholder="Bu meclis ne hakkında? Amacı ne?" maxlength="500"></textarea>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="meclisKurallar">Kurallar</label>
+                <textarea id="meclisKurallar" class="form-textarea" placeholder="Üyelerin uyması gereken kurallar (her satıra bir kural)" maxlength="1000"></textarea>
+                <div class="form-hint">Her satır bir kural olarak listelenecek.</div>
+            </div>
+            <button type="submit" class="btn-primary" id="submitBtn">Meclisi Kur</button>
+        </form>
+    </main>
+    <div class="toast" id="toast"></div>
+    <script>
+        const SUPABASE_URL='https://bdxvgtxregsonbvhvdav.supabase.co';
+        const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJkeHZndHhyZWdzb25idmh2ZGF2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk0MzM4ODcsImV4cCI6MjEwNTAwOTg4N30.7gQGqcvDzTKpQyjnRkmcCrwPny3m5pfUOy4BWk7O0CQ';
+        const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+        let currentUser=null;
+        const html=document.documentElement;
+        html.setAttribute('data-theme',localStorage.getItem('katran-theme')||'light');
+        function showToast(m,type=''){const t=document.getElementById('toast');t.textContent=m;t.className='toast show '+type;setTimeout(()=>t.classList.remove('show'),3000);}
+        async function init(){
+            const {data:{session}}=await sb.auth.getSession();
+            if(!session){window.location.href='giris.html';return;}
+            currentUser=session.user;
+        }
+        document.getElementById('meclisForm').addEventListener('submit',async e=>{
+            e.preventDefault();
+            const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='Kuruluyor...';
+            const ad=document.getElementById('meclisAd').value.trim();
+            const aciklama=document.getElementById('meclisAciklama').value.trim();
+            const kurallar=document.getElementById('meclisKurallar').value.trim();
+            if(!ad){showToast('Meclis adı gerekli.','error');btn.disabled=false;btn.textContent='Meclisi Kur';return;}
+            const {data:meclis,error}=await sb.from('meclisler').insert([{ad,aciklama,kurallar,kurucu_id:currentUser.id}]).select().single();
+            if(error){showToast('Hata: '+error.message,'error');btn.disabled=false;btn.textContent='Meclisi Kur';return;}
+            await sb.from('meclis_uyeleri').insert([{meclis_id:meclis.id,kullanici_id:currentUser.id}]);
+            showToast('Meclis kuruldu!','success');
+            setTimeout(()=>{window.location.href='meclis.html?id='+meclis.id;},1000);
+        });
+        document.addEventListener('DOMContentLoaded',init);
+    </script>
+</body>
+</html>
