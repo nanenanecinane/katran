@@ -6,86 +6,78 @@
     <title>Profili Düzenle - Katran Dergi</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
     <style>
-        :root {
-            --katran: #0a0808; --kagit: #f4efe8; --kagit-dark: #e6ded5;
-            --muted: #7a7068; --toz: #a89e94;
-            --karanfil: #b04455; --karanfil-dark: #8b2e3e;
-            --karanfil-subtle: rgba(176, 68, 85, 0.08);
-            --font-serif: 'Playfair Display', serif;
-            --font-sans: 'Inter', sans-serif;
-            --radius: 12px; --shadow: 0 4px 20px -5px rgba(0,0,0,0.05);
+        :root{
+            --katran:#0a0808;--kagit:#f4efe8;--kagit-dark:#e6ded5;
+            --muted:#7a7068;--toz:#a89e94;
+            --karanfil:#b04455;--karanfil-dark:#8b2e3e;
+            --karanfil-subtle:rgba(176,68,85,.06);
+            --serif:'Playfair Display',serif;
+            --sans:'Inter',sans-serif;
+            --mono:'JetBrains Mono',monospace;
+            --r:10px;--sh:0 2px 12px -4px rgba(0,0,0,.06);
         }
-        [data-theme="katran"] {
-            --katran: #f8ece8; --kagit: #0d0405; --kagit-dark: #17090c;
-            --muted: #c8a0a8; --toz: #8a6068;
-            --shadow: 0 4px 20px -5px rgba(0,0,0,0.3);
+        [data-theme="katran"]{
+            --katran:#f8ece8;--kagit:#0d0405;--kagit-dark:#17090c;
+            --muted:#c8a0a8;--toz:#8a6068;
+            --sh:0 2px 12px -4px rgba(0,0,0,.4);
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: var(--font-sans); background: var(--kagit); color: var(--katran); line-height: 1.6; transition: background 0.4s, color 0.4s; min-height: 100vh; display: flex; flex-direction: column; }
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:var(--sans);background:var(--kagit);color:var(--katran);line-height:1.5;transition:background .4s,color .4s;min-height:100vh;display:flex;flex-direction:column}
 
-        .app-header { position: sticky; top: 0; background: rgba(244, 239, 232, 0.92); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(176, 68, 85, 0.15); z-index: 100; }
-        [data-theme="katran"] .app-header { background: rgba(13, 4, 5, 0.92); }
-        .header-inner { max-width: 600px; margin: 0 auto; padding: 0.8rem 1.5rem; display: flex; align-items: center; gap: 1rem; }
-        .nav-back { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--muted); font-weight: 500; font-size: 0.9rem; transition: color 0.2s; }
-        .nav-back:hover { color: var(--karanfil); }
-        .page-title { font-family: var(--font-serif); font-weight: 700; font-size: 1.2rem; color: var(--katran); }
+        /* HEADER */
+        .app-header{position:sticky;top:0;background:rgba(244,239,232,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(176,68,85,.1);z-index:100}
+        [data-theme="katran"] .app-header{background:rgba(13,4,5,.95)}
+        .header-inner{max-width:600px;margin:0 auto;padding:.4rem 1rem;display:flex;align-items:center;gap:.8rem}
+        .nav-back{background:none;border:none;color:var(--muted);cursor:pointer;padding:.3rem;border-radius:50%;transition:all .15s;display:flex;align-items:center;justify-content:center;text-decoration:none}
+        .nav-back:hover{background:var(--karanfil-subtle);color:var(--karanfil)}
+        .nav-back svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+        .page-title{font-family:var(--serif);font-weight:700;font-size:1rem;color:var(--katran);flex:1}
 
-        .main-container { max-width: 600px; margin: 0 auto; padding: 2rem 1.5rem; flex: 1; width: 100%; }
+        /* MAIN */
+        .main-container{max-width:600px;margin:0 auto;padding:1.2rem 1rem;flex:1;width:100%}
 
-        .form-group { margin-bottom: 1.5rem; }
-        .form-label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; }
-        .form-input, .form-textarea {
-            width: 100%; padding: 0.8rem 1rem; border: 1px solid rgba(176, 68, 85, 0.2);
-            background: transparent; border-radius: var(--radius); font-family: var(--font-sans);
-            font-size: 1rem; color: var(--katran); outline: none; transition: border-color 0.2s;
-        }
-        .form-input:focus, .form-textarea:focus { border-color: var(--karanfil); }
-        .form-textarea { resize: vertical; min-height: 100px; }
-        .form-hint { font-size: 0.75rem; color: var(--toz); margin-top: 0.3rem; }
+        /* AVATAR UPLOAD */
+        .avatar-section{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;padding-bottom:1.2rem;border-bottom:1px solid rgba(176,68,85,.08)}
+        .avatar-wrapper{position:relative;flex-shrink:0}
+        .avatar-preview{width:80px;height:80px;border-radius:50%;background:var(--karanfil-subtle);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;color:var(--karanfil);font-size:2rem;overflow:hidden;cursor:pointer;border:2px solid rgba(176,68,85,.15);transition:all .2s}
+        .avatar-preview:hover{border-color:var(--karanfil);transform:scale(1.02)}
+        .avatar-preview img{width:100%;height:100%;object-fit:cover}
+        .avatar-overlay{position:absolute;inset:0;background:rgba(0,0,0,.6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.7rem;opacity:0;transition:opacity .2s;font-family:var(--sans)}
+        .avatar-preview:hover .avatar-overlay{opacity:1}
+        .avatar-input{display:none}
+        .avatar-info{flex:1}
+        .avatar-info h3{font-family:var(--serif);font-size:.95rem;font-weight:700;margin-bottom:.2rem}
+        .avatar-info p{font-size:.75rem;color:var(--muted);line-height:1.4}
+        .compressing-text{font-size:.72rem;color:var(--karanfil);margin-top:.3rem;font-style:italic;display:none}
 
-        .avatar-upload { display: flex; flex-direction: column; align-items: center; margin-bottom: 2rem; }
-        .avatar-preview {
-            width: 120px; height: 120px; border-radius: 50%; background: var(--karanfil-subtle);
-            display: flex; align-items: center; justify-content: center; font-family: var(--font-serif);
-            font-weight: 700; color: var(--karanfil); font-size: 2.5rem; overflow: hidden;
-            border: 3px solid var(--kagit); box-shadow: var(--shadow); position: relative; cursor: pointer;
-            transition: transform 0.2s;
-        }
-        .avatar-preview:hover { transform: scale(1.02); }
-        .avatar-preview img { width: 100%; height: 100%; object-fit: cover; }
-        .avatar-overlay {
-            position: absolute; inset: 0; background: rgba(0,0,0,0.5); color: white;
-            display: flex; align-items: center; justify-content: center; font-size: 0.8rem;
-            opacity: 0; transition: opacity 0.2s; font-family: var(--font-sans);
-        }
-        .avatar-preview:hover .avatar-overlay { opacity: 1; }
-        .avatar-input { display: none; }
-        .compressing-text { font-size: 0.8rem; color: var(--karanfil); margin-top: 0.5rem; display: none; font-style: italic; }
+        /* FORM */
+        .form-group{margin-bottom:1rem}
+        .form-label{display:block;font-size:.72rem;font-weight:600;color:var(--muted);margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.04em}
+        .form-input,.form-textarea{width:100%;padding:.6rem .8rem;border:1px solid rgba(176,68,85,.15);background:transparent;border-radius:var(--r);font-family:var(--sans);font-size:.88rem;color:var(--katran);outline:none;transition:border-color .15s}
+        .form-input:focus,.form-textarea:focus{border-color:var(--karanfil)}
+        .form-textarea{resize:vertical;min-height:80px;line-height:1.5}
+        .form-hint{font-size:.68rem;color:var(--toz);margin-top:.2rem}
+        .form-hint a{color:var(--karanfil);text-decoration:none}
+        .form-hint a:hover{text-decoration:underline}
+        .char-count{font-size:.68rem;color:var(--muted);text-align:right;margin-top:.2rem}
 
-        .btn-primary {
-            width: 100%; background: var(--karanfil); color: white; border: none;
-            padding: 0.9rem; border-radius: 50px; font-weight: 600; font-size: 1rem;
-            cursor: pointer; transition: all 0.2s; font-family: var(--font-sans); margin-top: 1rem;
-        }
-        .btn-primary:hover { background: var(--karanfil-dark); transform: translateY(-1px); }
-        .btn-primary:disabled { background: var(--muted); cursor: not-allowed; transform: none; }
+        /* BUTTONS */
+        .btn-primary{width:100%;background:var(--karanfil);color:#fff;border:none;padding:.7rem;border-radius:50px;font-weight:600;font-size:.85rem;cursor:pointer;transition:all .15s;font-family:var(--sans);margin-top:1.2rem}
+        .btn-primary:hover{background:var(--karanfil-dark);transform:translateY(-1px)}
+        .btn-primary:disabled{background:var(--muted);cursor:not-allowed;transform:none}
 
-        .toast {
-            position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%) translateY(100px);
-            background: var(--katran); color: var(--kagit); padding: 0.8rem 1.5rem; border-radius: 50px;
-            font-size: 0.9rem; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,0.2); z-index: 9999;
-            opacity: 0; transition: all 0.3s ease; pointer-events: none;
-        }
-        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-        .toast.success { background: #2d8a4e; color: white; }
-        .toast.error { background: #d64545; color: white; }
+        /* TOAST */
+        .toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--katran);color:var(--kagit);padding:.5rem 1.1rem;border-radius:50px;font-size:.78rem;font-weight:500;box-shadow:0 4px 16px rgba(0,0,0,.2);z-index:9999;opacity:0;transition:all .25s ease;pointer-events:none}
+        .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+        .toast.success{background:#2d8a4e;color:#fff}
+        .toast.error{background:#d64545;color:#fff}
 
-        @media (max-width: 640px) {
-            .main-container { padding: 1.5rem 1rem; }
+        @media (max-width:640px){
+            .main-container{padding:1rem .8rem}
+            .avatar-section{flex-direction:column;text-align:center}
         }
     </style>
 </head>
@@ -94,40 +86,45 @@
     <header class="app-header">
         <div class="header-inner">
             <a href="profil.html" class="nav-back">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-                Geri Dön
+                <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
             </a>
             <div class="page-title">Profili Düzenle</div>
         </div>
     </header>
 
     <main class="main-container">
-        <form id="profileForm">
-            <div class="avatar-upload">
+        <div class="avatar-section">
+            <div class="avatar-wrapper">
                 <label class="avatar-preview" id="avatarPreview" for="avatarInput">
                     <span id="avatarInitial">K</span>
-                    <img id="avatarImg" src="" style="display: none;" alt="Profil">
+                    <img id="avatarImg" src="" style="display:none" alt="Profil">
                     <div class="avatar-overlay">Değiştir</div>
                 </label>
                 <input type="file" id="avatarInput" class="avatar-input" accept="image/*">
-                <div class="compressing-text" id="compressingText">⚙️ Sıkıştırılıyor ve yükleniyor...</div>
             </div>
+            <div class="avatar-info">
+                <h3>Profil Fotoğrafı</h3>
+                <p>Otomatik olarak 200x200 piksele ve 100KB altına sıkıştırılır.</p>
+                <div class="compressing-text" id="compressingText">⚙️ Sıkıştırılıyor...</div>
+            </div>
+        </div>
 
+        <form id="profileForm">
             <div class="form-group">
                 <label class="form-label" for="fullName">Ad Soyad</label>
-                <input type="text" id="fullName" class="form-input" placeholder="Örn:Katran Kullanıcısı">
+                <input type="text" id="fullName" class="form-input" placeholder="Örn: Nane N. Cinane">
             </div>
 
             <div class="form-group">
                 <label class="form-label" for="username">Kullanıcı Adı</label>
-                <input type="text" id="username" class="form-input" placeholder="Örn: katrankullanicisi" pattern="^[a-zA-Z0-9_]+$" title="Sadece harf, rakam ve alt çizgi (_)">
-                <div class="form-hint">Profil linkiniz: katran.com/profil?user=kullaniciadi</div>
+                <input type="text" id="username" class="form-input" placeholder="Örn: nanenanecinane" pattern="^[a-zA-Z0-9_]+$" title="Sadece harf, rakam ve alt çizgi (_)">
+                <div class="form-hint">Profil linkiniz: katrandergi.org/profil.html?user=<span id="usernamePreview">kullaniciadi</span></div>
             </div>
 
             <div class="form-group">
                 <label class="form-label" for="bio">Hakkımda</label>
                 <textarea id="bio" class="form-textarea" placeholder="Kendini kısaca tanıt..." maxlength="200"></textarea>
-                <div class="form-hint"><span id="bioCount">0</span> / 200</div>
+                <div class="char-count"><span id="bioCount">0</span> / 200</div>
             </div>
 
             <div class="form-group">
@@ -147,209 +144,242 @@
     <div class="toast" id="toast"></div>
 
     <script>
-        const SUPABASE_URL = 'https://bdxvgtxregsonbvhvdav.supabase.co';
-        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJkeHZndHhyZWdzb25idmh2ZGF2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk0MzM4ODcsImV4cCI6MjEwNTAwOTg4N30.7gQGqcvDzTKpQyjnRkmcCrwPny3m5pfUOy4BWk7O0CQ';
-        const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const SUPABASE_URL='https://bdxvgtxregsonbvhvdav.supabase.co';
+        const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJkeHZndHhyZWdzb25idmh2ZGF2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk0MzM4ODcsImV4cCI6MjEwNTAwOTg4N30.7gQGqcvDzTKpQyjnRkmcCrwPny3m5pfUOy4BWk7O0CQ';
+        const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+        const BUCKET='profil-fotograflari';
 
-        let currentUser = null;
-        let compressedAvatarData = null;
+        let currentUser=null;
+        let compressedAvatarData=null;
+        let currentAvatarUrl=null; // Eski avatar URL'si (silmek için)
 
-        function showToast(msg, type = '') {
-            const t = document.getElementById('toast');
-            t.textContent = msg; t.className = 'toast show ' + type;
-            setTimeout(() => t.classList.remove('show'), 3000);
+        function showToast(msg,type=''){
+            const t=document.getElementById('toast');
+            t.textContent=msg;
+            t.className='toast show '+type;
+            setTimeout(()=>t.classList.remove('show'),3000);
+        }
+
+        // URL'den dosya yolunu çıkar
+        function extractPathFromUrl(url){
+            if(!url)return null;
+            const match=url.match(/\/object\/public\/[^/]+\/(.+)$/);
+            return match?match[1]:null;
+        }
+
+        // Storage'dan dosya sil
+        async function deleteFromStorage(filePath){
+            if(!filePath)return;
+            try{
+                await sb.storage.from(BUCKET).remove([filePath]);
+                console.log('Eski fotoğraf silindi:',filePath);
+            }catch(e){console.error('Storage silme hatası:',e);}
         }
 
         // 1. Oturum ve Mevcut Verileri Yükle
-        async function init() {
-            const { data: { session } } = await sb.auth.getSession();
-            if (!session) { window.location.href = 'giris.html'; return; }
-            currentUser = session.user;
+        async function init(){
+            const {data:{session}}=await sb.auth.getSession();
+            if(!session){window.location.href='giris.html';return;}
+            currentUser=session.user;
 
-            const { data: profile, error } = await sb.from('profiles').select('*').eq('id', currentUser.id).maybeSingle();
+            const {data:profile,error}=await sb.from('profiles').select('*').eq('id',currentUser.id).maybeSingle();
             
-            if (error) {
-                console.error('Profil yükleme hatası:', error);
-                showToast('Profil yüklenirken hata: ' + error.message, 'error');
+            if(error){
+                console.error('Profil yükleme hatası:',error);
+                showToast('Profil yüklenirken hata: '+error.message,'error');
                 return;
             }
             
-            if (profile) {
-                document.getElementById('fullName').value = profile.full_name || '';
-                document.getElementById('username').value = profile.username || '';
-                document.getElementById('bio').value = profile.bio || '';
-                document.getElementById('location').value = profile.location || '';
-                document.getElementById('website').value = profile.website || '';
-                document.getElementById('bioCount').textContent = (profile.bio || '').length;
+            if(profile){
+                document.getElementById('fullName').value=profile.full_name||'';
+                document.getElementById('username').value=profile.username||'';
+                document.getElementById('bio').value=profile.bio||'';
+                document.getElementById('location').value=profile.location||'';
+                document.getElementById('website').value=profile.website||'';
+                document.getElementById('bioCount').textContent=(profile.bio||'').length;
+                document.getElementById('usernamePreview').textContent=profile.username||'kullaniciadi';
 
-                if (profile.avatar_url) {
-                    document.getElementById('avatarImg').src = profile.avatar_url;
-                    document.getElementById('avatarImg').style.display = 'block';
-                    document.getElementById('avatarInitial').style.display = 'none';
-                } else {
-                    const initial = (profile.full_name || profile.username || 'K').charAt(0).toUpperCase();
-                    document.getElementById('avatarInitial').textContent = initial;
+                currentAvatarUrl=profile.avatar_url; // Eski avatar'ı kaydet
+
+                if(profile.avatar_url){
+                    document.getElementById('avatarImg').src=profile.avatar_url;
+                    document.getElementById('avatarImg').style.display='block';
+                    document.getElementById('avatarInitial').style.display='none';
+                }else{
+                    const initial=(profile.full_name||profile.username||'K').charAt(0).toUpperCase();
+                    document.getElementById('avatarInitial').textContent=initial;
                 }
             }
         }
 
         // 2. Karakter Sayacı
-        document.getElementById('bio').addEventListener('input', (e) => {
-            document.getElementById('bioCount').textContent = e.target.value.length;
+        document.getElementById('bio').addEventListener('input',e=>{
+            document.getElementById('bioCount').textContent=e.target.value.length;
+        });
+
+        document.getElementById('username').addEventListener('input',e=>{
+            document.getElementById('usernamePreview').textContent=e.target.value||'kullaniciadi';
         });
 
         // 3. Fotoğraf Sıkıştırma (Max 200x200, Max 100KB)
-        function compressImage(file) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        const canvas = document.createElement('canvas');
-                        let width = img.width;
-                        let height = img.height;
-                        const maxSize = 200;
+        function compressImage(file){
+            return new Promise((resolve,reject)=>{
+                const reader=new FileReader();
+                reader.onload=e=>{
+                    const img=new Image();
+                    img.onload=()=>{
+                        const canvas=document.createElement('canvas');
+                        let width=img.width;
+                        let height=img.height;
+                        const maxSize=200;
 
-                        if (width > height && width > maxSize) {
-                            height *= maxSize / width;
-                            width = maxSize;
-                        } else if (height > maxSize) {
-                            width *= maxSize / height;
-                            height = maxSize;
+                        if(width>height&&width>maxSize){
+                            height*=maxSize/width;
+                            width=maxSize;
+                        }else if(height>maxSize){
+                            width*=maxSize/height;
+                            height=maxSize;
                         }
 
-                        canvas.width = width;
-                        canvas.height = height;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, width, height);
+                        canvas.width=width;
+                        canvas.height=height;
+                        const ctx=canvas.getContext('2d');
+                        ctx.drawImage(img,0,0,width,height);
 
-                        let quality = 0.8;
-                        let dataUrl = canvas.toDataURL('image/webp', quality);
-                        let sizeKB = (dataUrl.length * 0.75) / 1024;
+                        let quality=0.8;
+                        let dataUrl=canvas.toDataURL('image/webp',quality);
+                        let sizeKB=(dataUrl.length*0.75)/1024;
 
-                        while (sizeKB > 100 && quality > 0.3) {
-                            quality -= 0.1;
-                            dataUrl = canvas.toDataURL('image/webp', quality);
-                            sizeKB = (dataUrl.length * 0.75) / 1024;
+                        while(sizeKB>100&&quality>0.3){
+                            quality-=0.1;
+                            dataUrl=canvas.toDataURL('image/webp',quality);
+                            sizeKB=(dataUrl.length*0.75)/1024;
                         }
 
-                        resolve({ dataUrl, sizeKB: Math.round(sizeKB) });
+                        resolve({dataUrl,sizeKB:Math.round(sizeKB)});
                     };
-                    img.onerror = reject;
-                    img.src = e.target.result;
+                    img.onerror=reject;
+                    img.src=e.target.result;
                 };
-                reader.onerror = reject;
+                reader.onerror=reject;
                 reader.readAsDataURL(file);
             });
         }
 
         // 4. Avatar Seçimi ve Önizleme
-        document.getElementById('avatarInput').addEventListener('change', async (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
+        document.getElementById('avatarInput').addEventListener('change',async e=>{
+            const file=e.target.files[0];
+            if(!file)return;
 
-            if (!file.type.startsWith('image/')) {
-                showToast('Lütfen geçerli bir resim dosyası seçin.', 'error');
+            if(!file.type.startsWith('image/')){
+                showToast('Lütfen geçerli bir resim dosyası seçin.','error');
                 return;
             }
 
-            document.getElementById('compressingText').style.display = 'block';
-            try {
-                const result = await compressImage(file);
-                compressedAvatarData = result.dataUrl;
+            document.getElementById('compressingText').style.display='block';
+            try{
+                const result=await compressImage(file);
+                compressedAvatarData=result.dataUrl;
                 
-                document.getElementById('avatarImg').src = result.dataUrl;
-                document.getElementById('avatarImg').style.display = 'block';
-                document.getElementById('avatarInitial').style.display = 'none';
-                showToast(`✓ ${result.sizeKB}KB'a sıkıştırıldı`, 'success');
-            } catch (err) {
+                document.getElementById('avatarImg').src=result.dataUrl;
+                document.getElementById('avatarImg').style.display='block';
+                document.getElementById('avatarInitial').style.display='none';
+                showToast(`✓ ${result.sizeKB}KB'a sıkıştırıldı`,'success');
+            }catch(err){
                 console.error(err);
-                showToast('Resim işlenemedi.', 'error');
-            } finally {
-                document.getElementById('compressingText').style.display = 'none';
+                showToast('Resim işlenemedi.','error');
+            }finally{
+                document.getElementById('compressingText').style.display='none';
             }
         });
 
         // 5. Formu Kaydet
-        document.getElementById('profileForm').addEventListener('submit', async (e) => {
+        document.getElementById('profileForm').addEventListener('submit',async e=>{
             e.preventDefault();
-            const btn = document.getElementById('saveBtn');
-            btn.disabled = true;
-            btn.textContent = 'Kaydediliyor...';
+            const btn=document.getElementById('saveBtn');
+            btn.disabled=true;
+            btn.textContent='Kaydediliyor...';
 
-            let avatarUrl = null;
+            let newAvatarUrl=null;
+            let oldAvatarPath=null;
 
             // Yeni avatar varsa yükle
-            if (compressedAvatarData) {
-                try {
-                    // Dosya yolu: kullanıcı-id/avatar.webp
-                    const fileName = `${currentUser.id}/avatar.webp`;
-                    const base64Response = await fetch(compressedAvatarData);
-                    const blob = await base64Response.blob();
+            if(compressedAvatarData){
+                try{
+                    const fileName=`${currentUser.id}/avatar.webp`;
+                    const base64Response=await fetch(compressedAvatarData);
+                    const blob=await base64Response.blob();
 
-                    console.log('Yükleniyor:', fileName, 'Boyut:', blob.size);
+                    console.log('Yükleniyor:',fileName,'Boyut:',blob.size);
 
-                    const { data, error: uploadError } = await sb.storage
-                        .from('profil-fotograflari')
-                        .upload(fileName, blob, { 
-                            contentType: 'image/webp', 
-                            upsert: true 
-                        });
+                    const {data,error:uploadError}=await sb.storage
+                        .from(BUCKET)
+                        .upload(fileName,blob,{contentType:'image/webp',upsert:true});
 
-                    if (uploadError) {
-                        console.error('Upload hatası:', uploadError);
-                        showToast('Fotoğraf yüklenemedi: ' + uploadError.message, 'error');
-                        btn.disabled = false;
-                        btn.textContent = 'Değişiklikleri Kaydet';
+                    if(uploadError){
+                        console.error('Upload hatası:',uploadError);
+                        showToast('Fotoğraf yüklenemedi: '+uploadError.message,'error');
+                        btn.disabled=false;
+                        btn.textContent='Değişiklikleri Kaydet';
                         return;
                     }
 
-                    console.log('Yüklendi:', data);
+                    console.log('Yüklendi:',data);
 
-                    const { data: urlData } = sb.storage.from('profil-fotograflari').getPublicUrl(fileName);
-                    avatarUrl = urlData.publicUrl;
-                    console.log('Public URL:', avatarUrl);
-                } catch (err) {
-                    console.error('Avatar yükleme hatası:', err);
-                    showToast('Fotoğraf yüklenirken hata: ' + err.message, 'error');
-                    btn.disabled = false;
-                    btn.textContent = 'Değişiklikleri Kaydet';
+                    // Doğrudan public URL oluştur
+                    newAvatarUrl=`${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${fileName}`;
+                    console.log('Public URL:',newAvatarUrl);
+
+                    // Eski avatar'ın yolunu çıkar (silmek için)
+                    if(currentAvatarUrl){
+                        oldAvatarPath=extractPathFromUrl(currentAvatarUrl);
+                    }
+                }catch(err){
+                    console.error('Avatar yükleme hatası:',err);
+                    showToast('Fotoğraf yüklenirken hata: '+err.message,'error');
+                    btn.disabled=false;
+                    btn.textContent='Değişiklikleri Kaydet';
                     return;
                 }
             }
 
             // Veritabanını güncelle
-            const updateData = {
-                full_name: document.getElementById('fullName').value.trim(),
-                username: document.getElementById('username').value.trim(),
-                bio: document.getElementById('bio').value.trim(),
-                location: document.getElementById('location').value.trim(),
-                website: document.getElementById('website').value.trim(),
-                updated_at: new Date().toISOString()
+            const updateData={
+                full_name:document.getElementById('fullName').value.trim(),
+                username:document.getElementById('username').value.trim(),
+                bio:document.getElementById('bio').value.trim(),
+                location:document.getElementById('location').value.trim(),
+                website:document.getElementById('website').value.trim(),
+                updated_at:new Date().toISOString()
             };
 
-            if (avatarUrl) {
-                updateData.avatar_url = avatarUrl;
+            if(newAvatarUrl){
+                updateData.avatar_url=newAvatarUrl;
             }
 
-            console.log('Güncellenecek veri:', updateData);
+            console.log('Güncellenecek veri:',updateData);
 
-            const { error } = await sb.from('profiles').update(updateData).eq('id', currentUser.id);
+            const {error}=await sb.from('profiles').update(updateData).eq('id',currentUser.id);
 
-            if (error) {
-                console.error('Güncelleme hatası:', error);
-                showToast('Hata: ' + (error.message || 'Kayıt başarısız'), 'error');
-                btn.disabled = false;
-                btn.textContent = 'Değişiklikleri Kaydet';
-            } else {
-                showToast('Profil başarıyla güncellendi!', 'success');
-                setTimeout(() => {
-                    window.location.href = 'profil.html';
-                }, 1000);
+            if(error){
+                console.error('Güncelleme hatası:',error);
+                showToast('Hata: '+(error.message||'Kayıt başarısız'),'error');
+                btn.disabled=false;
+                btn.textContent='Değişiklikleri Kaydet';
+            }else{
+                // Eski fotoğrafı sil (eğer yeni fotoğraf yüklendiyse)
+                if(oldAvatarPath&&oldAvatarPath!==`${currentUser.id}/avatar.webp`){
+                    await deleteFromStorage(oldAvatarPath);
+                }
+                
+                showToast('Profil başarıyla güncellendi!','success');
+                setTimeout(()=>{
+                    window.location.href='profil.html';
+                },1000);
             }
         });
 
-        document.addEventListener('DOMContentLoaded', init);
+        document.addEventListener('DOMContentLoaded',init);
     </script>
 </body>
 </html>
