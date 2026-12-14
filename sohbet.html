@@ -5,24 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>Sohbet - Katran Dergi</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
-        :root{
-            --katran:#0a0808;--kagit:#f4efe8;--kagit-dark:#e6ded5;
-            --muted:#7a7068;--toz:#a89e94;
-            --karanfil:#b04455;--karanfil-dark:#8b2e3e;
-            --karanfil-subtle:rgba(176,68,85,.06);
-            --serif:'Playfair Display',serif;
-            --sans:'Inter',sans-serif;
-        }
+        :root{--katran:#0a0808;--kagit:#f4efe8;--kagit-dark:#e6ded5;--muted:#7a7068;--toz:#a89e94;--karanfil:#b04455;--karanfil-dark:#8b2e3e;--karanfil-subtle:rgba(176,68,85,.06);--serif:'Playfair Display',serif;--sans:'Inter',sans-serif}
         [data-theme="katran"]{--katran:#f8ece8;--kagit:#0d0405;--kagit-dark:#17090c;--muted:#c8a0a8;--toz:#8a6068}
         *{margin:0;padding:0;box-sizing:border-box}
         html,body{height:100%}
         body{font-family:var(--sans);background:var(--kagit);color:var(--katran);line-height:1.5;display:flex;flex-direction:column;overflow:hidden;transition:background .4s,color .4s}
-
-        /* HEADER */
         .chat-header{background:rgba(244,239,232,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(176,68,85,.1);padding:.4rem .8rem;display:flex;align-items:center;gap:.6rem;flex-shrink:0;z-index:10}
         [data-theme="katran"] .chat-header{background:rgba(13,4,5,.95)}
         .back-btn{background:none;border:none;color:var(--katran);cursor:pointer;padding:.3rem;border-radius:50%;transition:all .15s;display:flex;align-items:center;justify-content:center;text-decoration:none}
@@ -34,168 +24,170 @@
         .chat-name-wrap{min-width:0}
         .chat-name{font-family:var(--serif);font-weight:700;font-size:.88rem;color:var(--katran);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
         .chat-username{font-size:.68rem;color:var(--muted)}
-
-        /* MESSAGES */
         .messages{flex:1;overflow-y:auto;padding:.8rem;display:flex;flex-direction:column;gap:.4rem;max-width:600px;margin:0 auto;width:100%}
         .date-label{text-align:center;font-size:.68rem;color:var(--muted);margin:.6rem 0;font-style:italic}
-        .msg{max-width:75%;padding:.5rem .8rem;border-radius:14px;font-size:.85rem;line-height:1.5;word-wrap:break-word;white-space:pre-wrap;position:relative}
+        .msg{max-width:75%;padding:.5rem .8rem;border-radius:14px;font-size:.85rem;line-height:1.5;word-wrap:break-word;white-space:pre-wrap}
         .msg.sent{align-self:flex-end;background:var(--karanfil);color:#fff;border-bottom-right-radius:4px}
         .msg.received{align-self:flex-start;background:var(--kagit-dark);color:var(--katran);border-bottom-left-radius:4px}
+        .msg img{max-width:100%;border-radius:8px;margin-bottom:.3rem;display:block;cursor:pointer}
         .msg-time{font-size:.6rem;opacity:.7;margin-top:.15rem;display:flex;align-items:center;gap:.2rem}
         .msg.sent .msg-time{justify-content:flex-end}
         .msg.sent .msg-time svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2}
         .msg.read .msg-time{opacity:.9}
-
-        /* COMPOSER */
-        .composer{display:flex;padding:.6rem .8rem;border-top:1px solid rgba(176,68,85,.1);background:rgba(244,239,232,.95);backdrop-filter:blur(12px);gap:.4rem;max-width:600px;margin:0 auto;width:100%;flex-shrink:0}
+        .composer{display:flex;padding:.6rem .8rem;border-top:1px solid rgba(176,68,85,.1);background:rgba(244,239,232,.95);backdrop-filter:blur(12px);gap:.4rem;max-width:600px;margin:0 auto;width:100%;flex-shrink:0;align-items:center}
         [data-theme="katran"] .composer{background:rgba(13,4,5,.95)}
         .composer input{flex:1;padding:.55rem .9rem;border:1px solid rgba(176,68,85,.15);background:transparent;border-radius:50px;font-family:var(--sans);font-size:.85rem;color:var(--katran);outline:none;transition:border-color .15s}
         .composer input:focus{border-color:var(--karanfil)}
         .composer input::placeholder{color:var(--muted)}
-        .composer button{background:var(--karanfil);color:#fff;border:none;border-radius:50%;width:36px;height:36px;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-        .composer button:hover{background:var(--karanfil-dark);transform:scale(1.05)}
-        .composer button:disabled{opacity:.5;cursor:not-allowed;transform:none}
-        .composer button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
-
-        /* EMPTY */
+        .composer-btn{background:var(--karanfil);color:#fff;border:none;border-radius:50%;width:36px;height:36px;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative}
+        .composer-btn:hover{background:var(--karanfil-dark);transform:scale(1.05)}
+        .composer-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+        .composer-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+        .composer-btn input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer}
         .empty-state{text-align:center;padding:2rem 1rem;color:var(--muted);font-size:.82rem;margin:auto}
-
-        /* TOAST */
         .toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--katran);color:var(--kagit);padding:.5rem 1.1rem;border-radius:50px;font-size:.78rem;font-weight:500;box-shadow:0 4px 16px rgba(0,0,0,.2);z-index:9999;opacity:0;transition:all .25s ease;pointer-events:none}
         .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
         @media (max-width:640px){.msg{max-width:85%}}
     </style>
 </head>
 <body>
-
     <header class="chat-header" id="chatHeader">
         <div style="padding:.5rem;color:var(--muted);font-size:.85rem">Yükleniyor...</div>
     </header>
-
-    <div class="messages" id="messages">
-        <div class="empty-state">Mesajlar yükleniyor...</div>
-    </div>
-
+    <div class="messages" id="messages"><div class="empty-state">Mesajlar yükleniyor...</div></div>
     <div class="composer">
+        <label class="composer-btn" title="Fotoğraf Gönder">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <input type="file" id="photoInput" accept="image/*">
+        </label>
         <input type="text" id="msgInput" placeholder="Mesaj yaz..." maxlength="1000" autocomplete="off">
-        <button id="sendBtn">
-            <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-        </button>
+        <button class="composer-btn" id="sendBtn"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
     </div>
-
     <div class="toast" id="toast"></div>
-
     <script>
         const SUPABASE_URL='https://bdxvgtxregsonbvhvdav.supabase.co';
         const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJkeHZndHhyZWdzb25idmh2ZGF2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk0MzM4ODcsImV4cCI6MjEwNTAwOTg4N30.7gQGqcvDzTKpQyjnRkmcCrwPny3m5pfUOy4BWk7O0CQ';
         const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-
-        let currentUser=null,otherId=null,otherProfile=null;
-
+        const BUCKET='mesaj-fotograflari';
+        let currentUser=null,otherId=null,otherProfile=null,channel=null;
         const html=document.documentElement;
         html.setAttribute('data-theme',localStorage.getItem('katran-theme')||'light');
 
         function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
         function escapeHtml(s){if(!s)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
         function formatTime(s){const d=new Date(s);return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');}
-        function formatDateLabel(s){
-            const d=new Date(s),today=new Date(),yesterday=new Date();
-            yesterday.setDate(yesterday.getDate()-1);
-            if(d.toDateString()===today.toDateString())return'Bugün';
-            if(d.toDateString()===yesterday.toDateString())return'Dün';
-            const months=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
-            return d.getDate()+' '+months[d.getMonth()];
+        function formatDateLabel(s){const d=new Date(s),today=new Date(),yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);if(d.toDateString()===today.toDateString())return'Bugün';if(d.toDateString()===yesterday.toDateString())return'Dün';const months=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];return d.getDate()+' '+months[d.getMonth()];}
+
+        function compressChatImage(file){
+            return new Promise((res,rej)=>{
+                const r=new FileReader();
+                r.onload=e=>{
+                    const img=new Image();
+                    img.onload=()=>{
+                        const c=document.createElement('canvas');
+                        let w=img.width,h=img.height;
+                        const maxW=600;
+                        if(w>maxW){h*=maxW/w;w=maxW;}
+                        c.width=w;c.height=h;
+                        const ctx=c.getContext('2d');
+                        ctx.drawImage(img,0,0,w,h);
+                        let q=0.7,d=c.toDataURL('image/webp',q),kb=(d.length*0.75)/1024;
+                        while(kb>60&&q>0.3){q-=0.1;d=c.toDataURL('image/webp',q);kb=(d.length*0.75)/1024;}
+                        res({dataUrl:d,sizeKB:Math.round(kb)});
+                    };
+                    img.onerror=rej;img.src=e.target.result;
+                };
+                r.onerror=rej;r.readAsDataURL(file);
+            });
         }
+
+        document.getElementById('photoInput').addEventListener('change',async e=>{
+            const f=e.target.files[0];
+            if(!f)return;
+            if(!f.type.startsWith('image/')){showToast('Geçerli bir resim seçin.');return;}
+            showToast('Sıkıştırılıyor...');
+            try{
+                const r=await compressChatImage(f);
+                const path=`mesajlar/${currentUser.id}/${Date.now()}.webp`;
+                const blob=await(await fetch(r.dataUrl)).blob();
+                const {error:ue}=await sb.storage.from(BUCKET).upload(path,blob,{contentType:'image/webp',upsert:false});
+                if(ue){showToast('Foto yüklenemedi.');return;}
+                const url=`${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${path}`;
+                const {error}=await sb.from('messages').insert([{sender_id:currentUser.id,receiver_id:otherId,content:'',medya_url:url}]);
+                if(error)showToast('Mesaj gönderilemedi.');
+                else await loadMessages();
+            }catch(err){showToast('Hata oluştu.');}
+            e.target.value='';
+        });
 
         async function loadMessages(){
             const container=document.getElementById('messages');
-            const {data:msgs}=await sb.from('mesajlar').select('*').or(`and(gonderen_id.eq.${currentUser.id},alici_id.eq.${otherId}),and(gonderen_id.eq.${otherId},alici_id.eq.${currentUser.id})`).order('olusturulma_tarihi',{ascending:true}).limit(200);
+            const {data:msgs,error}=await sb.from('messages').select('*').or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${otherId}),and(sender_id.eq.${otherId},receiver_id.eq.${currentUser.id})`).order('created_at',{ascending:true}).limit(200);
+            if(error){console.error(error);return;}
             const messages=msgs||[];
             if(!messages.length){container.innerHTML='<div class="empty-state">Henüz mesaj yok. İlk mesajı sen yaz!</div>';return;}
             container.innerHTML='';
             let lastDate='';
             messages.forEach(m=>{
-                const dateLabel=formatDateLabel(m.olusturulma_tarihi);
-                if(dateLabel!==lastDate){
-                    const dl=document.createElement('div');dl.className='date-label';dl.textContent=dateLabel;container.appendChild(dl);
-                    lastDate=dateLabel;
-                }
-                const isSent=m.gonderen_id===currentUser.id;
+                const dateLabel=formatDateLabel(m.created_at);
+                if(dateLabel!==lastDate){const dl=document.createElement('div');dl.className='date-label';dl.textContent=dateLabel;container.appendChild(dl);lastDate=dateLabel;}
+                const isSent=m.sender_id===currentUser.id;
                 const msgEl=document.createElement('div');
-                msgEl.className='msg '+(isSent?'sent':'received')+(m.okundu&&isSent?' read':'');
-                const timeSvg=isSent?`<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`:'';
-                msgEl.innerHTML=`${escapeHtml(m.icerik)}<div class="msg-time">${formatTime(m.olusturulma_tarihi)}${timeSvg}</div>`;
+                msgEl.className='msg '+(isSent?'sent':'received')+(m.is_read&&isSent?' read':'');
+                let contentHtml='';
+                if(m.medya_url)contentHtml+=`<img src="${m.medya_url}" alt="Fotoğraf" onclick="window.open('${m.medya_url}','_blank')">`;
+                if(m.content)contentHtml+=escapeHtml(m.content);
+                const timeSvg=isSent?'<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>':'';
+                msgEl.innerHTML=`${contentHtml}<div class="msg-time">${formatTime(m.created_at)}${timeSvg}</div>`;
                 container.appendChild(msgEl);
             });
             container.scrollTop=container.scrollHeight;
         }
 
-        async function markAsRead(){
-            await sb.from('mesajlar').update({okundu:true}).eq('gonderen_id',otherId).eq('alici_id',currentUser.id).eq('okundu',false);
-        }
+        async function markAsRead(){await sb.from('messages').update({is_read:true}).eq('sender_id',otherId).eq('receiver_id',currentUser.id).eq('is_read',false);}
 
         async function sendMessage(){
             const input=document.getElementById('msgInput');
             const content=input.value.trim();
             if(!content)return;
-            const btn=document.getElementById('sendBtn');
-            btn.disabled=true;
-            const {error}=await sb.from('mesajlar').insert([{gonderen_id:currentUser.id,alici_id:otherId,icerik:content}]);
+            const btn=document.getElementById('sendBtn');btn.disabled=true;
+            const {error}=await sb.from('messages').insert([{sender_id:currentUser.id,receiver_id:otherId,content:content}]);
             btn.disabled=false;
             if(error){showToast('Mesaj gönderilemedi.');return;}
             input.value='';
             await loadMessages();
         }
 
-        async function init(){
-            const urlParams=new URLSearchParams(window.location.search);
-            otherId=urlParams.get('id');
-            if(!otherId){window.location.href='mesajlar.html';return;}
-
-            const {data:{session}}=await sb.auth.getSession();
-            if(!session){window.location.href='giris.html';return;}
-            currentUser=session.user;
-            if(otherId===currentUser.id){window.location.href='mesajlar.html';return;}
-
-            const {data:profile}=await sb.from('profiles').select('*').eq('id',otherId).maybeSingle();
-            if(!profile){
-                document.getElementById('chatHeader').innerHTML='<a href="mesajlar.html" class="back-btn"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></a><div style="color:var(--muted);font-size:.85rem">Kullanıcı bulunamadı</div>';
-                return;
-            }
-            otherProfile=profile;
-
-            const initial=(profile.full_name||profile.username||'K').charAt(0).toUpperCase();
-            const av=profile.avatar_url?`<img src="${profile.avatar_url}">`:initial;
-            document.getElementById('chatHeader').innerHTML=`
-                <a href="mesajlar.html" class="back-btn"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></a>
-                <a href="profil.html?user=${profile.username||''}" class="chat-user-info">
-                    <div class="chat-avatar">${av}</div>
-                    <div class="chat-name-wrap">
-                        <div class="chat-name">${escapeHtml(profile.full_name||profile.username)}</div>
-                        <div class="chat-username">@${escapeHtml(profile.username)}</div>
-                    </div>
-                </a>
-            `;
-
-            await markAsRead();
-            await loadMessages();
-
-            document.getElementById('sendBtn').addEventListener('click',sendMessage);
-            document.getElementById('msgInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage();});
-
-            // Realtime
-            sb.channel('chat-'+currentUser.id+'-'+otherId)
-                .on('postgres_changes',{event:'INSERT',schema:'public',table:'mesajlar'},payload=>{
+        function setupRealtime(){
+            if(channel)channel.unsubscribe();
+            channel=sb.channel('chat-'+currentUser.id+'-'+otherId)
+                .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:`sender_id=eq.${otherId}`},payload=>{
                     const m=payload.new;
-                    if((m.gonderen_id===otherId&&m.alici_id===currentUser.id)||(m.gonderen_id===currentUser.id&&m.alici_id===otherId)){
-                        loadMessages();
-                        if(m.gonderen_id===otherId)sb.from('mesajlar').update({okundu:true}).eq('id',m.id);
-                    }
+                    if(m.receiver_id===currentUser.id){loadMessages();sb.from('messages').update({is_read:true}).eq('id',m.id);}
                 })
                 .subscribe();
         }
 
+        async function init(){
+            const urlParams=new URLSearchParams(window.location.search);
+            otherId=urlParams.get('id');
+            if(!otherId){window.location.href='mesajlar.html';return;}
+            const {data:{session}}=await sb.auth.getSession();
+            if(!session){window.location.href='giris.html';return;}
+            currentUser=session.user;
+            if(otherId===currentUser.id){window.location.href='mesajlar.html';return;}
+            const {data:profile}=await sb.from('profiles').select('*').eq('id',otherId).maybeSingle();
+            if(!profile){document.getElementById('chatHeader').innerHTML='<a href="mesajlar.html" class="back-btn"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></a><div style="color:var(--muted);font-size:.85rem">Kullanıcı bulunamadı</div>';return;}
+            otherProfile=profile;
+            const initial=(profile.full_name||profile.username||'K').charAt(0).toUpperCase();
+            const av=profile.avatar_url?`<img src="${profile.avatar_url}">`:initial;
+            document.getElementById('chatHeader').innerHTML=`<a href="mesajlar.html${urlParams.get('from')==='users'?'?tab=users':''}" class="back-btn"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></a><a href="profil.html?user=${profile.username||''}" class="chat-user-info"><div class="chat-avatar">${av}</div><div class="chat-name-wrap"><div class="chat-name">${escapeHtml(profile.full_name||profile.username)}</div><div class="chat-username">@${escapeHtml(profile.username)}</div></div></a>`;
+            await markAsRead();
+            await loadMessages();
+            setupRealtime();
+            document.getElementById('sendBtn').addEventListener('click',sendMessage);
+            document.getElementById('msgInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage();});
+        }
         document.addEventListener('DOMContentLoaded',init);
     </script>
 </body>
