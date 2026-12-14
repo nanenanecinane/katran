@@ -39,7 +39,6 @@
         .header-btn { background: none; border: none; color: var(--katran); cursor: pointer; padding: 0.55rem; border-radius: 50%; transition: all 0.2s; display: flex; align-items: center; justify-content: center; text-decoration: none; position: relative; }
         .header-btn:hover { background: var(--karanfil-subtle); color: var(--karanfil); }
         .header-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; }
-        .header-btn .badge { position: absolute; top: 2px; right: 2px; background: var(--karanfil); color: white; font-size: 0.6rem; font-weight: 700; min-width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid var(--kagit); }
         .header-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--karanfil); display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-weight: 700; color: white; font-size: 0.9rem; overflow: hidden; text-decoration: none; border: 2px solid transparent; transition: border-color 0.2s; }
         .header-avatar:hover { border-color: var(--karanfil); }
         .header-avatar img { width: 100%; height: 100%; object-fit: cover; }
@@ -56,7 +55,6 @@
         .post-input { width: 100%; border: none; background: transparent; font-family: var(--font-sans); font-size: 1rem; color: var(--katran); resize: none; outline: none; min-height: 60px; }
         .post-input::placeholder { color: var(--muted); }
         
-        /* ETİKETLER & SAMİZDAT */
         .post-meta-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; align-items: center; }
         .type-selector { display: flex; gap: 0.4rem; flex-wrap: wrap; }
         .type-btn { background: transparent; border: 1px solid var(--toz); color: var(--muted); padding: 0.25rem 0.6rem; border-radius: 4px; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; cursor: pointer; transition: all 0.2s; text-transform: uppercase; letter-spacing: 0.05em; }
@@ -111,7 +109,27 @@
         .action-btn.liked svg { fill: var(--karanfil); stroke: var(--karanfil); }
         .action-btn.quote-btn { margin-left: auto; font-style: italic; }
 
-        /* DAYANIŞMA LIMIT UYARISI */
+        /* THREE DOTS MENU */
+        .post-menu-btn { background: none; border: none; color: var(--muted); cursor: pointer; padding: 0.4rem; border-radius: 50%; transition: all 0.2s; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .post-menu-btn:hover { background: var(--karanfil-subtle); color: var(--karanfil); }
+        .post-menu-btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+        .dropdown-menu {
+            position: absolute; top: 50px; right: 16px; background: var(--kagit);
+            border: 1px solid rgba(176, 68, 85, 0.2); border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15); min-width: 160px; z-index: 50;
+            overflow: hidden; display: none; animation: dropIn 0.15s ease;
+        }
+        .dropdown-menu.show { display: block; }
+        @keyframes dropIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+        .dropdown-item { display: flex; align-items: center; gap: 0.7rem; padding: 0.8rem 1rem; background: none; border: none; width: 100%; text-align: left; color: var(--katran); font-size: 0.9rem; font-family: var(--font-sans); cursor: pointer; transition: background 0.15s; }
+        .dropdown-item:hover { background: var(--karanfil-subtle); }
+        .dropdown-item svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; flex-shrink: 0; }
+        .dropdown-item.danger { color: #d64545; }
+        .dropdown-item.danger:hover { background: rgba(214, 69, 69, 0.1); }
+        .dropdown-divider { height: 1px; background: rgba(176, 68, 85, 0.1); margin: 0.3rem 0; }
+
         .solidarity-limit { font-size: 0.7rem; color: var(--muted); text-align: right; margin-top: 0.3rem; font-style: italic; }
         .solidarity-limit strong { color: var(--karanfil); }
 
@@ -129,17 +147,69 @@
         .toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--katran); color: var(--kagit); padding: 0.8rem 1.5rem; border-radius: 50px; font-size: 0.9rem; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,0.2); z-index: 9999; opacity: 0; transition: all 0.3s ease; pointer-events: none; }
         .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-        /* QUOTE CARD MODAL */
+        /* MODALS */
         .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 1rem; }
         .modal-overlay.show { display: flex; }
+        
+        .modal { background: var(--kagit); border-radius: var(--radius); max-width: 500px; width: 100%; max-height: 85vh; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(0,0,0,0.4); animation: slideUp 0.3s ease; }
+        @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .modal-header { padding: 1.2rem 1.5rem; border-bottom: 1px solid rgba(176, 68, 85, 0.15); display: flex; align-items: center; justify-content: space-between; }
+        .modal-title { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700; color: var(--katran); }
+        .modal-close { background: none; border: none; color: var(--muted); cursor: pointer; padding: 0.3rem; border-radius: 50%; transition: background 0.2s; display: flex; align-items: center; justify-content: center; }
+        .modal-close:hover { background: var(--karanfil-subtle); color: var(--karanfil); }
+        .modal-close svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; }
+        .modal-body { flex: 1; overflow-y: auto; padding: 1rem 1.5rem; }
+        .modal-footer { padding: 1rem 1.5rem; border-top: 1px solid rgba(176, 68, 85, 0.15); display: flex; gap: 0.5rem; }
+
+        .comment-item { display: flex; gap: 0.8rem; padding: 0.8rem 0; border-bottom: 1px solid rgba(176, 68, 85, 0.08); position: relative; }
+        .comment-item:last-child { border-bottom: none; }
+        .comment-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--karanfil); display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-weight: 700; color: white; font-size: 0.8rem; flex-shrink: 0; overflow: hidden; text-decoration: none; }
+        .comment-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .comment-body { flex: 1; padding-right: 24px; }
+        .comment-author { font-family: var(--font-serif); font-weight: 700; font-size: 0.9rem; color: var(--katran); margin-right: 0.5rem; text-decoration: none; }
+        .comment-author:hover { color: var(--karanfil); }
+        .comment-time { font-size: 0.75rem; color: var(--muted); }
+        .comment-text { font-size: 0.9rem; color: var(--katran); line-height: 1.5; margin-top: 0.3rem; }
+        
+        .comment-delete-btn { position: absolute; top: 8px; right: 0; background: none; border: none; color: var(--muted); cursor: pointer; padding: 0.3rem; border-radius: 50%; opacity: 0; transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
+        .comment-item:hover .comment-delete-btn { opacity: 1; }
+        .comment-delete-btn:hover { color: #d64545; background: rgba(214, 69, 69, 0.1); }
+        .comment-delete-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+        .comment-input { flex: 1; border: 1px solid rgba(176, 68, 85, 0.2); background: transparent; padding: 0.6rem 1rem; border-radius: 50px; font-family: var(--font-sans); font-size: 0.9rem; color: var(--katran); outline: none; transition: border-color 0.2s; }
+        .comment-input:focus { border-color: var(--karanfil); }
+        .comment-submit { background: var(--karanfil); color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 50px; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: background 0.2s; font-family: var(--font-sans); }
+        .comment-submit:hover { background: var(--karanfil-dark); }
+        .no-comments { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; }
+
+        /* QUOTE CARD */
         .quote-modal { background: var(--kagit); border-radius: var(--radius); max-width: 400px; width: 100%; padding: 2rem; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.4); position: relative; }
         .quote-preview { background: var(--katran); color: var(--kagit); padding: 2rem 1.5rem; border-radius: 8px; font-family: var(--font-serif); font-size: 1.1rem; line-height: 1.6; font-style: italic; margin-bottom: 1.5rem; position: relative; }
         .quote-preview::before { content: '“'; font-size: 4rem; position: absolute; top: -10px; left: 10px; color: var(--karanfil); opacity: 0.5; font-family: var(--font-serif); }
         .quote-preview .quote-author { display: block; margin-top: 1rem; font-size: 0.85rem; font-style: normal; font-family: var(--font-sans); color: var(--muted); text-align: right; }
         .quote-preview .quote-logo { position: absolute; bottom: 10px; right: 15px; font-size: 0.7rem; font-family: var(--font-mono); color: var(--karanfil); opacity: 0.8; }
         .modal-actions { display: flex; gap: 0.5rem; justify-content: center; }
-        .btn-secondary { background: transparent; color: var(--katran); border: 1px solid var(--toz); padding: 0.6rem 1.2rem; border-radius: 50px; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; }
+        .btn-secondary { background: transparent; color: var(--katran); border: 1px solid var(--toz); padding: 0.6rem 1.2rem; border-radius: 50px; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; font-family: var(--font-sans); }
         .btn-secondary:hover { border-color: var(--karanfil); color: var(--karanfil); }
+
+        /* CONFIRM MODAL */
+        .confirm-body { padding: 1.5rem; text-align: center; }
+        .confirm-icon { width: 56px; height: 56px; border-radius: 50%; background: rgba(214, 69, 69, 0.1); color: #d64545; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+        .confirm-icon svg { width: 28px; height: 28px; stroke: currentColor; fill: none; stroke-width: 2; }
+        .confirm-title { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700; color: var(--katran); margin-bottom: 0.5rem; }
+        .confirm-text { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+        .confirm-actions { display: flex; gap: 0.5rem; justify-content: center; }
+        .btn-danger { background: #d64545; color: white; border: none; padding: 0.6rem 1.5rem; border-radius: 50px; font-weight: 600; cursor: pointer; font-family: var(--font-sans); }
+        .btn-danger:hover { background: #b83838; }
+        .btn-cancel { background: var(--kagit-dark); color: var(--katran); border: none; padding: 0.6rem 1.5rem; border-radius: 50px; font-weight: 600; cursor: pointer; font-family: var(--font-sans); }
+        .btn-cancel:hover { background: var(--muted); color: var(--kagit); }
+
+        /* EDIT MODE */
+             .edit-textarea { width: 100%; border: 2px solid var(--karanfil); background: var(--kagit); padding: 0.8rem; border-radius: 12px; font-family: var(--font-sans); font-size: 1rem; color: var(--katran); resize: vertical; outline: none; min-height: 80px; margin-bottom: 0.8rem; }
+        .edit-actions { display: flex; gap: 0.5rem; justify-content: flex-end; }
+        .btn-sm { padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; font-family: var(--font-sans); }
+        .btn-sm.primary { background: var(--karanfil); color: white; }
+        .btn-sm.secondary { background: var(--kagit-dark); color: var(--katran); }
 
         @media (max-width: 640px) {
             .main-container { padding: 1rem; }
@@ -188,7 +258,7 @@
                     </div>
                 </div>
             </div>
-            <div class="solidarity-limit">Bu hafta <strong id="karanfilLimit">5</strong> dayanışma hakkın kaldı.</div>
+            <div class="solidarity-limit">Bu hafta <strong id="karanfilLimit">15</strong> dayanışma hakkın kaldı.</div>
             <div class="post-actions-bar">
                 <div class="post-icons">
                     <button class="icon-btn" title="Hashtag" onclick="insertHashtag()">
@@ -215,6 +285,42 @@
         </div>
     </main>
 
+    <!-- YORUM MODAL -->
+    <div class="modal-overlay" id="commentModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">Yorumlar</div>
+                <button class="modal-close" onclick="closeCommentModal()">
+                    <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="modal-body" id="commentsList">
+                <div class="no-comments">Yorumlar yükleniyor...</div>
+            </div>
+            <div class="modal-footer">
+                <input type="text" class="comment-input" id="commentInput" placeholder="Bir yorum yaz..." maxlength="300">
+                <button class="comment-submit" id="commentSubmitBtn" onclick="submitComment()">Gönder</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ONAY MODAL -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal">
+            <div class="confirm-body">
+                <div class="confirm-icon">
+                    <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                </div>
+                <div class="confirm-title" id="confirmTitle">Silmek istediğinize emin misiniz?</div>
+                <div class="confirm-text" id="confirmText">Bu işlem geri alınamaz.</div>
+                <div class="confirm-actions">
+                    <button class="btn-cancel" onclick="closeConfirmModal()">İptal</button>
+                    <button class="btn-danger" id="confirmActionBtn">Sil</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ALINTI KARTI MODAL -->
     <div class="modal-overlay" id="quoteModal">
         <div class="quote-modal">
@@ -240,6 +346,7 @@
         let currentUser = null;
         let selectedType = 'DENEME';
         let isSamizdat = false;
+        let currentCommentPostId = null;
 
         // TEMA
         const html = document.documentElement;
@@ -260,13 +367,10 @@
             currentUser = session.user;
             const { data: profile } = await sb.from('profiles').select('*').eq('id', currentUser.id).maybeSingle();
             
-         const initial = (profile?.full_name || profile?.username || 'K').charAt(0).toUpperCase();
+            const initial = (profile?.full_name || profile?.username || 'K').charAt(0).toUpperCase();
             const avatarHTML = profile?.avatar_url ? `<img src="${profile.avatar_url}">` : initial;
             document.getElementById('headerAvatar').innerHTML = avatarHTML;
             document.getElementById('userAvatar').innerHTML = avatarHTML;
-            
-            // Karanfil limitini simüle et (Gerçek uygulamada DB'den hesaplanır)
-            document.getElementById('karanfilLimit').textContent = '5'; 
             return true;
         }
 
@@ -302,10 +406,10 @@
             btn.disabled = true; btn.textContent = 'Gönderiliyor...';
 
             const { error } = await sb.from('gonderiler').insert([{ 
-                kullanici_id: isSamizdat ? null : currentUser.id, // Samizdat ise kullanıcı ID'sini gizle (veya özel bir anon ID kullan)
+                kullanici_id: currentUser.id, // RLS için her zaman kendi ID'miz
                 icerik: content,
                 yazi_turu: selectedType,
-                samizdat: isSamizdat,
+                samizdat: isSamizdat, // Ama arayüzde anonim gösterilecek
                 olusturulma_tarihi: new Date().toISOString()
             }]);
 
@@ -322,7 +426,7 @@
             }
         });
 
-        // AKIŞI YÜKLE
+                // AKIŞI YÜKLE
         async function loadPosts() {
             const skeleton = document.getElementById('skeletonLoader');
             const postsList = document.getElementById('postsList');
@@ -342,6 +446,7 @@
             postsList.innerHTML = '';
 
             for (const post of posts) {
+                const isOwn = currentUser && post.kullanici_id === currentUser.id;
                 let authorName = 'Anonim Bir Katran Okuru';
                 let authorUsername = '';
                 let avatarHTML = '<span style="font-style:italic; font-size:0.8rem;">Gölge</span>';
@@ -364,6 +469,7 @@
 
                 const card = document.createElement('article');
                 card.className = 'post-card';
+                card.dataset.postId = post.id;
                 card.innerHTML = `
                     <div class="post-header">
                         <a href="${authorLink}" class="avatar-small ${post.samizdat ? 'samizdat-avatar' : ''}">${avatarHTML}</a>
@@ -374,12 +480,37 @@
                                 ${timeAgo}
                             </div>
                         </div>
+                        <button class="post-menu-btn" onclick="togglePostMenu(event, '${post.id}', ${isOwn})">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+                        </button>
+                        <div class="dropdown-menu" id="menu-${post.id}">
+                            ${isOwn ? `
+                                <button class="dropdown-item" onclick="editPost('${post.id}')">
+                                    <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                    Düzenle
+                                </button>
+                                <div class="dropdown-divider"></div>
+                                <button class="dropdown-item danger" onclick="confirmDeletePost('${post.id}')">
+                                    <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                    Sil
+                                </button>
+                            ` : `
+                                <button class="dropdown-item" onclick="reportPost('${post.id}')">
+                                    <svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                                    Rapor Et
+                                </button>
+                            `}
+                        </div>
                     </div>
-                    <div class="post-content">${formattedContent}</div>
+                    <div class="post-content" id="content-${post.id}">${formattedContent}</div>
                     <div class="post-footer">
                         <button class="action-btn" onclick="toggleLike(this, '${post.id}')">
                             <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                             <span>Dayanış (${likeCount || 0})</span>
+                        </button>
+                        <button class="action-btn" onclick="openCommentModal('${post.id}')">
+                            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                            <span>Yorum</span>
                         </button>
                         <button class="action-btn quote-btn" onclick="openQuoteModal('${post.icerik.replace(/'/g, "\\'")}', '${authorName.replace(/'/g, "\\'")}')">
                             <svg viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V21z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3z"/></svg>
@@ -403,9 +534,88 @@
             return `${Math.floor(hours / 24)} gün önce`;
         }
 
+        // --- MENÜ İŞLEMLERİ ---
+        window.togglePostMenu = function(event, postId, isOwn) {
+            event.stopPropagation();
+            document.querySelectorAll('.dropdown-menu.show').forEach(m => {
+                if (m.id !== `menu-${postId}`) m.classList.remove('show');
+            });
+            const menu = document.getElementById(`menu-${postId}`);
+            if (menu) menu.classList.toggle('show');
+        };
+
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.dropdown-menu.show').forEach(m => m.classList.remove('show'));
+        });
+
+        // --- SİLME ---
+        window.confirmDeletePost = function(postId) {
+            document.querySelectorAll('.dropdown-menu.show').forEach(m => m.classList.remove('show'));
+            document.getElementById('confirmTitle').textContent = 'Gönderiyi silmek istediğinize emin misiniz?';
+            document.getElementById('confirmText').textContent = 'Bu işlem geri alınamaz.';
+            document.getElementById('confirmActionBtn').textContent = 'Sil';
+            document.getElementById('confirmActionBtn').onclick = () => deletePost(postId);
+            document.getElementById('confirmModal').classList.add('show');
+        };
+
+        async function deletePost(postId) {
+            const { error } = await sb.from('gonderiler').delete().eq('id', postId).eq('kullanici_id', currentUser.id);
+            if (error) {
+                showToast('Silinemedi.');
+            } else {
+                const card = document.querySelector(`[data-post-id="${postId}"]`);
+                if (card) {
+                    card.style.transition = 'all 0.3s';
+                    card.style.opacity = '0';
+                    setTimeout(() => card.remove(), 300);
+                }
+                showToast('Gönderi silindi.');
+            }
+            closeConfirmModal();
+        }
+
+        // --- DÜZENLEME ---
+        window.editPost = function(postId) {
+            document.querySelectorAll('.dropdown-menu.show').forEach(m => m.classList.remove('show'));
+            const card = document.querySelector(`[data-post-id="${postId}"]`);
+            const contentEl = card.querySelector('.post-content');
+            const currentText = contentEl.textContent;
+
+            contentEl.innerHTML = `
+                <textarea class="edit-textarea" id="edit-${postId}" maxlength="500">${currentText.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</textarea>
+                <div class="edit-actions">
+                    <button class="btn-sm secondary" onclick="loadPosts()">İptal</button>
+                    <button class="btn-sm primary" onclick="saveEdit('${postId}')">Kaydet</button>
+                </div>
+            `;
+            document.getElementById(`edit-${postId}`).focus();
+        };
+
+        window.saveEdit = async function(postId) {
+            const newText = document.getElementById(`edit-${postId}`).value.trim();
+            if (!newText) return;
+
+            const { error } = await sb.from('gonderiler').update({ 
+                icerik: newText,
+                guncellenme_tarihi: new Date().toISOString()
+            }).eq('id', postId).eq('kullanici_id', currentUser.id);
+
+            if (error) {
+                showToast('Güncellenemedi.');
+            } else {
+                showToast('Gönderi güncellendi.');
+                setTimeout(() => loadPosts(), 500);
+            }
+        };
+
+        window.reportPost = function(postId) {
+            document.querySelectorAll('.dropdown-menu.show').forEach(m => m.classList.remove('show'));
+            showToast('Raporunuz alındı. Teşekkürler.');
+        };
+
+        // --- DAYANIŞMA (LİKE) ---
         window.toggleLike = async function(btn, postId) {
             if (!currentUser) { showToast('Giriş yapmalısın.'); return; }
-            // Burada haftalık 5 karanfil limiti kontrolü yapılabilir.
             const isLiked = btn.classList.contains('liked');
             if (isLiked) {
                 await sb.from('begeniler').delete().eq('gonderi_id', postId).eq('kullanici_id', currentUser.id);
@@ -419,7 +629,7 @@
             span.textContent = `Dayanış (${isLiked ? count - 1 : count + 1})`;
         };
 
-        // QUOTE CARD
+        // --- ALINTI KARTI ---
         window.openQuoteModal = function(text, author) {
             document.getElementById('quoteText').textContent = text.length > 150 ? text.substring(0, 150) + '...' : text;
             document.getElementById('quoteAuthor').textContent = '— ' + author;
@@ -441,6 +651,137 @@
             } catch(e) {
                 showToast('Hata oluştu.');
             }
+        };
+
+        // --- YORUMLAR ---
+        window.openCommentModal = async function(postId) {
+            currentCommentPostId = postId;
+            document.getElementById('commentModal').classList.add('show');
+            document.getElementById('commentInput').value = '';
+            await loadComments(postId);
+        };
+
+        window.closeCommentModal = function() {
+            document.getElementById('commentModal').classList.remove('show');
+            currentCommentPostId = null;
+        };
+
+        document.getElementById('commentModal').addEventListener('click', (e) => {
+            if (e.target.id === 'commentModal') closeCommentModal();
+        });
+
+        document.getElementById('commentInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') submitComment();
+        });
+
+        async function loadComments(postId) {
+            const list = document.getElementById('commentsList');
+            list.innerHTML = '<div class="no-comments">Yorumlar yükleniyor...</div>';
+
+            const { data: comments, error } = await sb.from('yorumlar').select('*').eq('gonderi_id', postId).order('olusturulma_tarihi', { ascending: true });
+
+            if (error || !comments || comments.length === 0) {
+                list.innerHTML = '<div class="no-comments">Henüz yorum yok. İlk yorumu sen yap!</div>';
+                return;
+            }
+
+            const commentsWithAuthors = await Promise.all(
+                comments.map(async (comment) => {
+                    const { data: author } = await sb.from('profiles').select('*').eq('id', comment.kullanici_id).maybeSingle();
+                    return { ...comment, author };
+                })
+            );
+
+            list.innerHTML = '';
+            commentsWithAuthors.forEach(comment => {
+                const authorName = comment.author?.full_name || comment.author?.username || 'Katran Okuru';
+                const initial = authorName.charAt(0).toUpperCase();
+                const timeAgo = getTimeAgo(comment.olusturulma_tarihi);
+                const isOwnComment = currentUser && comment.kullanici_id === currentUser.id;
+                
+                const avatarHTML = comment.author?.avatar_url ? `<img src="${comment.author.avatar_url}">` : initial;
+
+                const item = document.createElement('div');
+                item.className = 'comment-item';
+                item.dataset.commentId = comment.id;
+                item.innerHTML = `
+                    <a href="profil.html?user=${comment.author?.username || ''}" class="comment-avatar">${avatarHTML}</a>
+                    <div class="comment-body">
+                        <div>
+                            <a href="profil.html?user=${comment.author?.username || ''}" class="comment-author">${authorName}</a>
+                            <span class="comment-time">${timeAgo}</span>
+                        </div>
+                        <div class="comment-text">${escapeHtml(comment.icerik)}</div>
+                    </div>
+                    ${isOwnComment ? `
+                        <button class="comment-delete-btn" onclick="confirmDeleteComment('${comment.id}')" title="Yorumu sil">
+                            <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                        </button>
+                    ` : ''}
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        window.confirmDeleteComment = function(commentId) {
+            document.getElementById('confirmTitle').textContent = 'Yorumu silmek istediğinize emin misiniz?';
+            document.getElementById('confirmText').textContent = 'Bu işlem geri alınamaz.';
+            document.getElementById('confirmActionBtn').textContent = 'Sil';
+            document.getElementById('confirmActionBtn').onclick = () => deleteComment(commentId);
+            document.getElementById('confirmModal').classList.add('show');
+        };
+
+        async function deleteComment(commentId) {
+            const { error } = await sb.from('yorumlar').delete().eq('id', commentId).eq('kullanici_id', currentUser.id);
+            if (error) {
+                showToast('Silinemedi.');
+            } else {
+                const item = document.querySelector(`[data-comment-id="${commentId}"]`);
+                if (item) {
+                    item.style.transition = 'all 0.3s';
+                    item.style.opacity = '0';
+                    setTimeout(() => item.remove(), 300);
+                }
+                showToast('Yorum silindi.');
+                if (currentCommentPostId) loadComments(currentCommentPostId);
+            }
+            closeConfirmModal();
+        }
+
+        window.submitComment = async function() {
+            if (!currentUser) { showToast('Giriş yapmalısın.'); return; }
+            const input = document.getElementById('commentInput');
+            const content = input.value.trim();
+            if (!content || !currentCommentPostId) return;
+
+            const btn = document.getElementById('commentSubmitBtn');
+            btn.disabled = true; btn.textContent = '...';
+
+            const { error } = await sb.from('yorumlar').insert([{
+                gonderi_id: currentCommentPostId,
+                kullanici_id: currentUser.id,
+                icerik: content
+            }]);
+
+            if (error) {
+                showToast('Yorum eklenemedi.');
+                btn.disabled = false; btn.textContent = 'Gönder';
+            } else {
+                input.value = '';
+                btn.disabled = false; btn.textContent = 'Gönder';
+                await loadComments(currentCommentPostId);
+                showToast('Yorum eklendi!');
+            }
+        };
+
+        window.closeConfirmModal = function() {
+            document.getElementById('confirmModal').classList.remove('show');
         };
 
         document.addEventListener('DOMContentLoaded', async () => {
