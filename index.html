@@ -30,15 +30,16 @@
         .nav-link{background:none;border:none;color:var(--muted);cursor:pointer;padding:.35rem .7rem;border-radius:50px;transition:all .15s;text-decoration:none;font-size:.78rem;font-weight:500;font-family:var(--sans);display:inline-flex;align-items:center;gap:.3rem}
         .nav-link:hover{background:var(--karanfil-subtle);color:var(--karanfil)}
         .nav-link svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
-        .header-actions{display:flex;align-items:center;gap:.1rem;flex-shrink:0}
+        .header-actions{display:flex;align-items:center;gap:.15rem;flex-shrink:0}
         .header-btn{background:none;border:none;color:var(--katran);cursor:pointer;padding:.3rem;border-radius:50%;transition:all .15s;display:flex;align-items:center;justify-content:center;text-decoration:none;position:relative}
         .header-btn:hover{background:var(--karanfil-subtle);color:var(--karanfil)}
         .header-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
-        .header-btn .badge{position:absolute;top:0;right:0;background:var(--karanfil);color:#fff;font-size:.55rem;font-weight:700;min-width:14px;height:14px;padding:0 3px;border-radius:50%;display:flex;align-items:center;justify-content:center}
         .header-avatar{width:28px;height:28px;border-radius:50%;background:var(--karanfil);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;color:#fff;font-size:.75rem;overflow:hidden;text-decoration:none}
         .header-avatar img{width:100%;height:100%;object-fit:cover}
+        .btn-login{background:var(--karanfil);color:#fff;text-decoration:none;padding:.4rem 1rem;border-radius:50px;font-size:.78rem;font-weight:600;font-family:var(--sans);transition:all .15s;display:inline-block}
+        .btn-login:hover{background:var(--karanfil-dark);transform:translateY(-1px)}
 
-        /* HERO - KÜÇÜLTÜLDÜ */
+        /* HERO */
         .hero{text-align:center;padding:2.5rem 1.5rem 2rem;max-width:700px;margin:0 auto}
         .hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.3;color:var(--katran);margin-bottom:.8rem;letter-spacing:-.01em}
         .hero h1 .accent{font-style:italic;color:var(--karanfil);font-weight:400}
@@ -122,9 +123,6 @@
             .hero{padding:2rem 1rem 1.5rem}
             .section{padding:0 1rem}
         }
-        @media (min-width:769px){
-            .mobile-only{display:none}
-        }
     </style>
 </head>
 <body>
@@ -136,23 +134,22 @@
             <nav class="header-nav">
                 <a href="index.html" class="nav-link">Ana Sayfa</a>
                 <a href="yazilar.html" class="nav-link">Yazılar</a>
-                <a href="akis.html" class="nav-link">Akış</a>
                 <a href="kolektif.html" class="nav-link">Kolektif</a>
                 <a href="hakkinda.html" class="nav-link">Hakkında</a>
             </nav>
             <div class="header-actions">
-                <a href="bildirimler.html" class="header-btn" title="Bildirimler"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></a>
-                <a href="mesajlar.html" class="header-btn" title="Mesajlar"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
-                <a href="profil.html" class="header-avatar" id="headerAvatar">K</a>
+                <a href="akis.html" class="header-btn" title="Akış" id="akisBtn" style="display:none">
+                    <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </a>
+                <a href="bildirimler.html" class="header-btn" title="Bildirimler" id="notifBtn" style="display:none">
+                    <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                </a>
+                <a href="mesajlar.html" class="header-btn" title="Mesajlar" id="msgBtn" style="display:none">
+                    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </a>
+                <a href="profil.html" class="header-avatar" id="headerAvatar" style="display:none">K</a>
+                <a href="giris.html" class="btn-login" id="loginBtn">Giriş Yap</a>
             </div>
-        </div>
-        <!-- Mobilde nav linkleri altta -->
-        <div class="header-nav mobile-only" style="display:none;padding:.3rem 1rem;gap:0;border-top:1px solid rgba(176,68,85,.08);overflow-x:auto;justify-content:flex-start">
-            <a href="index.html" class="nav-link">Ana Sayfa</a>
-            <a href="yazilar.html" class="nav-link">Yazılar</a>
-            <a href="akis.html" class="nav-link">Akış</a>
-            <a href="kolektif.html" class="nav-link">Kolektif</a>
-            <a href="hakkinda.html" class="nav-link">Hakkında</a>
         </div>
     </header>
 
@@ -273,17 +270,36 @@
             sp.style.width=(h>0?(s/h)*100:0)+'%';
         },{passive:true});
 
-        // MOBİL NAV
-        if(window.innerWidth<=768){document.querySelector('.mobile-only').style.display='flex';}
-
-        // PROFİL
+        // AUTH - GİRİŞ DURUMUNA GÖRE HEADER
         async function checkAuth(){
             const {data:{session}}=await sb.auth.getSession();
-            if(!session)return;
+            const loginBtn=document.getElementById('loginBtn');
+            const avatar=document.getElementById('headerAvatar');
+            const akisBtn=document.getElementById('akisBtn');
+            const notifBtn=document.getElementById('notifBtn');
+            const msgBtn=document.getElementById('msgBtn');
+            
+            if(!session){
+                // Giriş yapmamış
+                if(loginBtn)loginBtn.style.display='inline-block';
+                if(avatar)avatar.style.display='none';
+                if(akisBtn)akisBtn.style.display='none';
+                if(notifBtn)notifBtn.style.display='none';
+                if(msgBtn)msgBtn.style.display='none';
+                return;
+            }
+            
+            // Giriş yapmış
+            if(loginBtn)loginBtn.style.display='none';
+            if(avatar)avatar.style.display='flex';
+            if(akisBtn)akisBtn.style.display='flex';
+            if(notifBtn)notifBtn.style.display='flex';
+            if(msgBtn)msgBtn.style.display='flex';
+            
             const {data:p}=await sb.from('profiles').select('*').eq('id',session.user.id).maybeSingle();
             if(!p)return;
             const i=(p.full_name||p.username||'K').charAt(0).toUpperCase();
-            document.getElementById('headerAvatar').innerHTML=p.avatar_url?`<img src="${p.avatar_url}">`:i;
+            avatar.innerHTML=p.avatar_url?`<img src="${p.avatar_url}">`:i;
             const fn=(p.full_name||p.username||'').split(' ')[0];
             document.getElementById('greetName').textContent=fn;
             document.getElementById('greeting').classList.add('show');
