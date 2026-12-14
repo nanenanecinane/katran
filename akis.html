@@ -4,377 +4,148 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>Akış - Katran Dergi</title>
-    <meta name="description" content="Katran Dergi Akış - Edebiyat, sanat ve özgür düşüncenin buluşma noktası.">
-    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
     <style>
         :root {
-            --katran: #0a0808;
-            --kagit: #f4efe8;
-            --kagit-dark: #e6ded5;
-            --muted: #7a7068;
-            --karanfil: #b04455;
+            --katran: #0a0808; --kagit: #f4efe8; --kagit-dark: #e6ded5;
+            --muted: #7a7068; --toz: #a89e94;
+            --karanfil: #b04455; --karanfil-dark: #8b2e3e;
             --karanfil-subtle: rgba(176, 68, 85, 0.08);
-            --karanfil-glow: rgba(176, 68, 85, 0.2);
             --font-serif: 'Playfair Display', serif;
             --font-sans: 'Inter', sans-serif;
-            --radius: 16px;
-            --shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.05);
+            --font-mono: 'JetBrains Mono', monospace;
+            --radius: 12px; --shadow: 0 4px 20px -5px rgba(0,0,0,0.05);
         }
-
         [data-theme="katran"] {
-            --katran: #f8ece8;
-            --kagit: #0d0405;
-            --kagit-dark: #17090c;
-            --muted: #c8a0a8;
-            --shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.3);
+            --katran: #f8ece8; --kagit: #0d0405; --kagit-dark: #17090c;
+            --muted: #c8a0a8; --toz: #8a6068;
+            --shadow: 0 4px 20px -5px rgba(0,0,0,0.3);
         }
-
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body {
-            font-family: var(--font-sans);
-            background: var(--kagit);
-            color: var(--katran);
-            line-height: 1.6;
-            transition: background 0.4s ease, color 0.4s ease;
-        }
+        body { font-family: var(--font-sans); background: var(--kagit); color: var(--katran); line-height: 1.6; transition: background 0.4s, color 0.4s; }
 
-        .app-header {
-            position: sticky;
-            top: 0;
-            background: rgba(244, 239, 232, 0.85);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(176, 68, 85, 0.15);
-            z-index: 100;
-            padding: 1rem 0;
-        }
-        [data-theme="katran"] .app-header {
-            background: rgba(13, 4, 5, 0.85);
-        }
-
-        .header-inner {
-            max-width: 680px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .brand {
-            font-family: var(--font-serif);
-            font-weight: 900;
-            font-size: 1.4rem;
-            text-decoration: none;
-            color: var(--katran);
-            letter-spacing: -0.02em;
-        }
+        /* HEADER */
+        .app-header { position: sticky; top: 0; background: rgba(244, 239, 232, 0.92); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(176, 68, 85, 0.15); z-index: 100; }
+        [data-theme="katran"] .app-header { background: rgba(13, 4, 5, 0.92); }
+        .header-inner { max-width: 680px; margin: 0 auto; padding: 0.8rem 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+        .brand { font-family: var(--font-serif); font-weight: 900; font-size: 1.3rem; text-decoration: none; color: var(--katran); letter-spacing: -0.02em; }
         .brand .red { color: var(--karanfil); }
+        .header-actions { display: flex; align-items: center; gap: 0.3rem; }
+        .header-btn { background: none; border: none; color: var(--katran); cursor: pointer; padding: 0.55rem; border-radius: 50%; transition: all 0.2s; display: flex; align-items: center; justify-content: center; text-decoration: none; position: relative; }
+        .header-btn:hover { background: var(--karanfil-subtle); color: var(--karanfil); }
+        .header-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; }
+        .header-btn .badge { position: absolute; top: 2px; right: 2px; background: var(--karanfil); color: white; font-size: 0.6rem; font-weight: 700; min-width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid var(--kagit); }
+        .header-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--karanfil); display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-weight: 700; color: white; font-size: 0.9rem; overflow: hidden; text-decoration: none; border: 2px solid transparent; transition: border-color 0.2s; }
+        .header-avatar:hover { border-color: var(--karanfil); }
+        .header-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
-        .nav-back {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            text-decoration: none;
-            color: var(--muted);
-            font-weight: 500;
-            font-size: 0.9rem;
-            transition: color 0.2s;
-        }
-        .nav-back:hover { color: var(--karanfil); }
+        /* MAIN */
+        .main-container { max-width: 680px; margin: 0 auto; padding: 1.5rem; }
 
-        .main-container {
-            max-width: 680px;
-            margin: 0 auto;
-            padding: 1.5rem;
-        }
-
-        .create-post-box {
-            background: var(--kagit);
-            border: 1px solid rgba(176, 68, 85, 0.15);
-            border-radius: var(--radius);
-            padding: 1.2rem;
-            margin-bottom: 2rem;
-            box-shadow: var(--shadow);
-        }
-
-        .create-post-header {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .avatar {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: var(--karanfil-subtle);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: var(--font-serif);
-            font-weight: 700;
-            color: var(--karanfil);
-            font-size: 1.1rem;
-            flex-shrink: 0;
-            overflow: hidden;
-        }
-        .avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .post-input {
-            width: 100%;
-            border: none;
-            background: transparent;
-            font-family: var(--font-sans);
-            font-size: 1rem;
-            color: var(--katran);
-            resize: none;
-            outline: none;
-            min-height: 60px;
-        }
+        /* CREATE POST */
+        .create-post-box { background: var(--kagit); border: 1px solid rgba(176, 68, 85, 0.15); border-radius: var(--radius); padding: 1.2rem; margin-bottom: 2rem; box-shadow: var(--shadow); }
+        .create-post-header { display: flex; gap: 1rem; margin-bottom: 0.8rem; }
+        .avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--karanfil-subtle); display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-weight: 700; color: var(--karanfil); font-size: 1.1rem; flex-shrink: 0; overflow: hidden; }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .post-input-wrapper { flex: 1; }
+        .post-input { width: 100%; border: none; background: transparent; font-family: var(--font-sans); font-size: 1rem; color: var(--katran); resize: none; outline: none; min-height: 60px; }
         .post-input::placeholder { color: var(--muted); }
+        
+        /* ETİKETLER & SAMİZDAT */
+        .post-meta-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; align-items: center; }
+        .type-selector { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+        .type-btn { background: transparent; border: 1px solid var(--toz); color: var(--muted); padding: 0.25rem 0.6rem; border-radius: 4px; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; cursor: pointer; transition: all 0.2s; text-transform: uppercase; letter-spacing: 0.05em; }
+        .type-btn:hover { border-color: var(--karanfil); color: var(--karanfil); }
+        .type-btn.active { background: var(--katran); color: var(--kagit); border-color: var(--katran); }
+        [data-theme="katran"] .type-btn.active { background: var(--kagit); color: var(--katran); border-color: var(--kagit); }
+        
+        .samizdat-toggle { display: flex; align-items: center; gap: 0.4rem; margin-left: auto; cursor: pointer; font-size: 0.8rem; color: var(--muted); font-style: italic; }
+        .samizdat-toggle input { display: none; }
+        .samizdat-check { width: 16px; height: 16px; border: 1px solid var(--toz); border-radius: 3px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .samizdat-toggle input:checked + .samizdat-check { background: var(--karanfil); border-color: var(--karanfil); }
+        .samizdat-toggle input:checked + .samizdat-check::after { content: '✓'; color: white; font-size: 10px; }
 
-        .post-actions-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-top: 1px solid rgba(176, 68, 85, 0.1);
-            padding-top: 0.8rem;
-        }
-
-        .post-icons {
-            display: flex;
-            gap: 0.5rem;
-        }
-
-        .icon-btn {
-            background: none;
-            border: none;
-            color: var(--karanfil);
-            cursor: pointer;
-            padding: 0.5rem;
-            border-radius: 50%;
-            transition: background 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+        .post-actions-bar { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(176, 68, 85, 0.1); padding-top: 0.8rem; margin-top: 0.8rem; }
+        .post-icons { display: flex; gap: 0.3rem; }
+        .icon-btn { background: none; border: none; color: var(--karanfil); cursor: pointer; padding: 0.5rem; border-radius: 50%; transition: background 0.2s; display: flex; align-items: center; justify-content: center; position: relative; }
         .icon-btn:hover { background: var(--karanfil-subtle); }
         .icon-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; }
+        
+        .btn-primary { background: var(--karanfil); color: white; border: none; padding: 0.6rem 1.5rem; border-radius: 50px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all 0.2s; font-family: var(--font-sans); }
+        .btn-primary:hover { background: var(--karanfil-dark); transform: translateY(-1px); }
+        .btn-primary:disabled { background: var(--muted); cursor: not-allowed; transform: none; }
 
-        .btn-primary {
-            background: var(--karanfil);
-            color: white;
-            border: none;
-            padding: 0.6rem 1.5rem;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .btn-primary:hover {
-            background: #8b2e3e;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px var(--karanfil-glow);
-        }
-        .btn-primary:disabled {
-            background: var(--muted);
-            cursor: not-allowed;
-            transform: none;
-            box-shadow: none;
-        }
-
-        .post-card {
-            background: var(--kagit);
-            border: 1px solid rgba(176, 68, 85, 0.15);
-            border-radius: var(--radius);
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            box-shadow: var(--shadow);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            animation: fadeIn 0.5s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .post-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px -8px rgba(176, 68, 85, 0.15);
-        }
-
-        .post-header {
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            margin-bottom: 1rem;
-        }
-
-        .avatar-small {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--karanfil), #8b2e3e);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: var(--font-serif);
-            font-weight: 700;
-            color: white;
-            font-size: 1rem;
-            flex-shrink: 0;
-            overflow: hidden;
-        }
-        .avatar-small img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .post-author-name {
-            font-family: var(--font-serif);
-            font-weight: 700;
-            font-size: 1rem;
-            color: var(--katran);
-            text-decoration: none;
-        }
+        /* POST CARD */
+        .post-card { background: var(--kagit); border: 1px solid rgba(176, 68, 85, 0.15); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: var(--shadow); transition: transform 0.2s, box-shadow 0.2s; animation: fadeIn 0.5s ease-out; position: relative; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .post-card:hover { transform: translateY(-2px); box-shadow: 0 8px 30px -8px rgba(176, 68, 85, 0.15); }
+        
+        .post-header { display: flex; align-items: flex-start; gap: 0.8rem; margin-bottom: 1rem; }
+        .avatar-small { width: 40px; height: 40px; border-radius: 50%; background: var(--karanfil); display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-weight: 700; color: white; font-size: 1rem; flex-shrink: 0; overflow: hidden; text-decoration: none; }
+        .avatar-small img { width: 100%; height: 100%; object-fit: cover; }
+        .avatar-small.samizdat-avatar { background: var(--katran); color: var(--kagit); font-style: italic; font-size: 0.8rem; }
+        
+        .post-author-info { flex: 1; }
+        .post-author-name { font-family: var(--font-serif); font-weight: 700; font-size: 1rem; color: var(--katran); text-decoration: none; display: block; }
         .post-author-name:hover { color: var(--karanfil); }
+        .post-author-name.samizdat-name { font-style: italic; color: var(--muted); font-weight: 400; }
+        .post-time { font-size: 0.75rem; color: var(--muted); display: flex; align-items: center; gap: 0.4rem; margin-top: 0.1rem; }
+        
+        .post-type-badge { display: inline-block; font-family: var(--font-mono); font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--karanfil); border: 1px solid var(--karanfil); padding: 0.1rem 0.4rem; border-radius: 3px; margin-right: 0.3rem; }
+        
+        .post-content { font-size: 1rem; line-height: 1.7; color: var(--katran); margin-bottom: 1.2rem; white-space: pre-wrap; word-wrap: break-word; }
+        .post-content .hashtag { color: var(--karanfil); font-weight: 600; text-decoration: none; }
+        .post-content .hashtag:hover { text-decoration: underline; }
 
-        .post-time {
-            font-size: 0.8rem;
-            color: var(--muted);
-        }
-
-        .post-content {
-            font-size: 1rem;
-            line-height: 1.7;
-            color: var(--katran);
-            margin-bottom: 1.2rem;
-            white-space: pre-wrap;
-        }
-
-        .post-content .hashtag {
-            color: var(--karanfil);
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        .post-footer {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            padding-top: 1rem;
-            border-top: 1px solid rgba(176, 68, 85, 0.1);
-        }
-
-        .action-btn {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            background: none;
-            border: none;
-            color: var(--muted);
-            font-size: 0.85rem;
-            font-weight: 500;
-            cursor: pointer;
-            padding: 0.4rem 0.6rem;
-            border-radius: 8px;
-            transition: all 0.2s ease;
-        }
-
-        .action-btn svg {
-            width: 18px;
-            height: 18px;
-            stroke: currentColor;
-            fill: none;
-            stroke-width: 2;
-            transition: transform 0.2s;
-        }
-
-        .action-btn:hover {
-            background: var(--karanfil-subtle);
-            color: var(--karanfil);
-        }
+        .post-footer { display: flex; align-items: center; gap: 0.5rem; padding-top: 1rem; border-top: 1px solid rgba(176, 68, 85, 0.1); flex-wrap: wrap; }
+        .action-btn { display: flex; align-items: center; gap: 0.4rem; background: none; border: none; color: var(--muted); font-size: 0.8rem; font-weight: 500; cursor: pointer; padding: 0.4rem 0.7rem; border-radius: 8px; transition: all 0.2s; font-family: var(--font-sans); }
+        .action-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; transition: transform 0.2s; }
+        .action-btn:hover { background: var(--karanfil-subtle); color: var(--karanfil); }
         .action-btn:hover svg { transform: scale(1.1); }
-
         .action-btn.liked { color: var(--karanfil); }
         .action-btn.liked svg { fill: var(--karanfil); stroke: var(--karanfil); }
+        .action-btn.quote-btn { margin-left: auto; font-style: italic; }
 
-        .skeleton {
-            background: linear-gradient(90deg, var(--kagit-dark) 25%, var(--kagit) 50%, var(--kagit-dark) 75%);
-            background-size: 200% 100%;
-            animation: loading 1.5s infinite;
-            border-radius: 8px;
-        }
+        /* DAYANIŞMA LIMIT UYARISI */
+        .solidarity-limit { font-size: 0.7rem; color: var(--muted); text-align: right; margin-top: 0.3rem; font-style: italic; }
+        .solidarity-limit strong { color: var(--karanfil); }
 
-        @keyframes loading {
-            0% { background-position: 200% 0; }
-            100% { background-position: -200% 0; }
-        }
-
-        .skeleton-avatar { width: 44px; height: 44px; border-radius: 50%; }
-        .skeleton-title { width: 120px; height: 16px; margin-bottom: 8px; }
+        /* SKELETON & EMPTY */
+        .skeleton { background: linear-gradient(90deg, var(--kagit-dark) 25%, var(--kagit) 50%, var(--kagit-dark) 75%); background-size: 200% 100%; animation: loading 1.5s infinite; border-radius: 8px; }
+        @keyframes loading { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+        .skeleton-avatar { width: 40px; height: 40px; border-radius: 50%; }
+        .skeleton-title { width: 120px; height: 14px; margin-bottom: 8px; }
         .skeleton-text { width: 100%; height: 14px; margin-bottom: 8px; }
-        .skeleton-text.short { width: 60%; }
+        .empty-state { text-align: center; padding: 4rem 2rem; color: var(--muted); }
+        .empty-state svg { width: 60px; height: 60px; stroke: var(--karanfil); fill: none; stroke-width: 1.5; margin-bottom: 1rem; opacity: 0.5; }
+        .empty-state h3 { font-family: var(--font-serif); font-size: 1.3rem; color: var(--katran); margin-bottom: 0.5rem; }
 
-        .empty-state {
-            text-align: center;
-            padding: 4rem 2rem;
-            color: var(--muted);
-        }
-        .empty-state svg {
-            width: 60px;
-            height: 60px;
-            stroke: var(--karanfil);
-            fill: none;
-            stroke-width: 1.5;
-            margin-bottom: 1rem;
-            opacity: 0.5;
-        }
-        .empty-state h3 {
-            font-family: var(--font-serif);
-            font-size: 1.3rem;
-            color: var(--katran);
-            margin-bottom: 0.5rem;
-        }
+        /* TOAST */
+        .toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--katran); color: var(--kagit); padding: 0.8rem 1.5rem; border-radius: 50px; font-size: 0.9rem; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,0.2); z-index: 9999; opacity: 0; transition: all 0.3s ease; pointer-events: none; }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-        .theme-toggle {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            border: 2px solid var(--karanfil);
-            background: var(--kagit);
-            color: var(--katran);
-            cursor: pointer;
-            z-index: 999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: var(--shadow);
-            transition: transform 0.3s;
-        }
-        .theme-toggle:hover { transform: scale(1.1) rotate(15deg); }
-        .theme-toggle svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; }
+        /* QUOTE CARD MODAL */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 1rem; }
+        .modal-overlay.show { display: flex; }
+        .quote-modal { background: var(--kagit); border-radius: var(--radius); max-width: 400px; width: 100%; padding: 2rem; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.4); position: relative; }
+        .quote-preview { background: var(--katran); color: var(--kagit); padding: 2rem 1.5rem; border-radius: 8px; font-family: var(--font-serif); font-size: 1.1rem; line-height: 1.6; font-style: italic; margin-bottom: 1.5rem; position: relative; }
+        .quote-preview::before { content: '“'; font-size: 4rem; position: absolute; top: -10px; left: 10px; color: var(--karanfil); opacity: 0.5; font-family: var(--font-serif); }
+        .quote-preview .quote-author { display: block; margin-top: 1rem; font-size: 0.85rem; font-style: normal; font-family: var(--font-sans); color: var(--muted); text-align: right; }
+        .quote-preview .quote-logo { position: absolute; bottom: 10px; right: 15px; font-size: 0.7rem; font-family: var(--font-mono); color: var(--karanfil); opacity: 0.8; }
+        .modal-actions { display: flex; gap: 0.5rem; justify-content: center; }
+        .btn-secondary { background: transparent; color: var(--katran); border: 1px solid var(--toz); padding: 0.6rem 1.2rem; border-radius: 50px; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; }
+        .btn-secondary:hover { border-color: var(--karanfil); color: var(--karanfil); }
 
         @media (max-width: 640px) {
             .main-container { padding: 1rem; }
             .post-card { padding: 1.2rem; }
+            .header-inner { padding: 0.6rem 1rem; }
+            .brand { font-size: 1.1rem; }
         }
     </style>
 </head>
@@ -382,28 +153,45 @@
 
     <header class="app-header">
         <div class="header-inner">
-            <a href="index.html" class="nav-back">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-                Ana Sayfa
-            </a>
-            <a href="index.html" class="brand"><span class="red">KATRAN</span> AKIŞ</a>
-            <div style="width: 80px;"></div>
+            <a href="index.html" class="brand"><span class="red">K</span>ATRAN</a>
+            <div class="header-actions">
+                <a href="bildirimler.html" class="header-btn" title="Bildirimler">
+                    <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                </a>
+                <a href="mesajlar.html" class="header-btn" title="Mesajlar">
+                    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </a>
+                <a href="profil.html" class="header-avatar" id="headerAvatar">K</a>
+            </div>
         </div>
     </header>
 
     <main class="main-container">
-        
         <div class="create-post-box">
             <div class="create-post-header">
                 <div class="avatar" id="userAvatar">K</div>
-                <textarea class="post-input" id="postInput" placeholder="Katran'da neler düşünüyorsun?"></textarea>
+                <div class="post-input-wrapper">
+                    <textarea class="post-input" id="postInput" placeholder="Ne düşünüyorsun?" maxlength="500"></textarea>
+                    <div class="post-meta-tools">
+                        <div class="type-selector">
+                            <button class="type-btn active" data-type="DENEME">Deneme</button>
+                            <button class="type-btn" data-type="POLEMİK">Polemik</button>
+                            <button class="type-btn" data-type="ALINTI">Alıntı</button>
+                            <button class="type-btn" data-type="SAHA NOTU">Saha Notu</button>
+                            <button class="type-btn" data-type="MANİFESTO">Manifesto</button>
+                        </div>
+                        <label class="samizdat-toggle">
+                            <input type="checkbox" id="samizdatCheck">
+                            <span class="samizdat-check"></span>
+                            <span>Samizdat (Anonim)</span>
+                        </label>
+                    </div>
+                </div>
             </div>
+            <div class="solidarity-limit">Bu hafta <strong id="karanfilLimit">5</strong> dayanışma hakkın kaldı.</div>
             <div class="post-actions-bar">
                 <div class="post-icons">
-                    <button class="icon-btn" title="Resim Ekle">
-                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                    </button>
-                    <button class="icon-btn" title="Hashtag">
+                    <button class="icon-btn" title="Hashtag" onclick="insertHashtag()">
                         <svg viewBox="0 0 24 24"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
                     </button>
                 </div>
@@ -413,332 +201,250 @@
 
         <div id="feedContainer">
             <div id="skeletonLoader">
-                <div class="post-card">
-                    <div class="post-header">
-                        <div class="skeleton skeleton-avatar"></div>
-                        <div style="flex: 1;">
-                            <div class="skeleton skeleton-title"></div>
-                            <div class="skeleton skeleton-text short"></div>
-                        </div>
-                    </div>
-                    <div class="skeleton skeleton-text" style="height: 60px; margin-bottom: 1rem;"></div>
-                    <div class="skeleton skeleton-text short"></div>
-                </div>
-                <div class="post-card">
-                    <div class="post-header">
-                        <div class="skeleton skeleton-avatar"></div>
-                        <div style="flex: 1;">
-                            <div class="skeleton skeleton-title"></div>
-                            <div class="skeleton skeleton-text short"></div>
-                        </div>
-                    </div>
-                    <div class="skeleton skeleton-text" style="height: 40px; margin-bottom: 1rem;"></div>
-                </div>
+                <div class="post-card"><div class="post-header"><div class="skeleton skeleton-avatar"></div><div style="flex:1"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text"></div></div></div><div class="skeleton skeleton-text" style="height:60px"></div></div>
+                <div class="post-card"><div class="post-header"><div class="skeleton skeleton-avatar"></div><div style="flex:1"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text"></div></div></div><div class="skeleton skeleton-text" style="height:40px"></div></div>
             </div>
-
             <div id="postsList" style="display: none;"></div>
-
             <div id="emptyState" style="display: none;">
                 <div class="empty-state">
                     <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                     <h3>Henüz Gönderi Yok</h3>
-                    <p>İlk gönderiyi sen paylaş!</p>
+                    <p>İlk sesi sen duyur.</p>
                 </div>
             </div>
         </div>
-
     </main>
 
-    <button class="theme-toggle" id="themeToggle" aria-label="Tema değiştir">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-    </button>
+    <!-- ALINTI KARTI MODAL -->
+    <div class="modal-overlay" id="quoteModal">
+        <div class="quote-modal">
+            <div class="quote-preview" id="quotePreview">
+                <span id="quoteText"></span>
+                <span class="quote-author" id="quoteAuthor"></span>
+                <span class="quote-logo">KATRAN DERGİ</span>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeQuoteModal()">İptal</button>
+                <button class="btn-primary" onclick="downloadQuoteCard()">Görsel Olarak İndir</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
 
     <script>
-        const themeToggle = document.getElementById('themeToggle');
-        const html = document.documentElement;
-        const MOON_SVG = '<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-        const SUN_SVG = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
-
-        function initTheme() {
-            const savedTheme = localStorage.getItem('katran-theme') || 'light';
-            html.setAttribute('data-theme', savedTheme);
-            themeToggle.innerHTML = savedTheme === 'light' ? SUN_SVG : MOON_SVG;
-        }
-
-        themeToggle.addEventListener('click', () => {
-            const current = html.getAttribute('data-theme');
-            const next = current === 'light' ? 'katran' : 'light';
-            html.setAttribute('data-theme', next);
-            localStorage.setItem('katran-theme', next);
-            themeToggle.innerHTML = next === 'light' ? SUN_SVG : MOON_SVG;
-        });
-
-        initTheme();
-
         const SUPABASE_URL = 'https://bdxvgtxregsonbvhvdav.supabase.co';
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJkeHZndHhyZWdzb25idmh2ZGF2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk0MzM4ODcsImV4cCI6MjEwNTAwOTg4N30.7gQGqcvDzTKpQyjnRkmcCrwPny3m5pfUOy4BWk7O0CQ';
-        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
         let currentUser = null;
-        let currentUserProfile = null;
-        let currentPage = 0;
-        const postsPerPage = 20;
-        let isLoading = false;
-        let hasMorePosts = true;
+        let selectedType = 'DENEME';
+        let isSamizdat = false;
 
+        // TEMA
+        const html = document.documentElement;
+        const savedTheme = localStorage.getItem('katran-theme') || 'light';
+        html.setAttribute('data-theme', savedTheme);
+
+        // TOAST
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg; t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2500);
+        }
+
+        // AUTH
         async function checkAuth() {
-            const { data: { session } } = await supabaseClient.auth.getSession();
-            
-            if (!session) {
-                window.location.href = 'giris.html';
-                return false;
-            }
-
+            const { data: { session } } = await sb.auth.getSession();
+            if (!session) { window.location.href = 'giris.html'; return false; }
             currentUser = session.user;
-
-            const { data: profile } = await supabaseClient
-                .from('profiles')
-                .select('*')
-                .eq('id', currentUser.id)
-                .single();
-
-            currentUserProfile = profile;
-
-            const avatarEl = document.getElementById('userAvatar');
-            if (profile?.avatar_url) {
-                avatarEl.innerHTML = `<img src="${profile.avatar_url}" alt="">`;
-            } else {
-                const initial = (profile?.full_name || profile?.username || 'K').charAt(0).toUpperCase();
-                avatarEl.textContent = initial;
-            }
-
+            const { data: profile } = await sb.from('profiles').select('*').eq('id', currentUser.id).maybeSingle();
+            
+         const initial = (profile?.full_name || profile?.username || 'K').charAt(0).toUpperCase();
+            const avatarHTML = profile?.avatar_url ? `<img src="${profile.avatar_url}">` : initial;
+            document.getElementById('headerAvatar').innerHTML = avatarHTML;
+            document.getElementById('userAvatar').innerHTML = avatarHTML;
+            
+            // Karanfil limitini simüle et (Gerçek uygulamada DB'den hesaplanır)
+            document.getElementById('karanfilLimit').textContent = '5'; 
             return true;
         }
 
-        function getTimeAgo(dateString) {
-            if (!dateString) return '';
-            const date = new Date(dateString);
-            const now = new Date();
-            const seconds = Math.floor((now - date) / 1000);
-            
-            if (seconds < 60) return 'Az önce';
-            const minutes = Math.floor(seconds / 60);
-            if (minutes < 60) return `${minutes} dakika önce`;
-            const hours = Math.floor(minutes / 60);
-            if (hours < 24) return `${hours} saat önce`;
-            const days = Math.floor(hours / 24);
-            if (days < 30) return `${days} gün önce`;
-            const months = Math.floor(days / 30);
-            if (months < 12) return `${months} ay önce`;
-            return `${Math.floor(months / 12)} yıl önce`;
-        }
-
-        const postInput = document.getElementById('postInput');
-        const submitBtn = document.getElementById('submitPostBtn');
-
-        postInput.addEventListener('input', () => {
-            submitBtn.disabled = postInput.value.trim().length === 0;
+        // TYPE SELECTOR
+        document.querySelectorAll('.type-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedType = btn.dataset.type;
+            });
         });
 
-        submitBtn.addEventListener('click', async () => {
-            const content = postInput.value.trim();
+        document.getElementById('samizdatCheck').addEventListener('change', (e) => {
+            isSamizdat = e.target.checked;
+        });
+
+        document.getElementById('postInput').addEventListener('input', (e) => {
+            document.getElementById('submitPostBtn').disabled = e.target.value.trim().length === 0;
+        });
+
+        function insertHashtag() {
+            const input = document.getElementById('postInput');
+            input.value += ' #';
+            input.focus();
+        }
+
+        // PAYLAŞ
+        document.getElementById('submitPostBtn').addEventListener('click', async () => {
+            const content = document.getElementById('postInput').value.trim();
             if (!content || !currentUser) return;
 
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Paylaşılıyor...';
+            const btn = document.getElementById('submitPostBtn');
+            btn.disabled = true; btn.textContent = 'Gönderiliyor...';
 
-            const { error } = await supabaseClient
-                .from('gonderiler')
-                .insert([{ 
-                    icerik: content, 
-                    kullanici_id: currentUser.id
-                }]);
+            const { error } = await sb.from('gonderiler').insert([{ 
+                kullanici_id: isSamizdat ? null : currentUser.id, // Samizdat ise kullanıcı ID'sini gizle (veya özel bir anon ID kullan)
+                icerik: content,
+                yazi_turu: selectedType,
+                samizdat: isSamizdat,
+                olusturulma_tarihi: new Date().toISOString()
+            }]);
 
             if (error) {
-                console.error('Hata:', error);
-                alert('Gönderi paylaşılamadı. Lütfen tekrar deneyin.');
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Paylaş';
+                showToast('Hata oluştu: ' + error.message);
+                btn.disabled = false; btn.textContent = 'Paylaş';
             } else {
-                postInput.value = '';
-                submitBtn.textContent = 'Paylaş';
-                currentPage = 0;
-                hasMorePosts = true;
-                document.getElementById('postsList').innerHTML = '';
+                document.getElementById('postInput').value = '';
+                document.getElementById('samizdatCheck').checked = false;
+                isSamizdat = false;
+                btn.textContent = 'Paylaş';
                 loadPosts();
+                showToast('Yazı yayınlandı.');
             }
         });
 
+        // AKIŞI YÜKLE
         async function loadPosts() {
-            if (isLoading || !hasMorePosts) return;
-            
-            isLoading = true;
             const skeleton = document.getElementById('skeletonLoader');
             const postsList = document.getElementById('postsList');
             const emptyState = document.getElementById('emptyState');
 
-            if (currentPage === 0) {
-                skeleton.style.display = 'block';
-                postsList.style.display = 'none';
-            }
+            skeleton.style.display = 'block';
+            postsList.style.display = 'none';
 
-            const from = currentPage * postsPerPage;
-            const to = from + postsPerPage - 1;
-
-            const { data: posts, error } = await supabaseClient
-                .from('gonderiler')
-                .select('*')
-                .order('olusturulma_tarihi', { ascending: false })
-                .range(from, to);
-
-            if (error) {
-                console.error('Gönderi yükleme hatası:', error);
-                isLoading = false;
-                return;
-            }
-
-            if (!posts || posts.length === 0) {
-                if (currentPage === 0) {
-                    skeleton.style.display = 'none';
-                    emptyState.style.display = 'block';
-                }
-                hasMorePosts = false;
-                isLoading = false;
-                return;
-            }
-
-            if (posts.length < postsPerPage) {
-                hasMorePosts = false;
-            }
-
-            const postsWithAuthors = await Promise.all(
-                posts.map(async (post) => {
-                    const { data: author } = await supabaseClient
-                        .from('profiles')
-                        .select('*')
-                        .eq('id', post.kullanici_id)
-                        .single();
-                    
-                    const { count: likeCount } = await supabaseClient
-                        .from('begeniler')
-                        .select('*', { count: 'exact', head: true })
-                        .eq('gonderi_id', post.id);
-
-                    let isLiked = false;
-                    if (currentUser) {
-                        const { data: likeData } = await supabaseClient
-                            .from('begeniler')
-                            .select('id')
-                            .eq('gonderi_id', post.id)
-                            .eq('kullanici_id', currentUser.id)
-                            .single();
-                        isLiked = !!likeData;
-                    }
-
-                    return {
-                        ...post,
-                        author: author,
-                        like_count: likeCount || 0,
-                        is_liked: isLiked
-                    };
-                })
-            );
+            const { data: posts, error } = await sb.from('gonderiler').select('*').order('olusturulma_tarihi', { ascending: false }).limit(20);
 
             skeleton.style.display = 'none';
+            if (!posts || posts.length === 0) {
+                emptyState.style.display = 'block';
+                return;
+            }
             postsList.style.display = 'block';
-            emptyState.style.display = 'none';
+            postsList.innerHTML = '';
 
-            renderPosts(postsWithAuthors);
-            currentPage++;
-            isLoading = false;
-        }
+            for (const post of posts) {
+                let authorName = 'Anonim Bir Katran Okuru';
+                let authorUsername = '';
+                let avatarHTML = '<span style="font-style:italic; font-size:0.8rem;">Gölge</span>';
+                let authorLink = '#';
 
-        function renderPosts(posts) {
-            const container = document.getElementById('postsList');
-            
-            posts.forEach(post => {
-                const authorName = post.author?.full_name || post.author?.username || 'Katran Okuru';
-                const initial = authorName.charAt(0).toUpperCase();
+                if (!post.samizdat && post.kullanici_id) {
+                    const { data: author } = await sb.from('profiles').select('*').eq('id', post.kullanici_id).maybeSingle();
+                    if (author) {
+                        authorName = author.full_name || author.username || 'Katran Okuru';
+                        authorUsername = author.username || '';
+                        const initial = authorName.charAt(0).toUpperCase();
+                        avatarHTML = author.avatar_url ? `<img src="${author.avatar_url}">` : initial;
+                        authorLink = `profil.html?user=${authorUsername}`;
+                    }
+                }
+
+                const { count: likeCount } = await sb.from('begeniler').select('*', { count: 'exact', head: true }).eq('gonderi_id', post.id);
                 const timeAgo = getTimeAgo(post.olusturulma_tarihi);
                 const formattedContent = (post.icerik || '').replace(/#(\w+)/g, '<a href="#" class="hashtag">#$1</a>');
-                
-                const avatarHTML = post.author?.avatar_url 
-                    ? `<img src="${post.author.avatar_url}" alt="">`
-                    : initial;
 
                 const card = document.createElement('article');
                 card.className = 'post-card';
                 card.innerHTML = `
                     <div class="post-header">
-                        <a href="profil.html?user=${post.author?.username || ''}" class="avatar-small">${avatarHTML}</a>
-                        <div>
-                            <a href="profil.html?user=${post.author?.username || ''}" class="post-author-name">${authorName}</a>
-                            <div class="post-time">${timeAgo}</div>
+                        <a href="${authorLink}" class="avatar-small ${post.samizdat ? 'samizdat-avatar' : ''}">${avatarHTML}</a>
+                        <div class="post-author-info">
+                            <a href="${authorLink}" class="post-author-name ${post.samizdat ? 'samizdat-name' : ''}">${authorName}</a>
+                            <div class="post-time">
+                                ${post.yazi_turu ? `<span class="post-type-badge">[ ${post.yazi_turu} ]</span>` : ''}
+                                ${timeAgo}
+                            </div>
                         </div>
                     </div>
                     <div class="post-content">${formattedContent}</div>
                     <div class="post-footer">
-                        <button class="action-btn ${post.is_liked ? 'liked' : ''}" data-post-id="${post.id}" onclick="toggleLike(this)">
-                            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                            <span>${post.like_count}</span>
+                        <button class="action-btn" onclick="toggleLike(this, '${post.id}')">
+                            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                            <span>Dayanış (${likeCount || 0})</span>
                         </button>
-                        <button class="action-btn">
-                            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-                            <span>Yorum</span>
-                        </button>
-                        <button class="action-btn">
-                            <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
-                            <span>Paylaş</span>
+                        <button class="action-btn quote-btn" onclick="openQuoteModal('${post.icerik.replace(/'/g, "\\'")}', '${authorName.replace(/'/g, "\\'")}')">
+                            <svg viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V21z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3z"/></svg>
+                            <span>Alıntı Kartı</span>
                         </button>
                     </div>
                 `;
-                container.appendChild(card);
-            });
+                postsList.appendChild(card);
+            }
         }
 
-        window.toggleLike = async function(btn) {
-            const postId = btn.dataset.postId;
+        function getTimeAgo(dateString) {
+            if (!dateString) return '';
+            const date = new Date(dateString);
+            const seconds = Math.floor((new Date() - date) / 1000);
+            if (seconds < 60) return 'Az önce';
+            const minutes = Math.floor(seconds / 60);
+            if (minutes < 60) return `${minutes} dk önce`;
+            const hours = Math.floor(minutes / 60);
+            if (hours < 24) return `${hours} saat önce`;
+            return `${Math.floor(hours / 24)} gün önce`;
+        }
+
+        window.toggleLike = async function(btn, postId) {
+            if (!currentUser) { showToast('Giriş yapmalısın.'); return; }
+            // Burada haftalık 5 karanfil limiti kontrolü yapılabilir.
             const isLiked = btn.classList.contains('liked');
-            const countSpan = btn.querySelector('span');
-            let count = parseInt(countSpan.textContent);
-
             if (isLiked) {
-                const { error } = await supabaseClient
-                    .from('begeniler')
-                    .delete()
-                    .eq('gonderi_id', postId)
-                    .eq('kullanici_id', currentUser.id);
-
-                if (!error) {
-                    btn.classList.remove('liked');
-                    countSpan.textContent = count - 1;
-                }
+                await sb.from('begeniler').delete().eq('gonderi_id', postId).eq('kullanici_id', currentUser.id);
+                btn.classList.remove('liked');
             } else {
-                const { error } = await supabaseClient
-                    .from('begeniler')
-                    .insert([{
-                        gonderi_id: postId,
-                        kullanici_id: currentUser.id
-                    }]);
+                await sb.from('begeniler').insert({ gonderi_id: postId, kullanici_id: currentUser.id });
+                btn.classList.add('liked');
+            }
+            const span = btn.querySelector('span');
+            let count = parseInt(span.textContent.match(/\d+/)[0]) || 0;
+            span.textContent = `Dayanış (${isLiked ? count - 1 : count + 1})`;
+        };
 
-                if (!error) {
-                    btn.classList.add('liked');
-                    countSpan.textContent = count + 1;
-                }
+        // QUOTE CARD
+        window.openQuoteModal = function(text, author) {
+            document.getElementById('quoteText').textContent = text.length > 150 ? text.substring(0, 150) + '...' : text;
+            document.getElementById('quoteAuthor').textContent = '— ' + author;
+            document.getElementById('quoteModal').classList.add('show');
+        };
+        window.closeQuoteModal = function() {
+            document.getElementById('quoteModal').classList.remove('show');
+        };
+        window.downloadQuoteCard = async function() {
+            const element = document.getElementById('quotePreview');
+            showToast('Görsel oluşturuluyor...');
+            try {
+                const canvas = await html2canvas(element, { backgroundColor: '#0a0808', scale: 2 });
+                const link = document.createElement('a');
+                link.download = 'katran-alinti.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showToast('Alıntı kartı indirildi!');
+            } catch(e) {
+                showToast('Hata oluştu.');
             }
         };
 
-        window.addEventListener('scroll', () => {
-            if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 500) {
-                loadPosts();
-            }
-        });
-
         document.addEventListener('DOMContentLoaded', async () => {
-            const isAuth = await checkAuth();
-            if (isAuth) {
-                loadPosts();
-            }
+            if (await checkAuth()) loadPosts();
         });
     </script>
 </body>
