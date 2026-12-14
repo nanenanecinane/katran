@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Meclis - Katran Dergi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        :root{--katran:#0a0808;--kagit:#f4efe8;--kagit-dark:#e6ded5;--muted:#7a7068;--toz:#a89e94;--karanfil:#b04455;--karanfil-dark:#8b2e3e;--karanfil-subtle:rgba(176,68,85,.06);--serif:'Playfair Display',serif;--sans:'Inter',sans-serif;--mono:'JetBrains Mono',monospace}
+        [data-theme="katran"]{--katran:#f8ece8;--kagit:#0d0405;--kagit-dark:#17090c;--muted:#c8a0a8;--toz:#8a6068}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:var(--sans);background:var(--kagit);color:var(--katran);line-height:1.5;transition:background .4s,color .4s}
+        .app-header{position:sticky;top:0;background:rgba(244,239,232,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(176,68,85,.1);z-index:100}
+        [data-theme="katran"] .app-header{background:rgba(13,4,5,.95)}
+        .header-inner{max-width:600px;margin:0 auto;padding:.4rem 1rem;display:flex;align-items:center;gap:.6rem}
+        .nav-back{background:none;border:none;color:var(--katran);cursor:pointer;padding:.3rem;border-radius:50%;transition:all .15s;display:flex;align-items:center;justify-content:center;text-decoration:none}
+        .nav-back:hover{background:var(--karanfil-subtle);color:var(--karanfil)}
+        .nav-back svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+        .meclis-title{font-family:var(--serif);font-weight:700;font-size:1rem;color:var(--katran);flex:1}
+        .main-container{max-width:600px;margin:0 auto}
+        .meclis-info{padding:1rem;border-bottom:1px solid rgba(176,68,85,.1)}
+        .meclis-name{font-family:var(--serif);font-weight:700;font-size:1.3rem;color:var(--katran);margin-bottom:.3rem}
+        .meclis-desc{font-size:.85rem;color:var(--katran);line-height:1.5;margin-bottom:.6rem}
+        .meclis-rules{background:var(--kagit-dark);padding:.8rem;border-radius:8px;margin-bottom:.6rem}
+        .meclis-rules h4{font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:.4rem}
+        .meclis-rules ul{list-style:none;padding:0}
+        .meclis-rules li{font-size:.82rem;color:var(--katran);padding:.2rem 0;padding-left:1rem;position:relative}
+        .meclis-rules li::before{content:'•';position:absolute;left:0;color:var(--karanfil);font-weight:700}
+        .meclis-meta{font-size:.72rem;color:var(--toz);display:flex;gap:.8rem}
+        .meclis-actions{display:flex;gap:.4rem;padding:.6rem 1rem;border-bottom:1px solid rgba(176,68,85,.1)}
+        .btn{padding:.35rem .9rem;border-radius:50px;font-weight:600;font-size:.78rem;cursor:pointer;transition:all .15s;font-family:var(--sans);border:none;display:inline-flex;align-items:center;gap:.3rem}
+        .btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+        .btn-primary{background:var(--karanfil);color:#fff}
+        .btn-primary:hover{background:var(--karanfil-dark)}
+        .btn-secondary{background:transparent;color:var(--katran);border:1px solid var(--toz)}
+        .btn-secondary:hover{border-color:var(--karanfil);color:var(--karanfil)}
+        .btn-secondary.member{background:var(--karanfil-subtle);border-color:var(--karanfil);color:var(--karanfil)}
+        .post{padding:.7rem 1rem;border-bottom:1px solid rgba(176,68,85,.08);display:flex;gap:.6rem;transition:background .15s;position:relative}
+        .post:hover{background:var(--karanfil-subtle)}
+        .post .avatar-small{width:32px;height:32px;border-radius:50%;background:var(--karanfil);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;color:#fff;font-size:.8rem;flex-shrink:0;overflow:hidden;text-decoration:none}
+        .post .avatar-small img{width:100%;height:100%;object-fit:cover}
+        .post-content-wrap{flex:1;min-width:0}
+        .post-header{display:flex;align-items:baseline;gap:.3rem;margin-bottom:.15rem;flex-wrap:wrap}
+        .post-author-name{font-family:var(--serif);font-weight:700;font-size:.85rem;color:var(--katran);text-decoration:none}
+        .post-author-name:hover{color:var(--karanfil)}
+        .post-time{font-size:.68rem;color:var(--muted);display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}
+        .post-type-badge{font-family:var(--mono);font-size:.55rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--karanfil);border:1px solid var(--karanfil);padding:.03rem .25rem;border-radius:2px;text-decoration:none;display:inline-flex;align-items:center;gap:.15rem}
+        .post-type-badge:hover{background:var(--karanfil);color:#fff}
+        .post-text{font-size:.85rem;line-height:1.5;color:var(--katran);margin-bottom:.4rem;white-space:pre-wrap;word-wrap:break-word}
+        .post-text .hashtag{color:var(--karanfil);font-weight:600;text-decoration:none}
+        .post-image{margin-bottom:.4rem;border-radius:6px;overflow:hidden;max-height:300px}
+        .post-image img{width:100%;height:auto;display:block}
+        .post-actions{display:flex;align-items:center;gap:.15rem}
+        .action-btn{display:flex;align-items:center;gap:.2rem;background:none;border:none;color:var(--muted);font-size:.7rem;font-weight:500;cursor:pointer;padding:.15rem .35rem;border-radius:4px;transition:all .15s;font-family:var(--sans)}
+        .action-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+        .action-btn:hover{background:var(--karanfil-subtle);color:var(--karanfil)}
+        .action-btn.liked{color:var(--karanfil)}
+        .action-btn.liked svg{fill:var(--karanfil);stroke:var(--karanfil)}
+        .empty-state{text-align:center;padding:3rem 1rem;color:var(--muted)}
+        .empty-state svg{width:44px;height:44px;stroke:var(--karanfil);fill:none;stroke-width:1.5;margin-bottom:.5rem;opacity:.5}
+        .empty-state h3{font-family:var(--serif);font-size:1rem;color:var(--katran);margin-bottom:.2rem}
+        .empty-state p{font-size:.8rem}
+        .toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--katran);color:var(--kagit);padding:.5rem 1.1rem;border-radius:50px;font-size:.78rem;font-weight:500;box-shadow:0 4px 16px rgba(0,0,0,.2);z-index:9999;opacity:0;transition:all .25s ease;pointer-events:none}
+        .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+        @media (max-width:640px){.main-container{max-width:100%}}
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-inner">
+            <a href="mesajlar.html?tab=meclisler" class="nav-back"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></a>
+            <div class="meclis-title" id="meclisTitle">Meclis</div>
+        </div>
+    </header>
+    <main class="main-container">
+        <div class="meclis-info" id="meclisInfo">
+            <div class="meclis-name" id="meclisName">Yükleniyor...</div>
+            <div class="meclis-desc" id="meclisDesc"></div>
+            <div class="meclis-rules" id="meclisRulesBox" style="display:none">
+                <h4>Kurallar</h4>
+                <ul id="meclisRules"></ul>
+            </div>
+            <div class="meclis-meta"><span id="memberCount">0 üye</span><span id="postCount">0 gönderi</span></div>
+        </div>
+        <div class="meclis-actions" id="meclisActions"></div>
+        <div id="postsList"></div>
+    </main>
+    <div class="toast" id="toast"></div>
+    <script>
+        const SUPABASE_URL='https://bdxvgtxregsonbvhvdav.supabase.co';
+        const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJkeHZndHhyZWdzb25idmh2ZGF2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk0MzM4ODcsImV4cCI6MjEwNTAwOTg4N30.7gQGqcvDzTKpQyjnRkmcCrwPny3m5pfUOy4BWk7O0CQ';
+        const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+        let currentUser=null,meclisId=null,meclis=null,isMember=false;
+        const html=document.documentElement;
+        html.setAttribute('data-theme',localStorage.getItem('katran-theme')||'light');
+        function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+        function escapeHtml(s){if(!s)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+        function timeAgo(s){if(!s)return'';const d=new Date(s),sec=Math.floor((new Date()-d)/1000);if(sec<60)return'Az önce';const m=Math.floor(sec/60);if(m<60)return m+' dk önce';const h=Math.floor(m/60);if(h<24)return h+' saat önce';return Math.floor(h/24)+' gün önce';}
+        async function checkAuth(){const {data:{session}}=await sb.auth.getSession();if(!session){window.location.href='giris.html';return false;}currentUser=session.user;return true;}
+        async function loadMeclis(){
+            const urlParams=new URLSearchParams(window.location.search);
+            meclisId=urlParams.get('id');
+            if(!meclisId){window.location.href='mesajlar.html?tab=meclisler';return;}
+            const {data}=await sb.from('meclisler').select('*').eq('id',meclisId).maybeSingle();
+            if(!data){document.getElementById('meclisInfo').innerHTML='<div class="empty-state"><h3>Meclis Bulunamadı</h3></div>';return;}
+            meclis=data;
+            document.getElementById('meclisTitle').textContent=data.ad;
+            document.getElementById('meclisName').textContent=data.ad;
+            document.getElementById('meclisDesc').textContent=data.aciklama||'';
+            if(data.kurallar){
+                const rules=data.kurallar.split('\n').filter(r=>r.trim());
+                if(rules.length){
+                    document.getElementById('meclisRulesBox').style.display='block';
+                    document.getElementById('meclisRules').innerHTML=rules.map(r=>`<li>${escapeHtml(r)}</li>`).join('');
+                }
+            }
+            const {count:mc}=await sb.from('meclis_uyeleri').select('*',{count:'exact',head:true}).eq('meclis_id',meclisId);
+            const {count:pc}=await sb.from('gonderiler').select('*',{count:'exact',head:true}).eq('meclis_id',meclisId);
+            document.getElementById('memberCount').textContent=(mc||0)+' üye';
+            document.getElementById('postCount').textContent=(pc||0)+' gönderi';
+            const {data:membership}=await sb.from('meclis_uyeleri').select('id').eq('meclis_id',meclisId).eq('kullanici_id',currentUser.id).maybeSingle();
+            isMember=!!membership;
+            const actionsEl=document.getElementById('meclisActions');
+            if(isMember){actionsEl.innerHTML=`<button class="btn btn-secondary member" onclick="leaveMeclis()"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Üyesin (Ayrıl)</button>`;}
+            else{actionsEl.innerHTML=`<button class="btn btn-primary" onclick="joinMeclis()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Katıl</button>`;}
+        }
+        window.joinMeclis=async function(){const {error}=await sb.from('meclis_uyeleri').insert([{meclis_id:meclisId,kullanici_id:currentUser.id}]);if(error)showToast('Katılamadı.');else{isMember=true;showToast('Meclise katıldın!');loadMeclis();}};
+        window.leaveMeclis=async function(){const {error}=await sb.from('meclis_uyeleri').delete().eq('meclis_id',meclisId).eq('kullanici_id',currentUser.id);if(error)showToast('Ayrılamadı.');else{isMember=false;showToast('Meclisten ayrıldın.');loadMeclis();}};
+        async function loadPosts(){
+            const {data:posts}=await sb.from('gonderiler').select('*').eq('meclis_id',meclisId).order('olusturulma_tarihi',{ascending:false}).limit(50);
+            const container=document.getElementById('postsList');
+            if(!posts||posts.length===0){container.innerHTML='<div class="empty-state"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><h3>Henüz Gönderi Yok</h3><p>İlk gönderiyi sen paylaş.</p></div>';return;}
+            container.innerHTML='';
+            for(const post of posts){
+                const {data:author}=await sb.from('profiles').select('*').eq('id',post.kullanici_id).maybeSingle();
+                const {count:likeCount}=await sb.from('begeniler').select('*',{count:'exact',head:true}).eq('gonderi_id',post.id);
+                const authorName=author?.full_name||author?.username||'Katran Okuru';
+                const initial=authorName.charAt(0).toUpperCase();
+                const av=author?.avatar_url?`<img src="${author.avatar_url}">`:initial;
+                const formatted=(post.icerik||'').replace(/#(\w+)/g,'<a href="#" class="hashtag">#$1</a>');
+                const postEl=document.createElement('div');postEl.className='post';
+                postEl.innerHTML=`<a href="profil.html?user=${author?.username||''}" class="avatar-small">${av}</a><div class="post-content-wrap"><div class="post-header"><a href="profil.html?user=${author?.username||''}" class="post-author-name">${escapeHtml(authorName)}</a><span class="post-time">${post.yazi_turu?`<span class="post-type-badge">[ ${post.yazi_turu} ]</span>`:''}<a href="meclis.html?id=${meclisId}" class="post-type-badge" style="text-decoration:none;margin-left:.2rem">⚑ ${escapeHtml(meclis.ad)}</a>${timeAgo(post.olusturulma_tarihi)}</span></div><div class="post-text">${formatted}</div>${post.medya_url?`<div class="post-image"><img src="${post.medya_url}" alt=""></div>`:''}<div class="post-actions"><button class="action-btn" onclick="toggleLike(this,'${post.id}')"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>Dayanış (${likeCount||0})</span></button></div></div>`;
+                container.appendChild(postEl);
+            }
+        }
+        window.toggleLike=async function(btn,postId){if(!currentUser){showToast('Giriş yapmalısın.');return;}const liked=btn.classList.contains('liked');if(liked){await sb.from('begeniler').delete().eq('gonderi_id',postId).eq('kullanici_id',currentUser.id);btn.classList.remove('liked');}else{await sb.from('begeniler').insert({gonderi_id:postId,kullanici_id:currentUser.id});btn.classList.add('liked');}const sp=btn.querySelector('span');let c=parseInt(sp.textContent.match(/\d+/)[0])||0;sp.textContent=`Dayanış (${liked?c-1:c+1})`;};
+        document.addEventListener('DOMContentLoaded',async()=>{if(await checkAuth()){await loadMeclis();await loadPosts();}});
+    </script>
+</body>
+</html>
