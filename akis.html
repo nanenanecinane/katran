@@ -32,7 +32,7 @@
         /* HEADER */
         .app-header { position: sticky; top: 0; background: rgba(244, 239, 232, 0.92); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(176, 68, 85, 0.15); z-index: 100; }
         [data-theme="katran"] .app-header { background: rgba(13, 4, 5, 0.92); }
-        .header-inner { max-width: 680px; margin: 0 auto; padding: 0.8rem 1.5rem; display: flex; align-items: center; justify-content: space-between; }
+        .header-inner { max-width: 900px; margin: 0 auto; padding: 0.8rem 1.5rem; display: flex; align-items: center; justify-content: space-between; }
         .brand { font-family: var(--font-serif); font-weight: 900; font-size: 1.3rem; text-decoration: none; color: var(--katran); letter-spacing: -0.02em; }
         .brand .red { color: var(--karanfil); }
         .header-actions { display: flex; align-items: center; gap: 0.3rem; }
@@ -43,11 +43,11 @@
         .header-avatar:hover { border-color: var(--karanfil); }
         .header-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
-        /* MAIN */
-        .main-container { max-width: 680px; margin: 0 auto; padding: 1.5rem; }
+        /* MAIN - GENİŞLETİLDİ */
+        .main-container { max-width: 900px; margin: 0 auto; padding: 1.5rem; }
 
         /* CREATE POST */
-        .create-post-box { background: var(--kagit); border: 1px solid rgba(176, 68, 85, 0.15); border-radius: var(--radius); padding: 1.2rem; margin-bottom: 2rem; box-shadow: var(--shadow); }
+        .create-post-box { background: var(--kagit); border: 1px solid rgba(176, 68, 85, 0.15); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 2rem; box-shadow: var(--shadow); }
         .create-post-header { display: flex; gap: 1rem; margin-bottom: 0.8rem; }
         .avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--karanfil-subtle); display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-weight: 700; color: var(--karanfil); font-size: 1.1rem; flex-shrink: 0; overflow: hidden; }
         .avatar img { width: 100%; height: 100%; object-fit: cover; }
@@ -68,18 +68,27 @@
         .samizdat-toggle input:checked + .samizdat-check { background: var(--karanfil); border-color: var(--karanfil); }
         .samizdat-toggle input:checked + .samizdat-check::after { content: '✓'; color: white; font-size: 10px; }
 
+        /* FOTOĞRAF ÖNİZLEME */
+        .image-preview { position: relative; margin-top: 0.8rem; border-radius: 8px; overflow: hidden; display: none; }
+        .image-preview.show { display: block; }
+        .image-preview img { width: 100%; max-height: 300px; object-fit: cover; display: block; }
+        .image-preview .remove-img { position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.7); color: white; border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+        .image-preview .remove-img:hover { background: #d64545; }
+        .image-preview .remove-img svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.5; }
+
         .post-actions-bar { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(176, 68, 85, 0.1); padding-top: 0.8rem; margin-top: 0.8rem; }
         .post-icons { display: flex; gap: 0.3rem; }
         .icon-btn { background: none; border: none; color: var(--karanfil); cursor: pointer; padding: 0.5rem; border-radius: 50%; transition: background 0.2s; display: flex; align-items: center; justify-content: center; position: relative; }
         .icon-btn:hover { background: var(--karanfil-subtle); }
         .icon-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; }
+        .icon-btn input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
         
         .btn-primary { background: var(--karanfil); color: white; border: none; padding: 0.6rem 1.5rem; border-radius: 50px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all 0.2s; font-family: var(--font-sans); }
         .btn-primary:hover { background: var(--karanfil-dark); transform: translateY(-1px); }
         .btn-primary:disabled { background: var(--muted); cursor: not-allowed; transform: none; }
 
-        /* POST CARD */
-        .post-card { background: var(--kagit); border: 1px solid rgba(176, 68, 85, 0.15); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: var(--shadow); transition: transform 0.2s, box-shadow 0.2s; animation: fadeIn 0.5s ease-out; position: relative; }
+        /* POST CARD - GENİŞLETİLDİ */
+        .post-card { background: var(--kagit); border: 1px solid rgba(176, 68, 85, 0.15); border-radius: var(--radius); padding: 1.8rem; margin-bottom: 1.5rem; box-shadow: var(--shadow); transition: transform 0.2s, box-shadow 0.2s; animation: fadeIn 0.5s ease-out; position: relative; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         .post-card:hover { transform: translateY(-2px); box-shadow: 0 8px 30px -8px rgba(176, 68, 85, 0.15); }
         
@@ -99,6 +108,11 @@
         .post-content { font-size: 1rem; line-height: 1.7; color: var(--katran); margin-bottom: 1.2rem; white-space: pre-wrap; word-wrap: break-word; }
         .post-content .hashtag { color: var(--karanfil); font-weight: 600; text-decoration: none; }
         .post-content .hashtag:hover { text-decoration: underline; }
+
+        /* GÖNDERİ FOTOĞRAFI */
+        .post-image { margin: -0.5rem 0 1.2rem; border-radius: 8px; overflow: hidden; max-height: 500px; }
+        .post-image img { width: 100%; height: auto; display: block; cursor: pointer; transition: transform 0.3s; }
+        .post-image img:hover { transform: scale(1.01); }
 
         .post-footer { display: flex; align-items: center; gap: 0.5rem; padding-top: 1rem; border-top: 1px solid rgba(176, 68, 85, 0.1); flex-wrap: wrap; }
         .action-btn { display: flex; align-items: center; gap: 0.4rem; background: none; border: none; color: var(--muted); font-size: 0.8rem; font-weight: 500; cursor: pointer; padding: 0.4rem 0.7rem; border-radius: 8px; transition: all 0.2s; font-family: var(--font-sans); }
@@ -185,7 +199,7 @@
         /* QUOTE CARD */
         .quote-modal { background: var(--kagit); border-radius: var(--radius); max-width: 400px; width: 100%; padding: 2rem; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.4); position: relative; }
         .quote-preview { background: var(--katran); color: var(--kagit); padding: 2rem 1.5rem; border-radius: 8px; font-family: var(--font-serif); font-size: 1.1rem; line-height: 1.6; font-style: italic; margin-bottom: 1.5rem; position: relative; }
-        .quote-preview::before { content: '“'; font-size: 4rem; position: absolute; top: -10px; left: 10px; color: var(--karanfil); opacity: 0.5; font-family: var(--font-serif); }
+        .quote-preview::before { content: '"'; font-size: 4rem; position: absolute; top: -10px; left: 10px; color: var(--karanfil); opacity: 0.5; font-family: var(--font-serif); }
         .quote-preview .quote-author { display: block; margin-top: 1rem; font-size: 0.85rem; font-style: normal; font-family: var(--font-sans); color: var(--muted); text-align: right; }
         .quote-preview .quote-logo { position: absolute; bottom: 10px; right: 15px; font-size: 0.7rem; font-family: var(--font-mono); color: var(--karanfil); opacity: 0.8; }
         .modal-actions { display: flex; gap: 0.5rem; justify-content: center; }
@@ -194,7 +208,7 @@
 
         /* CONFIRM MODAL */
         .confirm-body { padding: 1.5rem; text-align: center; }
-        .confirm-icon { width: 56px; height: 56px; border-radius: 50%; background: rgba(214, 69, 69, 0.1); color: #d64545; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+    .confirm-icon { width: 56px; height: 56px; border-radius: 50%; background: rgba(214, 69, 69, 0.1); color: #d64545; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
         .confirm-icon svg { width: 28px; height: 28px; stroke: currentColor; fill: none; stroke-width: 2; }
         .confirm-title { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700; color: var(--katran); margin-bottom: 0.5rem; }
         .confirm-text { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
@@ -205,7 +219,7 @@
         .btn-cancel:hover { background: var(--muted); color: var(--kagit); }
 
         /* EDIT MODE */
-             .edit-textarea { width: 100%; border: 2px solid var(--karanfil); background: var(--kagit); padding: 0.8rem; border-radius: 12px; font-family: var(--font-sans); font-size: 1rem; color: var(--katran); resize: vertical; outline: none; min-height: 80px; margin-bottom: 0.8rem; }
+        .edit-textarea { width: 100%; border: 2px solid var(--karanfil); background: var(--kagit); padding: 0.8rem; border-radius: 12px; font-family: var(--font-sans); font-size: 1rem; color: var(--katran); resize: vertical; outline: none; min-height: 80px; margin-bottom: 0.8rem; }
         .edit-actions { display: flex; gap: 0.5rem; justify-content: flex-end; }
         .btn-sm { padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.85rem; font-weight: 600; cursor: pointer; border: none; font-family: var(--font-sans); }
         .btn-sm.primary { background: var(--karanfil); color: white; }
@@ -256,11 +270,21 @@
                             <span>Samizdat (Anonim)</span>
                         </label>
                     </div>
+                    <div class="image-preview" id="imagePreview">
+                        <img id="previewImg" src="" alt="">
+                        <button class="remove-img" onclick="removeImage()">
+                            <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                    </div>
                 </div>
             </div>
             <div class="solidarity-limit">Bu hafta <strong id="karanfilLimit">15</strong> dayanışma hakkın kaldı.</div>
             <div class="post-actions-bar">
                 <div class="post-icons">
+                    <label class="icon-btn" title="Fotoğraf Ekle">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                        <input type="file" id="imageInput" accept="image/*">
+                    </label>
                     <button class="icon-btn" title="Hashtag" onclick="insertHashtag()">
                         <svg viewBox="0 0 24 24"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
                     </button>
@@ -347,6 +371,7 @@
         let selectedType = 'DENEME';
         let isSamizdat = false;
         let currentCommentPostId = null;
+        let compressedImageData = null;
 
         // TEMA
         const html = document.documentElement;
@@ -388,7 +413,7 @@
         });
 
         document.getElementById('postInput').addEventListener('input', (e) => {
-            document.getElementById('submitPostBtn').disabled = e.target.value.trim().length === 0;
+            document.getElementById('submitPostBtn').disabled = e.target.value.trim().length === 0 && !compressedImageData;
         });
 
         function insertHashtag() {
@@ -397,19 +422,124 @@
             input.focus();
         }
 
+        // FOTOĞRAF SIKIŞTIRMA (800px max, 100KB max)
+        function compressImage(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+                        const maxWidth = 800;
+
+                        if (width > maxWidth) {
+                            height *= maxWidth / width;
+                            width = maxWidth;
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        let quality = 0.7;
+                        let dataUrl = canvas.toDataURL('image/webp', quality);
+                        let sizeKB = (dataUrl.length * 0.75) / 1024;
+
+                        while (sizeKB > 100 && quality > 0.3) {
+                            quality -= 0.1;
+                            dataUrl = canvas.toDataURL('image/webp', quality);
+                            sizeKB = (dataUrl.length * 0.75) / 1024;
+                        }
+
+                        resolve({ dataUrl, sizeKB: Math.round(sizeKB) });
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // FOTOĞRAF YÜKLEME
+        const imageInput = document.getElementById('imageInput');
+        const imagePreview = document.getElementById('imagePreview');
+        const previewImg = document.getElementById('previewImg');
+
+        imageInput.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                showToast('Lütfen geçerli bir resim dosyası seçin.');
+                return;
+            }
+
+            try {
+                const result = await compressImage(file);
+                compressedImageData = result.dataUrl;
+                previewImg.src = result.dataUrl;
+                imagePreview.classList.add('show');
+                showToast(`✓ ${result.sizeKB}KB'a sıkıştırıldı`);
+                document.getElementById('submitPostBtn').disabled = false;
+            } catch (err) {
+                showToast('Resim işlenemedi.');
+            }
+        });
+
+        window.removeImage = function() {
+            compressedImageData = null;
+            imagePreview.classList.remove('show');
+            previewImg.src = '';
+            imageInput.value = '';
+            document.getElementById('submitPostBtn').disabled = document.getElementById('postInput').value.trim().length === 0;
+        };
+
         // PAYLAŞ
         document.getElementById('submitPostBtn').addEventListener('click', async () => {
             const content = document.getElementById('postInput').value.trim();
-            if (!content || !currentUser) return;
+            if ((!content && !compressedImageData) || !currentUser) return;
 
             const btn = document.getElementById('submitPostBtn');
             btn.disabled = true; btn.textContent = 'Gönderiliyor...';
 
+            let medyaUrl = null;
+
+            // Fotoğraf varsa yükle
+            if (compressedImageData) {
+                try {
+                    const fileName = `gonderiler/${currentUser.id}/${Date.now()}.webp`;
+                    const base64Response = await fetch(compressedImageData);
+                    const blob = await base64Response.blob();
+
+                    const { error: uploadError } = await sb.storage
+                        .from('profil-fotograflari')
+                        .upload(fileName, blob, { contentType: 'image/webp', upsert: false });
+
+                    if (uploadError) {
+                        showToast('Fotoğraf yüklenemedi: ' + uploadError.message);
+                        btn.disabled = false; btn.textContent = 'Paylaş';
+                        return;
+                    }
+
+                    const { data: urlData } = sb.storage.from('profil-fotograflari').getPublicUrl(fileName);
+                    medyaUrl = urlData.publicUrl;
+                } catch (err) {
+                    showToast('Fotoğraf yüklenirken hata oluştu.');
+                    btn.disabled = false; btn.textContent = 'Paylaş';
+                    return;
+                }
+            }
+
             const { error } = await sb.from('gonderiler').insert([{ 
-                kullanici_id: currentUser.id, // RLS için her zaman kendi ID'miz
+                kullanici_id: currentUser.id,
                 icerik: content,
                 yazi_turu: selectedType,
-                samizdat: isSamizdat, // Ama arayüzde anonim gösterilecek
+                samizdat: isSamizdat,
+                medya_url: medyaUrl,
                 olusturulma_tarihi: new Date().toISOString()
             }]);
 
@@ -420,13 +550,16 @@
                 document.getElementById('postInput').value = '';
                 document.getElementById('samizdatCheck').checked = false;
                 isSamizdat = false;
+                compressedImageData = null;
+                imagePreview.classList.remove('show');
+                imageInput.value = '';
                 btn.textContent = 'Paylaş';
                 loadPosts();
                 showToast('Yazı yayınlandı.');
             }
         });
 
-                // AKIŞI YÜKLE
+        // AKIŞI YÜKLE
         async function loadPosts() {
             const skeleton = document.getElementById('skeletonLoader');
             const postsList = document.getElementById('postsList');
@@ -466,11 +599,8 @@
                 const { count: likeCount } = await sb.from('begeniler').select('*', { count: 'exact', head: true }).eq('gonderi_id', post.id);
                 const timeAgo = getTimeAgo(post.olusturulma_tarihi);
                 const formattedContent = (post.icerik || '').replace(/#(\w+)/g, '<a href="#" class="hashtag">#$1</a>');
-
-                const card = document.createElement('article');
-                card.className = 'post-card';
-                card.dataset.postId = post.id;
-                card.innerHTML = `
+                const imageHTML = post.medya_url ? `<div class="post-image"><img src="${post.medya_url}" alt=""></div>` : '';
+card.innerHTML = `
                     <div class="post-header">
                         <a href="${authorLink}" class="avatar-small ${post.samizdat ? 'samizdat-avatar' : ''}">${avatarHTML}</a>
                         <div class="post-author-info">
@@ -503,6 +633,7 @@
                         </div>
                     </div>
                     <div class="post-content" id="content-${post.id}">${formattedContent}</div>
+                    ${imageHTML}
                     <div class="post-footer">
                         <button class="action-btn" onclick="toggleLike(this, '${post.id}')">
                             <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
@@ -790,3 +921,7 @@
     </script>
 </body>
 </html>
+                const card = document.createElement('article');
+                card.className = 'post-card';
+                card.dataset.postId = post.id;
+        
