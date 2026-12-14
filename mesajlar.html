@@ -25,6 +25,7 @@
         .header-avatar img{width:100%;height:100%;object-fit:cover}
         .main-container{max-width:600px;margin:0 auto}
         .tabs{display:flex;border-bottom:1px solid rgba(176,68,85,.1);padding:0 1rem;overflow-x:auto}
+        .tabs::-webkit-scrollbar{display:none}
         .tab{background:none;border:none;color:var(--muted);font-weight:600;font-size:.78rem;cursor:pointer;padding:.6rem .8rem;position:relative;transition:color .15s;font-family:var(--sans);display:flex;align-items:center;gap:.3rem;white-space:nowrap}
         .tab:hover{color:var(--katran)}
         .tab.active{color:var(--karanfil)}
@@ -51,6 +52,9 @@
         .user-name{font-family:var(--serif);font-weight:700;font-size:.88rem;color:var(--katran)}
         .user-username{font-size:.72rem;color:var(--muted)}
         .user-action{font-size:.75rem;color:var(--karanfil);font-weight:600;flex-shrink:0}
+        .new-meclis-btn{margin:.8rem 1rem;padding:.7rem 1rem;border:1px dashed rgba(176,68,85,.3);border-radius:10px;display:flex;gap:.7rem;align-items:center;cursor:pointer;transition:all .15s;text-decoration:none;color:inherit;background:transparent}
+        .new-meclis-btn:hover{background:var(--karanfil-subtle);border-color:var(--karanfil)}
+        .new-meclis-btn .convo-name{color:var(--karanfil)}
         .empty-state{text-align:center;padding:3rem 1rem;color:var(--muted)}
         .empty-state svg{width:44px;height:44px;stroke:var(--karanfil);fill:none;stroke-width:1.5;margin-bottom:.5rem;opacity:.5}
         .empty-state h3{font-family:var(--serif);font-size:1rem;color:var(--katran);margin-bottom:.2rem}
@@ -181,16 +185,29 @@
         function renderMeclisler(content){
             let filtered=allMeclisler;
             if(searchQuery)filtered=allMeclisler.filter(m=>(m.ad||'').toLowerCase().includes(searchQuery));
-            if(!filtered.length){content.innerHTML='<div class="empty-state"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><h3>Henüz Meclis Yok</h3><p>İlk meclisi sen kur.</p></div>';return;}
+            
             content.innerHTML='';
+            
+            // "Yeni Meclis Kur" butonu HER ZAMAN görünür
+            const newBtn=document.createElement('a');
+            newBtn.className='new-meclis-btn';
+            newBtn.href='meclis-olustur.html';
+            newBtn.innerHTML=`<div class="convo-avatar" style="background:var(--karanfil)">+</div><div class="convo-body"><div class="convo-header"><div class="convo-name">Yeni Meclis Kur</div></div><div class="convo-preview">Kendi meclisini oluştur, kurallarını belirle</div></div>`;
+            content.appendChild(newBtn);
+            
+            if(!filtered.length){
+                const empty=document.createElement('div');
+                empty.className='empty-state';
+                empty.innerHTML=searchQuery?'<p>Aramaya uygun meclis yok.</p>':'<p>Henüz meclis yok. İlk meclisi sen kur!</p>';
+                content.appendChild(empty);
+                return;
+            }
+            
             filtered.forEach(m=>{
                 const el=document.createElement('a');el.className='convo';el.href=`meclis.html?id=${m.id}`;
                 el.innerHTML=`<div class="convo-avatar" style="background:var(--katran);color:var(--kagit)">${(m.ad||'?').charAt(0).toUpperCase()}</div><div class="convo-body"><div class="convo-header"><div class="convo-name">${escapeHtml(m.ad)}</div></div><div class="convo-preview">${escapeHtml(m.aciklama||'')}</div></div><div class="user-action">Git →</div>`;
                 content.appendChild(el);
             });
-            const newBtn=document.createElement('a');newBtn.className='convo';newBtn.href='meclis-olustur.html';newBtn.style.borderTop='1px solid rgba(176,68,85,.1)';newBtn.style.marginTop='.5rem';
-            newBtn.innerHTML=`<div class="convo-avatar" style="background:var(--karanfil)">+</div><div class="convo-body"><div class="convo-name" style="color:var(--karanfil)">Yeni Meclis Kur</div><div class="convo-preview">Kendi meclisini oluştur</div></div>`;
-            content.appendChild(newBtn);
         }
 
         document.querySelectorAll('.tab').forEach(tab=>{tab.addEventListener('click',()=>setTab(tab.dataset.tab));});
