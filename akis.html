@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>Akış - Katran Dergi</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
@@ -14,18 +13,26 @@
         [data-theme="katran"]{--katran:#f8ece8;--kagit:#0d0405;--kagit-dark:#17090c;--muted:#c8a0a8;--toz:#8a6068}
         *{margin:0;padding:0;box-sizing:border-box}
         body{font-family:var(--sans);background:var(--kagit);color:var(--katran);line-height:1.5;transition:background .4s,color .4s}
+
+        /* HEADER */
         .app-header{position:sticky;top:0;background:rgba(244,239,232,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(176,68,85,.1);z-index:100}
         [data-theme="katran"] .app-header{background:rgba(13,4,5,.95)}
         .header-inner{max-width:600px;margin:0 auto;padding:.4rem 1rem;display:flex;align-items:center;justify-content:space-between}
         .brand{font-family:var(--serif);font-weight:900;font-size:1rem;text-decoration:none;color:var(--katran);letter-spacing:-.02em}
         .brand .red{color:var(--karanfil)}
         .header-actions{display:flex;align-items:center;gap:.1rem}
-        .header-btn{background:none;border:none;color:var(--katran);cursor:pointer;padding:.3rem;border-radius:50%;transition:all .15s;display:flex;align-items:center;justify-content:center;text-decoration:none}
+        .header-btn{background:none;border:none;color:var(--katran);cursor:pointer;padding:.3rem;border-radius:50%;transition:all .15s;display:flex;align-items:center;justify-content:center;text-decoration:none;position:relative}
         .header-btn:hover{background:var(--karanfil-subtle);color:var(--karanfil)}
         .header-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
         .header-avatar{width:28px;height:28px;border-radius:50%;background:var(--karanfil);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;color:#fff;font-size:.75rem;overflow:hidden;text-decoration:none}
         .header-avatar img{width:100%;height:100%;object-fit:cover}
+        .badge{position:absolute;top:0;right:0;background:var(--karanfil);color:#fff;font-size:.55rem;font-weight:700;min-width:14px;height:14px;padding:0 3px;border-radius:50%;display:none;align-items:center;justify-content:center;border:2px solid var(--kagit);line-height:1}
+        .badge.show{display:flex}
+
+        /* MAIN */
         .main-container{max-width:600px;margin:0 auto}
+
+        /* COMPOSER */
         .composer{border-bottom:1px solid rgba(176,68,85,.1);padding:.8rem 1rem;display:flex;gap:.7rem;align-items:flex-start}
         .composer .avatar{width:36px;height:36px;border-radius:50%;background:var(--karanfil-subtle);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;color:var(--karanfil);font-size:.85rem;flex-shrink:0;overflow:hidden;cursor:pointer}
         .composer .avatar img{width:100%;height:100%;object-fit:cover}
@@ -65,8 +72,10 @@
         .btn-primary{background:var(--karanfil);color:#fff;border:none;padding:.35rem .9rem;border-radius:50px;font-weight:600;font-size:.75rem;cursor:pointer;transition:all .15s;font-family:var(--sans)}
         .btn-primary:hover{background:var(--karanfil-dark)}
         .btn-primary:disabled{background:var(--muted);cursor:not-allowed}
-        .post{padding:.7rem 1rem;border-bottom:1px solid rgba(176,68,85,.08);display:flex;gap:.6rem;transition:background .15s;position:relative}
-        .post:hover{background:var(--karanfil-subtle)}
+
+        /* POST */
+        .post{padding:.7rem 1rem;border-bottom:1px solid rgba(176,68,85,.08);position:relative}
+        .post-inner{display:flex;gap:.6rem}
         .post .avatar-small{width:32px;height:32px;border-radius:50%;background:var(--karanfil);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;color:#fff;font-size:.8rem;flex-shrink:0;overflow:hidden;text-decoration:none}
         .post .avatar-small img{width:100%;height:100%;object-fit:cover}
         .post .avatar-small.samizdat-avatar{background:var(--katran);color:var(--kagit);font-style:italic;font-size:.7rem}
@@ -74,21 +83,21 @@
         .post-header{display:flex;align-items:baseline;gap:.3rem;margin-bottom:.15rem;flex-wrap:wrap}
         .post-author-name{font-family:var(--serif);font-weight:700;font-size:.85rem;color:var(--katran);text-decoration:none}
         .post-author-name:hover{color:var(--karanfil)}
-        .post-author-name.samizdat-name{font-style:italic;color:var(--muted);font-weight:400}
         .post-time{font-size:.68rem;color:var(--muted);display:flex;align-items:center;gap:.3rem;flex-wrap:wrap}
         .post-type-badge{font-family:var(--mono);font-size:.55rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--karanfil);border:1px solid var(--karanfil);padding:.03rem .25rem;border-radius:2px;text-decoration:none;display:inline-flex;align-items:center;gap:.15rem}
         .post-type-badge:hover{background:var(--karanfil);color:#fff}
         .post-text{font-size:.85rem;line-height:1.5;color:var(--katran);margin-bottom:.4rem;white-space:pre-wrap;word-wrap:break-word}
         .post-text .hashtag{color:var(--karanfil);font-weight:600;text-decoration:none}
         .post-image{margin-bottom:.4rem;border-radius:6px;overflow:hidden;max-height:300px}
-        .post-image img{width:100%;height:auto;display:block;cursor:pointer}
-        .post-actions{display:flex;align-items:center;gap:.15rem}
-        .action-btn{display:flex;align-items:center;gap:.2rem;background:none;border:none;color:var(--muted);font-size:.7rem;font-weight:500;cursor:pointer;padding:.15rem .35rem;border-radius:4px;transition:all .15s;font-family:var(--sans)}
+        .post-image img{width:100%;height:auto;display:block}
+        .post-actions{display:flex;align-items:center;gap:.1rem;padding-top:.3rem}
+        .action-btn{display:flex;align-items:center;gap:.2rem;background:none;border:none;color:var(--muted);font-size:.7rem;font-weight:500;cursor:pointer;padding:.2rem .4rem;border-radius:4px;transition:all .15s;font-family:var(--sans)}
         .action-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
         .action-btn:hover{background:var(--karanfil-subtle);color:var(--karanfil)}
         .action-btn.liked{color:var(--karanfil)}
         .action-btn.liked svg{fill:var(--karanfil);stroke:var(--karanfil)}
-        .action-btn.quote-btn{margin-left:auto;font-style:italic}
+        .action-btn.reposted{color:#10b981}
+        .action-btn.reposted svg{fill:#10b981;stroke:#10b981}
         .post-menu-btn{background:none;border:none;color:var(--toz);cursor:pointer;padding:.15rem;border-radius:50%;transition:all .15s;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:absolute;top:.6rem;right:.8rem}
         .post-menu-btn:hover{background:var(--karanfil-subtle);color:var(--karanfil)}
         .post-menu-btn svg{width:14px;height:14px;fill:currentColor}
@@ -100,6 +109,47 @@
         .dropdown-item.danger{color:#d64545}
         .dropdown-item.danger:hover{background:rgba(214,69,69,.08)}
         .dropdown-divider{height:1px;background:rgba(176,68,85,.08);margin:.1rem 0}
+
+        /* REPLIES (INLINE) */
+        .replies-section{margin-top:.5rem;padding-top:.5rem;border-top:1px solid rgba(176,68,85,.06);display:none}
+        .replies-section.show{display:block}
+        .reply{display:flex;gap:.5rem;padding:.5rem 0;border-bottom:1px solid rgba(176,68,85,.04)}
+        .reply:last-child{border-bottom:none}
+        .reply .avatar-small{width:26px;height:26px;font-size:.65rem}
+        .reply-content{flex:1;min-width:0}
+        .reply-header{display:flex;align-items:baseline;gap:.3rem;margin-bottom:.1rem}
+        .reply-author{font-family:var(--serif);font-weight:700;font-size:.78rem;color:var(--katran);text-decoration:none}
+        .reply-author:hover{color:var(--karanfil)}
+        .reply-time{font-size:.62rem;color:var(--muted)}
+        .reply-text{font-size:.8rem;line-height:1.45;color:var(--katran);white-space:pre-wrap;word-wrap:break-word}
+        .reply-actions{display:flex;gap:.3rem;margin-top:.2rem}
+        .reply-action{background:none;border:none;color:var(--muted);font-size:.65rem;cursor:pointer;padding:.1rem .3rem;border-radius:3px;transition:all .15s;font-family:var(--sans);display:flex;align-items:center;gap:.15rem}
+        .reply-action svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2}
+        .reply-action:hover{background:var(--karanfil-subtle);color:var(--karanfil)}
+        .reply-action.liked{color:var(--karanfil)}
+        .reply-action.liked svg{fill:var(--karanfil);stroke:var(--karanfil)}
+        .reply-action.danger:hover{color:#d64545;background:rgba(214,69,69,.08)}
+        .reply-edit-input{width:100%;border:1px solid var(--karanfil);background:var(--kagit);padding:.3rem .5rem;border-radius:4px;font-family:var(--sans);font-size:.8rem;color:var(--katran);outline:none;margin-bottom:.3rem;resize:vertical;min-height:40px}
+        .reply-edit-actions{display:flex;gap:.3rem;justify-content:flex-end}
+        .reply-edit-actions button{padding:.2rem .6rem;border-radius:4px;font-size:.7rem;cursor:pointer;border:none;font-family:var(--sans)}
+        .reply-edit-actions .save{background:var(--karanfil);color:#fff}
+        .reply-edit-actions .cancel{background:var(--kagit-dark);color:var(--katran)}
+
+        /* REPLY COMPOSER */
+        .reply-composer{display:flex;gap:.5rem;margin-top:.5rem;align-items:flex-start}
+        .reply-composer .avatar-small{width:26px;height:26px;font-size:.65rem}
+        .reply-input-wrap{flex:1}
+        .reply-input{width:100%;border:1px solid rgba(176,68,85,.15);background:transparent;padding:.4rem .6rem;border-radius:6px;font-family:var(--sans);font-size:.8rem;color:var(--katran);outline:none;resize:none;min-height:36px;line-height:1.4}
+        .reply-input:focus{border-color:var(--karanfil)}
+        .reply-input::placeholder{color:var(--muted)}
+        .reply-submit{background:var(--karanfil);color:#fff;border:none;padding:.3rem .7rem;border-radius:4px;font-size:.72rem;font-weight:600;cursor:pointer;font-family:var(--sans);margin-top:.3rem}
+        .reply-submit:hover{background:var(--karanfil-dark)}
+        .reply-submit:disabled{background:var(--muted);cursor:not-allowed}
+
+        .show-replies-btn{background:none;border:none;color:var(--karanfil);font-size:.72rem;font-weight:600;cursor:pointer;padding:.2rem 0;font-family:var(--sans);margin-top:.3rem}
+        .show-replies-btn:hover{text-decoration:underline}
+
+        /* SKELETON / EMPTY */
         .skeleton{background:linear-gradient(90deg,var(--kagit-dark) 25%,var(--kagit) 50%,var(--kagit-dark) 75%);background-size:200% 100%;animation:loading 1.5s infinite;border-radius:4px}
         @keyframes loading{0%{background-position:200% 0}100%{background-position:-200% 0}}
         .skeleton-avatar{width:32px;height:32px;border-radius:50%}
@@ -109,37 +159,14 @@
         .empty-state svg{width:44px;height:44px;stroke:var(--karanfil);fill:none;stroke-width:1.5;margin-bottom:.5rem;opacity:.5}
         .empty-state h3{font-family:var(--serif);font-size:1rem;color:var(--katran);margin-bottom:.2rem}
         .empty-state p{font-size:.8rem}
+
+        /* TOAST */
         .toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--katran);color:var(--kagit);padding:.5rem 1.1rem;border-radius:50px;font-size:.78rem;font-weight:500;box-shadow:0 4px 16px rgba(0,0,0,.2);z-index:9999;opacity:0;transition:all .25s ease;pointer-events:none}
         .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+        /* QUOTE MODAL */
         .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);z-index:1000;display:none;align-items:center;justify-content:center;padding:.7rem}
         .modal-overlay.show{display:flex}
-        .modal{background:var(--kagit);border-radius:10px;max-width:460px;width:100%;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.35);animation:slideUp .2s ease}
-        @keyframes slideUp{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
-        .modal-header{padding:.8rem 1rem;border-bottom:1px solid rgba(176,68,85,.1);display:flex;align-items:center;justify-content:space-between}
-        .modal-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--katran)}
-        .modal-close{background:none;border:none;color:var(--muted);cursor:pointer;padding:.2rem;border-radius:50%;transition:background .15s;display:flex;align-items:center;justify-content:center}
-        .modal-close:hover{background:var(--karanfil-subtle);color:var(--karanfil)}
-        .modal-close svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
-        .modal-body{flex:1;overflow-y:auto;padding:.5rem 1rem}
-        .modal-footer{padding:.7rem 1rem;border-top:1px solid rgba(176,68,85,.1);display:flex;gap:.4rem}
-        .comment-item{display:flex;gap:.6rem;padding:.6rem 0;border-bottom:1px solid rgba(176,68,85,.06);position:relative}
-        .comment-item:last-child{border-bottom:none}
-        .comment-avatar{width:28px;height:28px;border-radius:50%;background:var(--karanfil);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;color:#fff;font-size:.7rem;flex-shrink:0;overflow:hidden;text-decoration:none}
-        .comment-avatar img{width:100%;height:100%;object-fit:cover}
-        .comment-body{flex:1;padding-right:20px}
-        .comment-author{font-family:var(--serif);font-weight:700;font-size:.82rem;color:var(--katran);margin-right:.3rem;text-decoration:none}
-        .comment-author:hover{color:var(--karanfil)}
-        .comment-time{font-size:.68rem;color:var(--muted)}
-        .comment-text{font-size:.82rem;color:var(--katran);line-height:1.45;margin-top:.15rem}
-        .comment-delete-btn{position:absolute;top:4px;right:0;background:none;border:none;color:var(--muted);cursor:pointer;padding:.2rem;border-radius:50%;opacity:0;transition:all .15s;display:flex;align-items:center;justify-content:center}
-        .comment-item:hover .comment-delete-btn{opacity:1}
-        .comment-delete-btn:hover{color:#d64545;background:rgba(214,69,69,.08)}
-        .comment-delete-btn svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2}
-        .comment-input{flex:1;border:1px solid rgba(176,68,85,.15);background:transparent;padding:.45rem .8rem;border-radius:50px;font-family:var(--sans);font-size:.82rem;color:var(--katran);outline:none;transition:border-color .15s}
-        .comment-input:focus{border-color:var(--karanfil)}
-        .comment-submit{background:var(--karanfil);color:#fff;border:none;padding:.45rem .9rem;border-radius:50px;font-weight:600;font-size:.78rem;cursor:pointer;transition:background .15s;font-family:var(--sans)}
-        .comment-submit:hover{background:var(--karanfil-dark)}
-        .no-comments{text-align:center;padding:1.5rem;color:var(--muted);font-size:.82rem}
         .quote-modal{background:var(--kagit);border-radius:10px;max-width:380px;width:100%;padding:1.3rem;box-shadow:0 12px 40px rgba(0,0,0,.35)}
         .quote-preview{background:linear-gradient(135deg,#0a0808 0%,#1a0a0d 50%,#2d0f15 100%);color:#f4efe8;padding:1.8rem 1.3rem;border-radius:8px;font-family:var(--serif);font-size:1rem;line-height:1.6;font-style:italic;position:relative;border:1px solid rgba(176,68,85,.3);box-shadow:0 8px 24px rgba(176,68,85,.15)}
         .quote-preview::before{content:'"';font-size:3.5rem;position:absolute;top:-8px;left:10px;color:var(--karanfil);opacity:.6;font-family:var(--serif);line-height:1}
@@ -150,22 +177,19 @@
         .modal-actions{display:flex;gap:.4rem;justify-content:center;margin-top:.8rem}
         .btn-secondary-modal{background:transparent;color:var(--katran);border:1px solid var(--toz);padding:.4rem .9rem;border-radius:50px;font-weight:600;font-size:.75rem;cursor:pointer;transition:all .15s;font-family:var(--sans)}
         .btn-secondary-modal:hover{border-color:var(--karanfil);color:var(--karanfil)}
-        .confirm-body{padding:1.2rem;text-align:center}
-        .confirm-icon{width:44px;height:44px;border-radius:50%;background:rgba(214,69,69,.1);color:#d64545;display:flex;align-items:center;justify-content:center;margin:0 auto .6rem}
-        .confirm-icon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
-        .confirm-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--katran);margin-bottom:.3rem}
-        .confirm-text{color:var(--muted);font-size:.82rem;margin-bottom:1rem}
+
+        /* CONFIRM MODAL */
+        .confirm-modal{background:var(--kagit);border-radius:10px;max-width:360px;width:100%;padding:1.5rem;box-shadow:0 12px 40px rgba(0,0,0,.35);text-align:center}
+        .confirm-modal h3{font-family:var(--serif);font-size:1.1rem;margin-bottom:.5rem}
+        .confirm-modal p{font-size:.85rem;color:var(--muted);margin-bottom:1rem}
+        .confirm-modal textarea{width:100%;border:1px solid rgba(176,68,85,.2);background:transparent;padding:.5rem;border-radius:6px;font-family:var(--sans);font-size:.85rem;color:var(--katran);outline:none;resize:vertical;min-height:60px;margin-bottom:.8rem}
+        .confirm-modal textarea:focus{border-color:var(--karanfil)}
         .confirm-actions{display:flex;gap:.4rem;justify-content:center}
         .btn-danger{background:#d64545;color:#fff;border:none;padding:.45rem 1.2rem;border-radius:50px;font-weight:600;cursor:pointer;font-family:var(--sans);font-size:.82rem}
         .btn-danger:hover{background:#b83838}
         .btn-cancel{background:var(--kagit-dark);color:var(--katran);border:none;padding:.45rem 1.2rem;border-radius:50px;font-weight:600;cursor:pointer;font-family:var(--sans);font-size:.82rem}
-        .btn-cancel:hover{background:var(--muted);color:var(--kagit)}
-        .edit-textarea{width:100%;border:2px solid var(--karanfil);background:var(--kagit);padding:.5rem;border-radius:6px;font-family:var(--sans);font-size:.88rem;color:var(--katran);resize:vertical;outline:none;min-height:60px;margin-bottom:.5rem;line-height:1.5}
-        .edit-actions{display:flex;gap:.3rem;justify-content:flex-end}
-        .btn-sm{padding:.3rem .8rem;border-radius:50px;font-size:.78rem;font-weight:600;cursor:pointer;border:none;font-family:var(--sans)}
-        .btn-sm.primary{background:var(--karanfil);color:#fff}
-        .btn-sm.secondary{background:var(--kagit-dark);color:var(--katran)}
-        @media (max-width:640px){.main-container{max-width:100%}.post{padding:.6rem .8rem}.composer{padding:.7rem .8rem}}
+
+        @media (max-width:640px){.main-container{max-width:100%}.post{padding:.6rem .8rem}}
     </style>
 </head>
 <body>
@@ -173,22 +197,20 @@
         <div class="header-inner">
             <a href="index.html" class="brand"><span class="red">K</span>ATRAN</a>
             <div class="header-actions">
-                <a href="bildirimler.html" class="header-btn"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></a>
-                <a href="mesajlar.html" class="header-btn"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
+                <a href="bildirimler.html" class="header-btn" title="Bildirimler"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="badge" id="notifBadge">0</span></a>
+                <a href="mesajlar.html" class="header-btn" title="Mesajlar"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="badge" id="msgBadge">0</span></a>
                 <a href="profil.html" class="header-avatar" id="headerAvatar">K</a>
             </div>
         </div>
     </header>
+
     <main class="main-container">
         <div class="composer" id="composer">
             <div class="avatar" id="userAvatar" onclick="openComposer()">K</div>
             <div class="composer-bar" onclick="openComposer()">Ne düşünüyorsun?</div>
             <div class="composer-body">
-                <textarea class="post-input" id="postInput" placeholder="Ne düşünüyorsun?" maxlength="500"></textarea>
-                                <div class="image-preview" id="imagePreview">
-                    <img id="previewImg" src="" alt="">
-                    <button class="remove-img" onclick="removeImage(event)"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
-                </div>
+              <textarea class="post-input" id="postInput" placeholder="Ne düşünüyorsun?" maxlength="500"></textarea>
+                <div class="image-preview" id="imagePreview"><img id="previewImg" src="" alt=""><button class="remove-img" onclick="removeImage(event)"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
                 <div class="composer-tools">
                     <div class="type-selector">
                         <button class="type-btn active" data-type="DENEME">Deneme</button>
@@ -202,7 +224,7 @@
                 </div>
                 <div class="composer-foot">
                     <div class="post-icons">
-                        <label class="icon-btn" title="Fotoğraf Ekle"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><input type="file" id="imageInput" accept="image/*"></label>
+                        <label class="icon-btn" title="Fotoğraf"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><input type="file" id="imageInput" accept="image/*"></label>
                         <button class="icon-btn" title="Hashtag" onclick="insertHashtag()"><svg viewBox="0 0 24 24"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg></button>
                     </div>
                     <div style="display:flex;align-items:center;gap:.6rem">
@@ -212,44 +234,45 @@
                 </div>
             </div>
         </div>
+
         <div id="feedContainer">
-            <div id="skeletonLoader">
-                <div class="post"><div class="skeleton skeleton-avatar" style="margin-right:.6rem"></div><div style="flex:1"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text"></div></div></div>
-                <div class="post"><div class="skeleton skeleton-avatar" style="margin-right:.6rem"></div><div style="flex:1"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text"></div></div></div>
-            </div>
+            <div id="skeletonLoader"><div class="post"><div class="post-inner"><div class="skeleton skeleton-avatar" style="margin-right:.6rem"></div><div style="flex:1"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text"></div></div></div></div><div class="post"><div class="post-inner"><div class="skeleton skeleton-avatar" style="margin-right:.6rem"></div><div style="flex:1"><div class="skeleton skeleton-title"></div><div class="skeleton skeleton-text"></div></div></div></div></div>
             <div id="postsList" style="display:none"></div>
-            <div id="emptyState" style="display:none">
-                <div class="empty-state"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><h3>Henüz Gönderi Yok</h3><p>İlk sesi sen duyur.</p></div>
-            </div>
+            <div id="emptyState" style="display:none"><div class="empty-state"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><h3>Henüz Gönderi Yok</h3><p>İlk sesi sen duyur.</p></div></div>
         </div>
     </main>
-    <div class="modal-overlay" id="commentModal">
-        <div class="modal">
-            <div class="modal-header"><div class="modal-title">Yorumlar</div><button class="modal-close" onclick="closeCommentModal()"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
-            <div class="modal-body" id="commentsList"><div class="no-comments">Yorumlar yükleniyor...</div></div>
-            <div class="modal-footer"><input type="text" class="comment-input" id="commentInput" placeholder="Bir yorum yaz..." maxlength="300"><button class="comment-submit" id="commentSubmitBtn" onclick="submitComment()">Gönder</button></div>
+
+    <div class="modal-overlay" id="quoteModal"><div class="quote-modal"><div class="quote-preview" id="quotePreview"><span class="quote-text" id="quoteText"></span><span class="quote-author" id="quoteAuthor"></span><span class="quote-logo">KATRAN DERGİ</span></div><div class="modal-actions"><button class="btn-secondary-modal" onclick="closeQuoteModal()">İptal</button><button class="btn-primary" onclick="downloadQuoteCard()" style="font-size:.75rem;padding:.4rem .9rem">İndir</button></div></div></div>
+
+    <div class="modal-overlay" id="reportModal">
+        <div class="confirm-modal">
+            <h3>Yorumu Bildir</h3>
+            <p>Bu yorumu neden bildiriyorsun?</p>
+            <textarea id="reportReason" placeholder="Sebep (opsiyonel)..." maxlength="300"></textarea>
+            <div class="confirm-actions">
+                <button class="btn-cancel" onclick="closeReportModal()">İptal</button>
+                <button class="btn-danger" id="confirmReportBtn">Bildir</button>
+            </div>
         </div>
     </div>
-    <div class="modal-overlay" id="confirmModal">
-        <div class="modal"><div class="confirm-body"><div class="confirm-icon"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div><div class="confirm-title" id="confirmTitle">Emin misiniz?</div><div class="confirm-text" id="confirmText">Bu işlem geri alınamaz.</div><div class="confirm-actions"><button class="btn-cancel" onclick="closeConfirmModal()">İptal</button><button class="btn-danger" id="confirmActionBtn">Sil</button></div></div></div>
-    </div>
-    <div class="modal-overlay" id="quoteModal">
-        <div class="quote-modal">
-            <div class="quote-preview" id="quotePreview"><span class="quote-text" id="quoteText"></span><span class="quote-author" id="quoteAuthor"></span><span class="quote-logo">KATRAN DERGİ</span></div>
-            <div class="modal-actions"><button class="btn-secondary-modal" onclick="closeQuoteModal()">İptal</button><button class="btn-primary" onclick="downloadQuoteCard()" style="font-size:.75rem;padding:.4rem .9rem">İndir</button></div>
-        </div>
-    </div>
+
     <div class="toast" id="toast"></div>
+
     <script>
         const SUPABASE_URL='https://bdxvgtxregsonbvhvdav.supabase.co';
         const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJkeHZndHhyZWdzb25idmh2ZGF2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk0MzM4ODcsImV4cCI6MjEwNTAwOTg4N30.7gQGqcvDzTKpQyjnRkmcCrwPny3m5pfUOy4BWk7O0CQ';
         const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
         const BUCKET='profil-fotograflari';
-        let currentUser=null,selectedType='DENEME',isSamizdat=false,currentCommentPostId=null,compressedImageData=null;
+        let currentUser=null,selectedType='DENEME',isSamizdat=false,compressedImageData=null,reportingCommentId=null;
         const html=document.documentElement;
         html.setAttribute('data-theme',localStorage.getItem('katran-theme')||'light');
+
         function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+        function escapeHtml(s){if(!s)return'';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+        function getTimeAgo(s){if(!s)return'';const d=new Date(s),sec=Math.floor((new Date()-d)/1000);if(sec<60)return'Az önce';const m=Math.floor(sec/60);if(m<60)return m+' dk önce';const h=Math.floor(m/60);if(h<24)return h+' saat önce';return Math.floor(h/24)+' gün önce';}
+
         window.openComposer=function(){document.getElementById('composer').classList.add('open');document.getElementById('postInput').focus();};
+
         async function checkAuth(){
             const {data:{session}}=await sb.auth.getSession();
             if(!session){window.location.href='giris.html';return false;}
@@ -259,17 +282,38 @@
             const av=profile?.avatar_url?`<img src="${profile.avatar_url}">`:initial;
             document.getElementById('headerAvatar').innerHTML=av;
             document.getElementById('userAvatar').innerHTML=av;
+
+            // Bildirim rozeti
+            const {count:notifCount}=await sb.from('bildirimler').select('*',{count:'exact',head:true}).eq('kullanici_id',currentUser.id).eq('okundu',false);
+            const nb=document.getElementById('notifBadge');
+            if(notifCount>0){nb.textContent=notifCount>99?'99+':notifCount;nb.classList.add('show');}
+
+            // Mesaj rozeti
+            const {count:msgCount}=await sb.from('messages').select('*',{count:'exact',head:true}).eq('receiver_id',currentUser.id).eq('is_read',false);
+            const mb=document.getElementById('msgBadge');
+            if(msgCount>0){mb.textContent=msgCount>99?'99+':msgCount;mb.classList.add('show');}
+
             return true;
         }
+
         document.querySelectorAll('.type-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.type-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectedType=b.dataset.type;}));
         document.getElementById('samizdatCheck').addEventListener('change',e=>isSamizdat=e.target.checked);
         document.getElementById('postInput').addEventListener('input',e=>document.getElementById('submitPostBtn').disabled=e.target.value.trim().length===0&&!compressedImageData);
         function insertHashtag(){const i=document.getElementById('postInput');i.value+=' #';i.focus();}
+
         function compressImage(file,maxW=800,maxKB=100){return new Promise((res,rej)=>{const r=new FileReader();r.onload=e=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');let w=img.width,h=img.height;if(w>maxW){h*=maxW/w;w=maxW;}c.width=w;c.height=h;const ctx=c.getContext('2d');ctx.drawImage(img,0,0,w,h);let q=.7,d=c.toDataURL('image/webp',q),kb=(d.length*.75)/1024;while(kb>maxKB&&q>.3){q-=.1;d=c.toDataURL('image/webp',q);kb=(d.length*.75)/1024;}res({dataUrl:d,sizeKB:Math.round(kb)});};img.onerror=rej;img.src=e.target.result;};r.onerror=rej;r.readAsDataURL(file);});}
+
         const imageInput=document.getElementById('imageInput'),imagePreview=document.getElementById('imagePreview'),previewImg=document.getElementById('previewImg');
         imageInput.addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){showToast('Geçerli bir resim seçin.');return;}try{const r=await compressImage(f);compressedImageData=r.dataUrl;previewImg.src=r.dataUrl;imagePreview.classList.add('show');showToast(`✓ ${r.sizeKB}KB`);document.getElementById('submitPostBtn').disabled=false;}catch(err){showToast('Resim işlenemedi.');}});
         window.removeImage=function(ev){ev.stopPropagation();compressedImageData=null;imagePreview.classList.remove('show');previewImg.src='';imageInput.value='';document.getElementById('submitPostBtn').disabled=document.getElementById('postInput').value.trim().length===0;};
+
         async function loadMeclisSelect(){const {data}=await sb.from('meclisler').select('id,ad').order('ad',{ascending:true});const select=document.getElementById('meclisSelect');(data||[]).forEach(m=>{if(m.ad.toLowerCase()==='katran')return;const opt=document.createElement('option');opt.value=m.id;opt.textContent='⚑ '+m.ad;select.appendChild(opt);});}
+
+        async function createNotification(kullanici_id,kaynak_kullanici_id,kaynak_id,kaynak_tipi){
+            if(kullanici_id===currentUser.id)return;
+            await sb.from('bildirimler').insert([{kullanici_id,kaynak_kullanici_id:currentUser.id,kaynak_id,kaynak_tipi}]);
+        }
+
         document.getElementById('submitPostBtn').addEventListener('click',async()=>{
             const content=document.getElementById('postInput').value.trim();
             if((!content&&!compressedImageData)||!currentUser)return;
@@ -277,10 +321,11 @@
             let medyaUrl=null,medyaPath=null;
             if(compressedImageData){try{medyaPath=`gonderiler/${currentUser.id}/${Date.now()}.webp`;const blob=await(await fetch(compressedImageData)).blob();const {error:ue}=await sb.storage.from(BUCKET).upload(medyaPath,blob,{contentType:'image/webp',upsert:false});if(ue){showToast('Foto yüklenemedi: '+ue.message);btn.disabled=false;btn.textContent='Paylaş';return;}medyaUrl=`${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${medyaPath}`;}catch(err){showToast('Foto hatası.');btn.disabled=false;btn.textContent='Paylaş';return;}}
             const meclisId=document.getElementById('meclisSelect').value||null;
-            const {error}=await sb.from('gonderiler').insert([{kullanici_id:currentUser.id,icerik:content,yazi_turu:selectedType,samizdat:isSamizdat,medya_url:medyaUrl,meclis_id:meclisId,olusturulma_tarihi:new Date().toISOString()}]);
+            const {data:newPost,error}=await sb.from('gonderiler').insert([{kullanici_id:currentUser.id,icerik:content,yazi_turu:selectedType,samizdat:isSamizdat,medya_url:medyaUrl,meclis_id:meclisId,olusturulma_tarihi:new Date().toISOString()}]).select().single();
             if(error){showToast('Hata: '+error.message);if(medyaPath){try{await sb.storage.from(BUCKET).remove([medyaPath]);}catch(e){}}btn.disabled=false;btn.textContent='Paylaş';}
             else{document.getElementById('postInput').value='';document.getElementById('samizdatCheck').checked=false;isSamizdat=false;compressedImageData=null;imagePreview.classList.remove('show');imageInput.value='';btn.textContent='Paylaş';document.getElementById('composer').classList.remove('open');loadPosts();showToast('Yayınlandı.');}
         });
+
         async function loadPosts(){
             const sk=document.getElementById('skeletonLoader'),pl=document.getElementById('postsList'),es=document.getElementById('emptyState');
             sk.style.display='block';pl.style.display='none';
@@ -293,55 +338,208 @@
                 let authorName='Anonim Bir Katran Okuru',authorUsername='',avatarHTML='<span style="font-style:italic;font-size:.7rem">Gölge</span>',authorLink='#';
                 if(!post.samizdat&&post.kullanici_id){const {data:author}=await sb.from('profiles').select('*').eq('id',post.kullanici_id).maybeSingle();if(author){authorName=author.full_name||author.username||'Katran Okuru';authorUsername=author.username||'';const ini=authorName.charAt(0).toUpperCase();avatarHTML=author.avatar_url?`<img src="${author.avatar_url}">`:ini;authorLink=`profil.html?user=${authorUsername}`;}}
                 const {count:likeCount}=await sb.from('begeniler').select('*',{count:'exact',head:true}).eq('gonderi_id',post.id);
+                const {count:repostCount}=await sb.from('repostlar').select('*',{count:'exact',head:true}).eq('gonderi_id',post.id);
+                const {count:commentCount}=await sb.from('yorumlar').select('*',{count:'exact',head:true}).eq('gonderi_id',post.id);
+                let isLiked=false,isReposted=false;
+                if(currentUser){const {data:ld}=await sb.from('begeniler').select('id').eq('gonderi_id',post.id).eq('kullanici_id',currentUser.id).maybeSingle();isLiked=!!ld;const {data:rd}=await sb.from('repostlar').select('id').eq('gonderi_id',post.id).eq('kullanici_id',currentUser.id).maybeSingle();isReposted=!!rd;}
                 let meclisAd=null,meclisId=post.meclis_id;
                 if(meclisId){const {data:m}=await sb.from('meclisler').select('ad').eq('id',meclisId).maybeSingle();if(m)meclisAd=m.ad;}
                 const timeAgo=getTimeAgo(post.olusturulma_tarihi);
                 const formatted=(post.icerik||'').replace(/#(\w+)/g,'<a href="#" class="hashtag">#$1</a>');
                 const postEl=document.createElement('div');postEl.className='post';postEl.dataset.postId=post.id;
-                const avLink=document.createElement('a');avLink.href=authorLink;avLink.className='avatar-small'+(post.samizdat?' samizdat-avatar':'');avLink.innerHTML=avatarHTML;
-                const wrap=document.createElement('div');wrap.className='post-content-wrap';
-                const header=document.createElement('div');header.className='post-header';
-                const nameEl=document.createElement('a');nameEl.href=authorLink;nameEl.className='post-author-name'+(post.samizdat?' samizdat-name':'');nameEl.textContent=authorName;
-                const timeEl=document.createElement('span');timeEl.className='post-time';
-                if(post.yazi_turu){const b=document.createElement('span');b.className='post-type-badge';b.textContent=`[ ${post.yazi_turu} ]`;header.appendChild(b);}
-                header.appendChild(nameEl);header.appendChild(timeEl);timeEl.textContent=timeAgo;
-                if(meclisAd){const mBadge=document.createElement('a');mBadge.href=`meclis.html?id=${meclisId}`;mBadge.className='post-type-badge';mBadge.textContent='⚑ '+meclisAd;header.appendChild(mBadge);}
-                const text=document.createElement('div');text.className='post-text';text.innerHTML=formatted;
-                wrap.appendChild(header);wrap.appendChild(text);
-                if(post.medya_url){const im=document.createElement('div');im.className='post-image';im.innerHTML=`<img src="${post.medya_url}" alt="">`;wrap.appendChild(im);}
-                const actions=document.createElement('div');actions.className='post-actions';
-                const likeBtn=document.createElement('button');likeBtn.className='action-btn';likeBtn.innerHTML=`<svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>Dayanış (${likeCount||0})</span>`;likeBtn.onclick=function(){toggleLike(this,post.id);};
-                const cBtn=document.createElement('button');cBtn.className='action-btn';cBtn.innerHTML='<svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>Yorum</span>';cBtn.onclick=()=>openCommentModal(post.id);
-                const qBtn=document.createElement('button');qBtn.className='action-btn quote-btn';qBtn.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V21z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3z"/></svg><span>Alıntı</span>';qBtn.onclick=()=>openQuoteModal(post.icerik||'',authorName);
-                actions.appendChild(likeBtn);actions.appendChild(cBtn);actions.appendChild(qBtn);wrap.appendChild(actions);
-                const mb=document.createElement('button');mb.className='post-menu-btn';mb.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';mb.onclick=e=>togglePostMenu(e,post.id);
-                const dd=document.createElement('div');dd.className='dropdown-menu';dd.id='menu-'+post.id;
-                if(isOwn){const ed=document.createElement('button');ed.className='dropdown-item';ed.innerHTML='<svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Düzenle';ed.onclick=()=>editPost(post.id);const dv=document.createElement('div');dv.className='dropdown-divider';const del=document.createElement('button');del.className='dropdown-item danger';del.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg> Sil';del.onclick=()=>confirmDeletePost(post.id);dd.appendChild(ed);dd.appendChild(dv);dd.appendChild(del);}
-                else{const rep=document.createElement('button');rep.className='dropdown-item';rep.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg> Rapor Et';rep.onclick=()=>reportPost(post.id);dd.appendChild(rep);}
-                postEl.appendChild(avLink);postEl.appendChild(wrap);postEl.appendChild(mb);postEl.appendChild(dd);pl.appendChild(postEl);
+                postEl.innerHTML=`<div class="post-inner">
+                    <a href="${authorLink}" class="avatar-small ${post.samizdat?'samizdat-avatar':''}">${avatarHTML}</a>
+                    <div class="post-content-wrap">
+                        <div class="post-header">
+                            <a href="${authorLink}" class="post-author-name ${post.samizdat?'samizdat-name':''}">${escapeHtml(authorName)}</a>
+                            <span class="post-time">${post.yazi_turu?`<span class="post-type-badge">[ ${post.yazi_turu} ]</span>`:''}${meclisAd?`<a href="meclis.html?id=${meclisId}" class="post-type-badge" style="text-decoration:none">⚑ ${escapeHtml(meclisAd)}</a>`:''}${timeAgo}</span>
+                        </div>
+                        <div class="post-text">${formatted}</div>
+                        ${post.medya_url?`<div class="post-image"><img src="${post.medya_url}" alt=""></div>`:''}
+                        <div class="post-actions">
+                            <button class="action-btn ${isLiked?'liked':''}" onclick="toggleLike(this,'${post.id}')"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>${likeCount||0}</span></button>
+                            <button class="action-btn" onclick="toggleRepost(this,'${post.id}')"><svg viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span>${repostCount||0}</span></button>
+                            <button class="action-btn" onclick="toggleReplies('${post.id}')"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>${commentCount||0}</span></button>
+                            <button class="action-btn" onclick="openQuoteModal('${(post.icerik||'').replace(/'/g,"\\'")}','${authorName.replace(/'/g,"\\'")}')"><svg viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V21z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3z"/></svg></button>
+                        </div>
+                        <div class="replies-section" id="replies-${post.id}"></div>
+                    </div>
+                </div>
+                ${isOwn?`<button class="post-menu-btn" onclick="togglePostMenu(event,'${post.id}')"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button><div class="dropdown-menu" id="menu-${post.id}"><button class="dropdown-item" onclick="editPost('${post.id}')"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Düzenle</button><div class="dropdown-divider"></div><button class="dropdown-item danger" onclick="confirmDeletePost('${post.id}')"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Sil</button></div>`:''}`;
+                pl.appendChild(postEl);
             }
         }
-        function getTimeAgo(s){if(!s)return'';const d=new Date(s),sec=Math.floor((new Date()-d)/1000);if(sec<60)return'Az önce';const m=Math.floor(sec/60);if(m<60)return m+' dk önce';const h=Math.floor(m/60);if(h<24)return h+' saat önce';return Math.floor(h/24)+' gün önce';}
+
         window.togglePostMenu=function(e,postId){e.stopPropagation();document.querySelectorAll('.dropdown-menu.show').forEach(m=>{if(m.id!=='menu-'+postId)m.classList.remove('show');});const menu=document.getElementById('menu-'+postId);if(menu)menu.classList.toggle('show');};
         document.addEventListener('click',()=>document.querySelectorAll('.dropdown-menu.show').forEach(m=>m.classList.remove('show')));
-        window.confirmDeletePost=function(postId){document.querySelectorAll('.dropdown-menu.show').forEach(m=>m.classList.remove('show'));document.getElementById('confirmTitle').textContent='Gönderiyi silmek istediğinize emin misiniz?';document.getElementById('confirmText').textContent='Bu işlem geri alınamaz.';document.getElementById('confirmActionBtn').textContent='Sil';document.getElementById('confirmActionBtn').onclick=()=>deletePost(postId);document.getElementById('confirmModal').classList.add('show');};
-        async function deletePost(postId){const {data:post}=await sb.from('gonderiler').select('medya_url').eq('id',postId).eq('kullanici_id',currentUser.id).maybeSingle();const {error}=await sb.from('gonderiler').delete().eq('id',postId).eq('kullanici_id',currentUser.id);if(error)showToast('Silinemedi.');else{if(post?.medya_url){const match=post.medya_url.match(/\/object\/public\/[^/]+\/(.+)$/);if(match)try{await sb.storage.from(BUCKET).remove([match[1]]);}catch(e){}}const c=document.querySelector(`[data-post-id="${postId}"]`);if(c){c.style.transition='all .3s';c.style.opacity='0';setTimeout(()=>c.remove(),300);}showToast('Gönderi silindi.');}closeConfirmModal();}
-        window.editPost=function(postId){document.querySelectorAll('.dropdown-menu.show').forEach(m=>m.classList.remove('show'));const post=document.querySelector(`[data-post-id="${postId}"]`);const te=post.querySelector('.post-text');const cur=te.textContent;te.innerHTML='';const ta=document.createElement('textarea');ta.className='edit-textarea';ta.id='edit-'+postId;ta.maxLength=500;ta.value=cur;const ac=document.createElement('div');ac.className='edit-actions';const cb=document.createElement('button');cb.className='btn-sm secondary';cb.textContent='İptal';cb.onclick=()=>loadPosts();const sb2=document.createElement('button');sb2.className='btn-sm primary';sb2.textContent='Kaydet';sb2.onclick=()=>saveEdit(postId);ac.appendChild(cb);ac.appendChild(sb2);te.appendChild(ta);te.appendChild(ac);ta.focus();};
-        window.saveEdit=async function(postId){const t=document.getElementById('edit-'+postId).value.trim();if(!t)return;const {error}=await sb.from('gonderiler').update({icerik:t,guncellenme_tarihi:new Date().toISOString()}).eq('id',postId).eq('kullanici_id',currentUser.id);if(error)showToast('Güncellenemedi.');else{showToast('Güncellendi.');setTimeout(()=>loadPosts(),400);}};
-        window.reportPost=function(){document.querySelectorAll('.dropdown-menu.show').forEach(m=>m.classList.remove('show'));showToast('Rapor alındı.');};
-        window.toggleLike=async function(btn,postId){if(!currentUser){showToast('Giriş yapmalısın.');return;}const liked=btn.classList.contains('liked');if(liked){await sb.from('begeniler').delete().eq('gonderi_id',postId).eq('kullanici_id',currentUser.id);btn.classList.remove('liked');}else{await sb.from('begeniler').insert({gonderi_id:postId,kullanici_id:currentUser.id});btn.classList.add('liked');}const sp=btn.querySelector('span');let c=parseInt(sp.textContent.match(/\d+/)[0])||0;sp.textContent=`Dayanış (${liked?c-1:c+1})`;};
+
+        window.toggleLike=async function(btn,postId){
+            if(!currentUser){showToast('Giriş yapmalısın.');return;}
+            const isLiked=btn.classList.contains('liked');
+            const span=btn.querySelector('span');
+            let count=parseInt(span.textContent)||0;
+            if(isLiked){await sb.from('begeniler').delete().eq('gonderi_id',postId).eq('kullanici_id',currentUser.id);btn.classList.remove('liked');span.textContent=count-1;}
+            else{await sb.from('begeniler').insert({gonderi_id:postId,kullanici_id:currentUser.id});btn.classList.add('liked');span.textContent=count+1;
+                const post=await sb.from('gonderiler').select('kullanici_id').eq('id',postId).single();
+                if(post.data)createNotification(post.data.kullanici_id,currentUser.id,postId,'begeni');
+            }
+        };
+
+        window.toggleRepost=async function(btn,postId){
+            if(!currentUser){showToast('Giriş yapmalısın.');return;}
+            const isReposted=btn.classList.contains('reposted');
+            const span=btn.querySelector('span');
+            let count=parseInt(span.textContent)||0;
+            if(isReposted){await sb.from('repostlar').delete().eq('gonderi_id',postId).eq('kullanici_id',currentUser.id);btn.classList.remove('reposted');span.textContent=count-1;}
+            else{await sb.from('repostlar').insert({gonderi_id:postId,kullanici_id:currentUser.id});btn.classList.add('reposted');span.textContent=count+1;
+                const post=await sb.from('gonderiler').select('kullanici_id').eq('id',postId).single();
+                if(post.data)createNotification(post.data.kullanici_id,currentUser.id,postId,'repost');
+                showToast('Yeniden paylaşıldı');
+            }
+        };
+
+        window.toggleReplies=async function(postId){
+            const section=document.getElementById('replies-'+postId);
+            if(section.classList.contains('show')){section.classList.remove('show');return;}
+            section.classList.add('show');
+            if(section.innerHTML==='')await loadReplies(postId,section);
+        };
+
+        async function loadReplies(postId,container){
+            const {data:replies}=await sb.from('yorumlar').select('*').eq('gonderi_id',postId).order('olusturulma_tarihi',{ascending:true});
+            const {data:post}=await sb.from('gonderiler').select('kullanici_id').eq('id',postId).single();
+            let html='';
+            if(replies&&replies.length){
+                for(const reply of replies){
+                    const {data:author}=await sb.from('profiles').select('*').eq('id',reply.kullanici_id).maybeSingle();
+                    const {count:likeCount}=await sb.from('yorum_begeniler').select('*',{count:'exact',head:true}).eq('yorum_id',reply.id);
+                    let isLiked=false;
+                    if(currentUser){const {data:ld}=await sb.from('yorum_begeniler').select('id').eq('yorum_id',reply.id).eq('kullanici_id',currentUser.id).maybeSingle();isLiked=!!ld;}
+                    const authorName=author?.full_name||author?.username||'Katran Okuru';
+                    const initial=authorName.charAt(0).toUpperCase();
+                    const av=author?.avatar_url?`<img src="${author.avatar_url}">`:initial;
+                    const isOwn=currentUser&&reply.kullanici_id===currentUser.id;
+                    const isEdited=reply.guncellenme_tarihi?' (düzenlendi)':'';
+                    html+=`<div class="reply" data-reply-id="${reply.id}">
+                        <a href="profil.html?user=${author?.username||''}" class="avatar-small">${av}</a>
+                        <div class="reply-content">
+                            <div class="reply-header"><a href="profil.html?user=${author?.username||''}" class="reply-author">${escapeHtml(authorName)}</a><span class="reply-time">${getTimeAgo(reply.olusturulma_tarihi)}${isEdited}</span></div>
+                            <div class="reply-text" id="reply-text-${reply.id}">${escapeHtml(reply.icerik)}</div>
+                            <div class="reply-actions">
+                                <button class="reply-action ${isLiked?'liked':''}" onclick="toggleReplyLike(this,'${reply.id}')"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>${likeCount||0}</span></button>
+                                ${isOwn?`<button class="reply-action" onclick="editReply('${reply.id}')"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                                <button class="reply-action danger" onclick="deleteReply('${reply.id}','${postId}')"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>`:`<button class="reply-action danger" onclick="openReportModal('${reply.id}')"><svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></button>`}
+                            </div>
+                        </div>
+                    </div>`;
+                }
+            }
+            html+=`<div class="reply-composer"><a href="profil.html" class="avatar-small" id="reply-avatar-${postId}"></a><div class="reply-input-wrap"><textarea class="reply-input" id="reply-input-${postId}" placeholder="Yanıt yaz..." maxlength="300"></textarea><button class="reply-submit" onclick="submitReply('${postId}')">Gönder</button></div></div>`;
+            container.innerHTML=html;
+
+            // Reply avatar
+            const {data:myProfile}=await sb.from('profiles').select('*').eq('id',currentUser.id).maybeSingle();
+            const myInitial=(myProfile?.full_name||myProfile?.username||'K').charAt(0).toUpperCase();
+            const myAv=myProfile?.avatar_url?`<img src="${myProfile.avatar_url}">`:myInitial;
+            const ra=document.getElementById('reply-avatar-'+postId);
+            if(ra)ra.innerHTML=myAv;
+        }
+
+        window.toggleReplyLike=async function(btn,replyId){
+            if(!currentUser){showToast('Giriş yapmalısın.');return;}
+            const isLiked=btn.classList.contains('liked');
+            const span=btn.querySelector('span');
+            let count=parseInt(span.textContent)||0;
+            if(isLiked){await sb.from('yorum_begeniler').delete().eq('yorum_id',replyId).eq('kullanici_id',currentUser.id);btn.classList.remove('liked');span.textContent=count-1;}
+            else{await sb.from('yorum_begeniler').insert({yorum_id:replyId,kullanici_id:currentUser.id});btn.classList.add('liked');span.textContent=count+1;
+                const reply=await sb.from('yorumlar').select('kullanici_id').eq('id',replyId).single();
+                if(reply.data)createNotification(reply.data.kullanici_id,currentUser.id,replyId,'yorum_begeni');
+            }
+        };
+
+        window.editReply=function(replyId){
+            const textEl=document.getElementById('reply-text-'+replyId);
+            const currentText=textEl.textContent;
+            textEl.innerHTML=`<textarea class="reply-edit-input" id="edit-input-${replyId}">${currentText}</textarea><div class="reply-edit-actions"><button class="cancel" onclick="loadReplies(document.querySelector('[data-reply-id=\\'${replyId}\\']').closest('.replies-section').id.replace('replies-',''),document.querySelector('[data-reply-id=\\'${replyId}\\']').closest('.replies-section'))">İptal</button><button class="save" onclick="saveReplyEdit('${replyId}')">Kaydet</button></div>`;
+            document.getElementById('edit-input-'+replyId).focus();
+        };
+
+        window.saveReplyEdit=async function(replyId){
+            const newText=document.getElementById('edit-input-'+replyId).value.trim();
+            if(!newText)return;
+            const {error}=await sb.from('yorumlar').update({icerik:newText,guncellenme_tarihi:new Date().toISOString()}).eq('id',replyId).eq('kullanici_id',currentUser.id);
+            if(error)showToast('Güncellenemedi.');
+            else{showToast('Yorum güncellendi');const section=document.querySelector(`[data-reply-id="${replyId}"]`).closest('.replies-section');await loadReplies(section.id.replace('replies-',''),section);}
+        };
+
+        window.deleteReply=async function(replyId,postId){
+            if(!confirm('Yorumu silmek istediğinize emin misiniz?'))return;
+            const {error}=await sb.from('yorumlar').delete().eq('id',replyId).eq('kullanici_id',currentUser.id);
+            if(error)showToast('Silinemedi.');
+            else{showToast('Yorum silindi');const section=document.getElementById('replies-'+postId);await loadReplies(postId,section);}
+        };
+
+        window.openReportModal=function(replyId){
+            reportingCommentId=replyId;
+            document.getElementById('reportReason').value='';
+            document.getElementById('reportModal').classList.add('show');
+        };
+        window.closeReportModal=function(){document.getElementById('reportModal').classList.remove('show');reportingCommentId=null;};
+        document.getElementById('confirmReportBtn').addEventListener('click',async()=>{
+            if(!reportingCommentId)return;
+            const sebep=document.getElementById('reportReason').value.trim();
+            const {error}=await sb.from('raporlanan_yorumlar').insert([{yorum_id:reportingCommentId,raporlayan_id:currentUser.id,sebep}]);
+            if(error)showToast('Raporlanamadı.');
+            else{showToast('Yorum bildirildi. Admin inceleyecek.');closeReportModal();}
+        });
+
+        window.submitReply=async function(postId){
+            if(!currentUser){showToast('Giriş yapmalısın.');return;}
+            const input=document.getElementById('reply-input-'+postId);
+            const content=input.value.trim();
+            if(!content)return;
+            const btn=input.nextElementSibling;
+            btn.disabled=true;btn.textContent='...';
+            const {data:newReply,error}=await sb.from('yorumlar').insert([{gonderi_id:postId,kullanici_id:currentUser.id,icerik:content}]).select().single();
+            btn.disabled=false;btn.textContent='Gönder';
+            if(error)showToast('Yorum eklenemedi.');
+            else{input.value='';showToast('Yorum eklendi');const section=document.getElementById('replies-'+postId);await loadReplies(postId,section);
+                const post=await sb.from('gonderiler').select('kullanici_id').eq('id',postId).single();
+                if(post.data)createNotification(post.data.kullanici_id,currentUser.id,postId,'yorum');
+            }
+        };
+
+        window.confirmDeletePost=function(postId){
+            document.querySelectorAll('.dropdown-menu.show').forEach(m=>m.classList.remove('show'));
+            if(confirm('Gönderiyi silmek istediğinize emin misiniz?'))deletePost(postId);
+        };
+        async function deletePost(postId){
+            const {data:post}=await sb.from('gonderiler').select('medya_url').eq('id',postId).eq('kullanici_id',currentUser.id).maybeSingle();
+            const {error}=await sb.from('gonderiler').delete().eq('id',postId).eq('kullanici_id',currentUser.id);
+            if(error)showToast('Silinemedi.');
+            else{if(post?.medya_url){const match=post.medya_url.match(/\/object\/public\/[^/]+\/(.+)$/);if(match)try{await sb.storage.from(BUCKET).remove([match[1]]);}catch(e){}}const c=document.querySelector(`[data-post-id="${postId}"]`);if(c){c.style.transition='all .3s';c.style.opacity='0';setTimeout(()=>c.remove(),300);}showToast('Gönderi silindi.');}
+        }
+
+        window.editPost=function(postId){
+            document.querySelectorAll('.dropdown-menu.show').forEach(m=>m.classList.remove('show'));
+            const post=document.querySelector(`[data-post-id="${postId}"]`);
+            const te=post.querySelector('.post-text');
+            const cur=te.textContent;
+            te.innerHTML=`<textarea class="reply-edit-input" id="edit-post-${postId}" style="min-height:60px">${cur}</textarea><div class="reply-edit-actions"><button class="cancel" onclick="loadPosts()">İptal</button><button class="save" onclick="saveEditPost('${postId}')">Kaydet</button></div>`;
+            document.getElementById('edit-post-'+postId).focus();
+        };
+        window.saveEditPost=async function(postId){
+            const t=document.getElementById('edit-post-'+postId).value.trim();
+            if(!t)return;
+            const {error}=await sb.from('gonderiler').update({icerik:t,guncellenme_tarihi:new Date().toISOString()}).eq('id',postId).eq('kullanici_id',currentUser.id);
+            if(error)showToast('Güncellenemedi.');
+            else{showToast('Güncellendi.');setTimeout(()=>loadPosts(),400);}
+        };
+
         window.openQuoteModal=function(text,author){document.getElementById('quoteText').textContent=text.length>140?text.substring(0,140)+'…':text;document.getElementById('quoteAuthor').textContent='— '+author;document.getElementById('quoteModal').classList.add('show');};
         window.closeQuoteModal=function(){document.getElementById('quoteModal').classList.remove('show');};
         window.downloadQuoteCard=async function(){const el=document.getElementById('quotePreview');showToast('Görsel oluşturuluyor...');try{const canvas=await html2canvas(el,{backgroundColor:'#0a0808',scale:2});const a=document.createElement('a');a.download='katran-alinti.png';a.href=canvas.toDataURL('image/png');a.click();showToast('İndirildi!');}catch(e){showToast('Hata oluştu.');}};
-        window.openCommentModal=async function(postId){currentCommentPostId=postId;document.getElementById('commentModal').classList.add('show');document.getElementById('commentInput').value='';await loadComments(postId);};
-        window.closeCommentModal=function(){document.getElementById('commentModal').classList.remove('show');currentCommentPostId=null;};
-        document.getElementById('commentModal').addEventListener('click',e=>{if(e.target.id==='commentModal')closeCommentModal();});
-        document.getElementById('commentInput').addEventListener('keypress',e=>{if(e.key==='Enter')submitComment();});
-        async function loadComments(postId){const list=document.getElementById('commentsList');list.innerHTML='<div class="no-comments">Yorumlar yükleniyor...</div>';const {data:comments,error}=await sb.from('yorumlar').select('*').eq('gonderi_id',postId).order('olusturulma_tarihi',{ascending:true});if(error||!comments||comments.length===0){list.innerHTML='<div class="no-comments">Henüz yorum yok.</div>';return;}const withAuthors=await Promise.all(comments.map(async c=>{const {data:a}=await sb.from('profiles').select('*').eq('id',c.kullanici_id).maybeSingle();return {...c,author:a};}));list.innerHTML='';withAuthors.forEach(c=>{const an=c.author?.full_name||c.author?.username||'Katran Okuru';const ini=an.charAt(0).toUpperCase();const ta=getTimeAgo(c.olusturulma_tarihi);const own=currentUser&&c.kullanici_id===currentUser.id;const av=c.author?.avatar_url?`<img src="${c.author.avatar_url}">`:ini;const item=document.createElement('div');item.className='comment-item';item.dataset.commentId=c.id;const al=document.createElement('a');al.href=`profil.html?user=${c.author?.username||''}`;al.className='comment-avatar';al.innerHTML=av;const body=document.createElement('div');body.className='comment-body';const hd=document.createElement('div');const au=document.createElement('a');au.href=`profil.html?user=${c.author?.username||''}`;au.className='comment-author';au.textContent=an;const ts=document.createElement('span');ts.className='comment-time';ts.textContent=ta;hd.appendChild(au);hd.appendChild(ts);const tx=document.createElement('div');tx.className='comment-text';tx.textContent=c.icerik;body.appendChild(hd);body.appendChild(tx);item.appendChild(al);item.appendChild(body);if(own){const db=document.createElement('button');db.className='comment-delete-btn';db.title='Yorumu sil';db.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';db.onclick=()=>confirmDeleteComment(c.id);item.appendChild(db);}list.appendChild(item);});}
-        window.confirmDeleteComment=function(id){document.getElementById('confirmTitle').textContent='Yorumu silmek istediğinize emin misiniz?';document.getElementById('confirmText').textContent='Bu işlem geri alınamaz.';document.getElementById('confirmActionBtn').textContent='Sil';document.getElementById('confirmActionBtn').onclick=()=>deleteComment(id);document.getElementById('confirmModal').classList.add('show');};
-        async function deleteComment(id){const {error}=await sb.from('yorumlar').delete().eq('id',id).eq('kullanici_id',currentUser.id);if(error)showToast('Silinemedi.');else{const it=document.querySelector(`[data-comment-id="${id}"]`);if(it){it.style.transition='all .3s';it.style.opacity='0';setTimeout(()=>it.remove(),300);}showToast('Yorum silindi.');if(currentCommentPostId)loadComments(currentCommentPostId);}closeConfirmModal();}
-        window.submitComment=async function(){if(!currentUser){showToast('Giriş yapmalısın.');return;}const inp=document.getElementById('commentInput');const c=inp.value.trim();if(!c||!currentCommentPostId)return;const btn=document.getElementById('commentSubmitBtn');btn.disabled=true;btn.textContent='...';const {error}=await sb.from('yorumlar').insert([{gonderi_id:currentCommentPostId,kullanici_id:currentUser.id,icerik:c}]);if(error){showToast('Yorum eklenemedi.');btn.disabled=false;btn.textContent='Gönder';}else{inp.value='';btn.disabled=false;btn.textContent='Gönder';await loadComments(currentCommentPostId);showToast('Yorum eklendi!');}};
-        window.closeConfirmModal=function(){document.getElementById('confirmModal').classList.remove('show');};
+
         document.addEventListener('DOMContentLoaded',async()=>{if(await checkAuth()){await loadMeclisSelect();loadPosts();}});
     </script>
 </body>
