@@ -20,7 +20,6 @@
         html{scroll-behavior:smooth}
         body{font-family:var(--sans);background:var(--kagit);color:var(--katran);line-height:1.6;min-height:100vh;transition:background .6s,color .6s}
 
-        /* HEADER */
         .app-header{position:sticky;top:0;background:rgba(244,239,232,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(176,68,85,.1);z-index:100}
         [data-theme="katran"] .app-header{background:rgba(13,4,5,.95)}
         .header-inner{max-width:1200px;margin:0 auto;padding:.5rem 1.5rem;display:flex;align-items:center;justify-content:space-between}
@@ -32,11 +31,14 @@
         .header-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
         .header-avatar{width:30px;height:30px;border-radius:50%;background:var(--karanfil);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;color:#fff;font-size:.8rem;overflow:hidden;text-decoration:none}
         .header-avatar img{width:100%;height:100%;object-fit:cover}
-        .btn-login{background:var(--karanfil);color:#fff;text-decoration:none;padding:.45rem 1.1rem;border-radius:50px;font-size:.8rem;font-weight:600;font-family:var(--sans);transition:all .15s;display:inline-block}
-        .btn-login:hover{background:var(--karanfil-dark);transform:translateY(-1px)}
+        .btn-login{background:var(--karanfil);color:#fff;text-decoration:none;padding:.45rem 1.1rem;border-radius:50px;font-size:.8rem;font-weight:600;font-family:var(--sans);transition:all .15s}
+        .btn-login:hover{background:var(--karanfil-dark)}
 
-        /* ALT NAV */
-        .sub-nav{background:var(--kagit);border-bottom:1px solid rgba(176,68,85,.08);padding:0}
+        /* ROZET */
+        .badge{position:absolute;top:2px;right:2px;background:var(--karanfil);color:#fff;font-size:.6rem;font-weight:700;min-width:16px;height:16px;padding:0 4px;border-radius:50%;display:none;align-items:center;justify-content:center;border:2px solid var(--kagit);line-height:1}
+        .badge.show{display:flex}
+
+        .sub-nav{background:var(--kagit);border-bottom:1px solid rgba(176,68,85,.08)}
         .sub-nav-inner{max-width:1200px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;gap:0;overflow-x:auto}
         .sub-nav-inner::-webkit-scrollbar{display:none}
         .sub-link{background:none;border:none;color:var(--muted);cursor:pointer;padding:.7rem 1rem;text-decoration:none;font-size:.82rem;font-weight:500;font-family:var(--sans);transition:all .15s;white-space:nowrap;position:relative}
@@ -44,24 +46,20 @@
         .sub-link.active{color:var(--karanfil);font-weight:600}
         .sub-link.active::after{content:'';position:absolute;bottom:0;left:1rem;right:1rem;height:2px;background:var(--karanfil)}
 
-        /* HERO */
         .hero{text-align:center;padding:3rem 1.5rem 2rem;max-width:700px;margin:0 auto}
-        .hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.3;color:var(--katran);margin-bottom:.8rem;letter-spacing:-.01em}
+        .hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.3;color:var(--katran);margin-bottom:.8rem}
         .hero h1 .accent{font-style:italic;color:var(--karanfil);font-weight:400}
         .hero .desc{font-size:.95rem;color:var(--muted);max-width:500px;margin:0 auto;line-height:1.6}
 
-        /* GREETING */
         .greeting{text-align:center;padding:.8rem 1.5rem 0;display:none}
         .greeting.show{display:block}
         .greeting-inner{font-size:.88rem;color:var(--muted);font-style:italic}
         .greeting-inner .name{color:var(--karanfil);font-weight:700;font-style:normal;font-family:var(--serif)}
 
-        /* SECTIONS */
         .section{max-width:1000px;margin:0 auto;padding:0 1.5rem}
         .section-title{font-family:var(--serif);font-size:1.5rem;font-weight:700;color:var(--katran);margin-bottom:.2rem}
         .section-sub{font-size:.78rem;font-style:italic;color:var(--muted);margin-bottom:1.5rem;display:block}
 
-        /* CARD */
         .card{background:var(--kagit);border:1px solid rgba(176,68,85,.15);border-radius:16px;padding:2rem;margin-bottom:2.5rem;box-shadow:var(--shadow);position:relative;overflow:hidden}
         .card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--karanfil),var(--karanfil-dark))}
         .issue-body{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
@@ -69,14 +67,13 @@
         .issue-actions{display:flex;flex-direction:column;gap:.7rem}
         .issue-num{font-family:var(--serif);font-size:3.2rem;font-weight:900;color:var(--katran);line-height:1;margin-bottom:1.2rem}
         .issue-num .small{font-size:1.3rem;font-style:italic;font-weight:400;color:var(--muted);vertical-align:middle;margin-right:.4rem}
-        .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.5rem;background:var(--katran);color:var(--kagit);border:2px solid var(--katran);border-radius:50px;text-decoration:none;font-weight:600;font-size:.85rem;font-family:inherit;cursor:pointer;transition:all .2s;letter-spacing:.01em}
+        .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.5rem;background:var(--katran);color:var(--kagit);border:2px solid var(--katran);border-radius:50px;text-decoration:none;font-weight:600;font-size:.85rem;font-family:inherit;cursor:pointer;transition:all .2s}
         .btn:hover{border-color:var(--karanfil);background:var(--karanfil);transform:translateY(-1px)}
         .btn .arrow{font-size:1rem;transition:transform .2s}
         .btn:hover .arrow{transform:translateX(3px)}
         .btn-secondary{background:transparent;color:var(--muted);border-color:var(--toz)}
         .btn-secondary:hover{border-color:var(--karanfil);color:var(--karanfil);background:transparent}
 
-        /* ARCHIVE */
         .archive{padding:.5rem 0 2.5rem}
         .archive-list{display:flex;flex-direction:column}
         .archive-row{display:grid;grid-template-columns:55px 1fr auto;gap:1.2rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid rgba(176,68,85,.1);text-decoration:none;color:var(--katran);transition:all .2s;position:relative}
@@ -91,7 +88,6 @@
         .archive-row .action{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--toz)}
         .archive-row:hover .action{color:var(--karanfil)}
 
-        /* CONTACT */
         .contact{padding:.5rem 0 3rem;text-align:center}
         .contact h3{font-family:var(--serif);font-size:1.5rem;font-weight:700;margin-bottom:.5rem}
         .contact p{color:var(--muted);margin-bottom:1.8rem;font-size:.9rem}
@@ -103,7 +99,6 @@
         .contact-icon.instagram:hover{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);border-color:transparent}
         .contact-icon-label{font-size:.68rem;color:var(--toz);margin-top:.5rem;text-transform:uppercase;letter-spacing:.08em;font-weight:600}
 
-        /* FOOTER */
         .site-footer{background:#17090c;color:#f8ece8;padding:2.5rem 1.5rem 1.5rem;margin-top:2rem;text-align:center}
         [data-theme="light"] .site-footer{background:var(--kagit-dark);color:var(--katran)}
         .footer-brand{font-family:var(--serif);font-size:1.3rem;font-weight:700}
@@ -112,12 +107,10 @@
         [data-theme="light"] .footer-content p{color:var(--muted)}
         .footer-divider{width:45px;height:2px;background:var(--karanfil);margin:1.2rem auto;opacity:.3}
 
-        /* THEME TOGGLE */
         .theme-toggle{position:fixed;bottom:24px;right:24px;width:46px;height:46px;border-radius:50%;border:2px solid var(--karanfil);background:var(--kagit);color:var(--katran);cursor:pointer;z-index:999;transition:all .3s;display:flex;align-items:center;justify-content:center}
         .theme-toggle:hover{transform:scale(1.1) rotate(15deg)}
         .theme-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
 
-        /* SCROLL PROGRESS */
         .scroll-progress{position:fixed;top:0;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--karanfil),var(--karanfil-dark));z-index:9997;transition:width .1s}
 
         @media (max-width:768px){
@@ -144,9 +137,11 @@
                 </a>
                 <a href="bildirimler.html" class="header-btn" title="Bildirimler" id="notifBtn" style="display:none">
                     <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    <span class="badge" id="notifBadge">0</span>
                 </a>
                 <a href="mesajlar.html" class="header-btn" title="Mesajlar" id="msgBtn" style="display:none">
                     <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span class="badge" id="msgBadge">0</span>
                 </a>
                 <a href="profil.html" class="header-avatar" id="headerAvatar" style="display:none">K</a>
                 <a href="giris.html" class="btn-login" id="loginBtn">Giriş Yap</a>
@@ -247,16 +242,13 @@
         </div>
     </footer>
 
-    <button class="theme-toggle" id="themeToggle" aria-label="Tema değiştir">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-    </button>
+    <button class="theme-toggle" id="themeToggle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button>
 
     <script>
         const SUPABASE_URL='https://bdxvgtxregsonbvhvdav.supabase.co';
         const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJkeHZndHhyZWdzb25idmh2ZGF2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk0MzM4ODcsImV4cCI6MjEwNTAwOTg4N30.7gQGqcvDzTKpQyjnRkmcCrwPny3m5pfUOy4BWk7O0CQ';
         const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
-        // TEMA
         const themeToggle=document.getElementById('themeToggle');
         const html=document.documentElement;
         const MOON='<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
@@ -264,23 +256,11 @@
         const saved=localStorage.getItem('katran-theme')||'light';
         html.setAttribute('data-theme',saved);
         themeToggle.innerHTML=saved==='light'?SUN:MOON;
-        themeToggle.addEventListener('click',()=>{
-            const c=html.getAttribute('data-theme');
-            const n=c==='light'?'katran':'light';
-            html.setAttribute('data-theme',n);
-            localStorage.setItem('katran-theme',n);
-            themeToggle.innerHTML=n==='light'?SUN:MOON;
-        });
+        themeToggle.addEventListener('click',()=>{const c=html.getAttribute('data-theme');const n=c==='light'?'katran':'light';html.setAttribute('data-theme',n);localStorage.setItem('katran-theme',n);themeToggle.innerHTML=n==='light'?SUN:MOON;});
 
-        // SCROLL PROGRESS
         const sp=document.getElementById('scrollProgress');
-        window.addEventListener('scroll',()=>{
-            const s=window.pageYOffset;
-            const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
-            sp.style.width=(h>0?(s/h)*100:0)+'%';
-        },{passive:true});
+        window.addEventListener('scroll',()=>{const s=window.pageYOffset;const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;sp.style.width=(h>0?(s/h)*100:0)+'%';},{passive:true});
 
-        // AUTH
         async function checkAuth(){
             const {data:{session}}=await sb.auth.getSession();
             const loginBtn=document.getElementById('loginBtn');
@@ -288,6 +268,8 @@
             const akisBtn=document.getElementById('akisBtn');
             const notifBtn=document.getElementById('notifBtn');
             const msgBtn=document.getElementById('msgBtn');
+            const notifBadge=document.getElementById('notifBadge');
+            const msgBadge=document.getElementById('msgBadge');
             
             if(!session){
                 if(loginBtn)loginBtn.style.display='inline-block';
@@ -311,6 +293,20 @@
             const fn=(p.full_name||p.username||'').split(' ')[0];
             document.getElementById('greetName').textContent=fn;
             document.getElementById('greeting').classList.add('show');
+
+            // Bildirim rozeti
+            const {count:notifCount}=await sb.from('bildirimler').select('*',{count:'exact',head:true}).eq('kullanici_id',session.user.id).eq('okundu',false);
+            if(notifCount>0){
+                notifBadge.textContent=notifCount>99?'99+':notifCount;
+                notifBadge.classList.add('show');
+            }
+
+            // Mesaj rozeti
+            const {count:msgCount}=await sb.from('messages').select('*',{count:'exact',head:true}).eq('receiver_id',session.user.id).eq('is_read',false);
+            if(msgCount>0){
+                msgBadge.textContent=msgCount>99?'99+':msgCount;
+                msgBadge.classList.add('show');
+            }
         }
         document.addEventListener('DOMContentLoaded',checkAuth);
     </script>
